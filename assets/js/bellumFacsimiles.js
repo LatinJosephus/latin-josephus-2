@@ -1,9 +1,12 @@
 (() => {
   const toggle = document.getElementById("facsimiles-pane-select");
-  const panel = document.getElementById("bellum-facsimiles");
-  const reference = document.getElementById("bellum-facsimiles-reference");
-  const status = document.getElementById("bellum-facsimiles-status");
-  const witnesses = document.getElementById("bellum-facsimiles-witnesses");
+  const panel = document.getElementById("antiquities-facsimiles") || document.getElementById("bellum-facsimiles");
+  if (!toggle || !panel) return;
+  const work = panel.dataset.work ?? "bellum";
+  const workCode = work === "antiquities" ? "AJ" : "BJ";
+  const reference = document.getElementById(panel.id + "-reference");
+  const status = document.getElementById(panel.id + "-status");
+  const witnesses = document.getElementById(panel.id + "-witnesses");
   const option = "facsimiles";
 
   let passage;
@@ -41,9 +44,10 @@
     status.hidden = !message;
   }
 
-  async function loadPassage(witness, position) {
-    if (!witness.lineMap) return null;
-    const mapURL = new URL(witness.lineMap, catalogueURL);
+  async function loadPassage(witness, position, mapBook) {
+    const path = witness.lineMaps?.[mapBook] ?? witness.lineMap;
+    if (!path) return null;
+    const mapURL = new URL(path, catalogueURL);
     const version = catalogueURL.searchParams.get("v");
     if (version && !mapURL.searchParams.has("v")) mapURL.searchParams.set("v", version);
     const url = mapURL.href;
@@ -61,6 +65,7 @@
       }));
     }
     const map = await lineMaps.get(url);
+    if (!map && witness.lineMaps) throw new Error("Passage map request failed");
     const key = position.join(".");
     const omission = map?.omissions?.[key];
     if (omission) return {map, omission};
@@ -70,7 +75,7 @@
 
   const locatorUnit = witness => witness.folioUnit === "page" ? "page" : "folio";
   const locatorPrefix = witness => witness.folioUnit === "page" ? "p. " : "f. ";
-  const columnBox = (map, part) => map.columnBoxes?.[part.scan]?.[part.column];
+  const columnBox = (map, part) => part.columnBox ?? map.columnBoxes?.[part.scan]?.[part.column];
 
   function openPassage(witness, position, excerpt, folios) {
     const dialog = document.createElement("dialog");
@@ -78,7 +83,7 @@
     dialog.setAttribute("aria-labelledby", "facsimile-passage-heading");
     const heading = document.createElement("h2");
     heading.id = "facsimile-passage-heading";
-    heading.textContent = witness.label + " · BJ " + position.join(".");
+    heading.textContent = witness.label + " · " + workCode + " " + position.join(".");
     const header = document.createElement("header");
     const close = document.createElement("button");
     close.type = "button";
@@ -187,8 +192,9 @@
           image.style.width = 100 * map.width / width + "%";
           image.style.left = -100 * x / width + "%";
           image.style.top = -100 * y / height + "%";
-          if (service) {
+          if (service || scanURL.origin !== window.location.origin) {
             image.src = scanURL.href;
+            if (!service) fullImage.src = scanURL.href;
             return;
           }
           fetch(scanURL, {signal: controller.signal}).then(response => {
@@ -354,7 +360,7 @@
     const section = passage?.section;
     const hasSection = Number.isInteger(section) && section > 0;
     reference.hidden = !hasSection;
-    reference.textContent = hasSection ? "BJ " + passage.book + "." + section : "";
+    reference.textContent = hasSection ? workCode + " " + passage.book + "." + section : "";
     witnesses.replaceChildren();
     if (!hasSection) {
       setStatus(passage ? "Select Niese section under the viewing levels." : "Loading passage…");
@@ -363,19 +369,23 @@
 
     setStatus("Loading facsimile links…");
     const position = [passage.book, section];
+    const mapBook = passage.mapBook ?? passage.book;
     try {
       const records = await loadCatalogue();
       const rendered = await Promise.all(records.map(async witness => {
-        const excerpt = await loadPassage(witness, position);
+        const excerpt = await loadPassage(witness, position, mapBook);
         const folios = witness.folios.flatMap(folio => {
           if (excerpt?.omission) {
             return folio.label === excerpt.omission.folio ?
               [{...folio, columnLabels: [excerpt.omission.column]}] : [];
           }
+          const parts = excerpt?.parts?.filter(part => part.folio === folio.label) ?? [];
           const columnLabels = folio.columns
-            .filter(column => compare(column.start, position) <= 0 && compare(position, column.end) <= 0)
-            .filter(column => !excerpt || excerpt.parts.some(part => part.folio === folio.label && part.column === column.label))
-            .map(column => column.label);
+            ? folio.columns
+                .filter(column => compare(column.start, position) <= 0 && compare(position, column.end) <= 0)
+                .filter(column => !excerpt || parts.some(part => part.column === column.label))
+                .map(column => column.label)
+            : [...new Set(parts.map(part => part.column))];
           return columnLabels.length ? [{...folio, columnLabels}] : [];
         });
         if (!folios.length) return null;
@@ -396,8 +406,11 @@
     window.history.replaceState(window.history.state, "", url);
     render();
   });
-  document.addEventListener("bellum-view-rendered", event => {
-    passage = event.detail;
+  document.addEventListener(work + "-view-rendered", event => {
+    const detail = event.detail;
+    passage = work === "antiquities"
+      ? { ...detail, book: detail.book === "preface" ? 1 : Number(detail.book), mapBook: detail.book }
+      : detail;
     render();
   });
   window.addEventListener("popstate", () => {

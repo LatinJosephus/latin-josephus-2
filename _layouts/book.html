@@ -2,6 +2,14 @@
 layout: default
 ---
 
+{% if page.permalink == '/antiquities/' %}
+{% assign facsimile_work = 'antiquities' %}
+{% assign facsimile_version = '20261128-florence662' %}
+{% elsif page.permalink == '/bellum-judaicum/' %}
+{% assign facsimile_work = 'bellum' %}
+{% assign facsimile_version = '20261127-bamberg79-crops' %}
+{% endif %}
+
 <!DOCTYPE html>
 <html>
   <head>
@@ -9,8 +17,8 @@ layout: default
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/tei.css?v={% if page.permalink == '/deh/' %}20261122-ussani-compact{% else %}20261109-bellum-reading-levels{% endif %}">
-    {% if page.permalink == '/bellum-judaicum/' %}
-    <link rel="stylesheet" href="{{ '/assets/css/bellum-facsimiles.css' | relative_url }}?v=20261127-witness-catalogue">
+    {% if facsimile_work %}
+    <link rel="stylesheet" href="{{ '/assets/css/bellum-facsimiles.css' | relative_url }}?v=20261128-florence662">
     {% endif %}
     {% if page.permalink == '/antiquities/' or page.permalink == '/bellum-judaicum/' %}
     <link rel="stylesheet" href="{{ '/assets/css/froben.css' | relative_url }}?v=20261126-froben-bellum">
@@ -73,7 +81,7 @@ layout: default
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
         </button>
       </div>
-    {% if page.permalink == '/bellum-judaicum/' %}
+    {% if facsimile_work %}
     <div class="bellum-reader-panes">
     {% endif %}
     <div id="pane-container"{% if page.permalink == '/antiquities/' or page.permalink == '/bellum-judaicum/' %}
@@ -114,15 +122,16 @@ layout: default
       {% endif %}
       {% include annotations-bar.html %}
     </div>
-    {% if page.permalink == '/bellum-judaicum/' %}
-      <aside id="bellum-facsimiles" class="bellum-facsimiles" hidden aria-labelledby="bellum-facsimiles-heading"
-             data-catalogue-url="{{ '/assets/data/bellum-facsimiles.v2.json' | relative_url }}?v=20261127-bamberg79-crops"
+    {% if facsimile_work %}
+      <aside id="{{ facsimile_work }}-facsimiles" class="bellum-facsimiles" hidden aria-labelledby="{{ facsimile_work }}-facsimiles-heading"
+             data-work="{{ facsimile_work }}"
+             data-catalogue-url="{{ '/assets/data/' | append: facsimile_work | append: '-facsimiles.v2.json' | relative_url }}?v={{ facsimile_version }}"
              data-manuscripts-url="{{ '/manuscripts/' | relative_url }}">
-        <h2 id="bellum-facsimiles-heading">Manuscript facsimiles</h2>
+        <h2 id="{{ facsimile_work }}-facsimiles-heading">Manuscript facsimiles</h2>
         <div aria-live="polite" aria-atomic="true">
-          <p id="bellum-facsimiles-reference" class="facsimiles-reference" hidden></p>
-          <p id="bellum-facsimiles-status" class="facsimiles-status" hidden></p>
-          <ul id="bellum-facsimiles-witnesses" class="facsimile-witnesses"></ul>
+          <p id="{{ facsimile_work }}-facsimiles-reference" class="facsimiles-reference" hidden></p>
+          <p id="{{ facsimile_work }}-facsimiles-status" class="facsimiles-status" hidden></p>
+          <ul id="{{ facsimile_work }}-facsimiles-witnesses" class="facsimile-witnesses"></ul>
         </div>
       </aside>
     </div>
