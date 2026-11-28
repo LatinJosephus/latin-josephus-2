@@ -296,11 +296,14 @@
     record.textContent = witness.label;
     record.title = witness.shelfmark;
     label.append(record);
-    if (witness.levensonMartinFamily) {
+    const classification = witness.families?.find(group => !group.passages ||
+      group.passages.some(([book, first, last]) => book === position[0] && first <= position[1] && position[1] <= last));
+    if (classification || witness.levensonMartinFamily) {
       const family = document.createElement("span");
       family.className = "facsimile-witness-family";
-      family.textContent = "L-M family " + witness.levensonMartinFamily;
-      family.title = "Levenson–Martin (2016), fig. 21.1 · BJ 6.193–213 and names at 6.237–238";
+      family.textContent = classification?.label ?? "L-M family " + witness.levensonMartinFamily;
+      family.title = classification?.citation ?? "Levenson–Martin (2016), fig. 21.1 · BJ 6.193–213 and names at 6.237–238";
+      if (classification) family.style.whiteSpace = "normal";
       label.append(" ", family);
     }
 
