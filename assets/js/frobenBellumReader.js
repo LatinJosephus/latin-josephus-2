@@ -1,7 +1,8 @@
 import {
   modes, preferences, locationState, element, flowHeading, indexText, sliceRows, appendReading,
-  selectControl, checkbox, frobenControls, pageSteps, latinTargets, correspondingUnits, correspondenceDetails
-} from "./frobenReader.js?v=20261126-froben-bellum";
+  selectControl, checkbox, frobenControls, pageSteps, latinTargets, correspondingUnits, correspondenceDetails,
+  bellumData, announceFrobenReading
+} from "./frobenReader.js?v=20261128-froben-parallels";
 
 const pane = document.getElementById("froben");
 const toggle = document.getElementById("froben-pane-select");
@@ -19,7 +20,6 @@ const unitLabel = id => "Cardwell alignment unit " + unitNumber(id);
 function start() {
   let state = locationState();
   let navigation;
-  let request;
   let data;
   let index;
   let generation = 0;
@@ -192,6 +192,7 @@ function start() {
     pane.dataset.frobenSelection = selected?.id || "";
     writeUrl();
     share.href = location.href;
+    announceFrobenReading(reading, selected, state.mode);
     if (focus) document.getElementById(focus)?.focus({preventScroll: true});
   }
 
@@ -208,14 +209,7 @@ function start() {
     try {
       if (!data) {
         pane.replaceChildren(heading(), element("p", "Loading Froben text…", {role: "status"}));
-        request ||= fetch(pane.dataset.bellumSource).then(response => {
-          if (!response.ok) throw new Error("The Froben text is unavailable.");
-          return response.json();
-        }).catch(error => {
-          request = null;
-          throw error;
-        });
-        const loaded = await request;
+        const loaded = await bellumData(pane.dataset.bellumSource);
         if (version !== generation) return;
         index = indexText({...loaded, alignmentUnits: loaded.subchapters}, entry => entry.label);
         data = loaded;

@@ -1,6 +1,8 @@
 import {bjTargets, publicationRecords, sources} from "./dehParallelsCore.js?v=20261127-bell-parallels";
 import {ajSources} from "./dehAntiquitiesCore.js?v=20261127-bell-parallels";
 
+export const frobenSources = {BJ: "froben1524", AJ: "aj_froben1524"};
+
 const comparisonParameters = ["parallel", "deh-source", "bj-source", "parallel-work", "aj-source", "parallel-ref"];
 
 export function dehReadingUrl(base, record) {
@@ -25,13 +27,14 @@ export function dehComparisonUrl(base, record, {
   dehSource = "pollard", work = bjTargets(record).length ? "BJ" : "AJ", source, reference
 } = {}) {
   const url = dehReadingUrl(base, record);
+  if (Object.values(frobenSources).includes(source)) source = frobenSources[work];
   url.searchParams.set("parallel", record.id);
   url.searchParams.set("deh-source", dehSource);
   if (work === "AJ") {
     url.searchParams.set("parallel-work", work);
-    url.searchParams.set("aj-source", Object.hasOwn(ajSources, source) ? source : "aj_whiston");
+    url.searchParams.set("aj-source", source === frobenSources.AJ || Object.hasOwn(ajSources, source) ? source : "aj_whiston");
   } else {
-    url.searchParams.set("bj-source", sources[source]?.work === "bellum" ? source : "whiston");
+    url.searchParams.set("bj-source", source === frobenSources.BJ || sources[source]?.work === "bellum" ? source : "whiston");
   }
   if (parallelReference(record, work, reference)) url.searchParams.set("parallel-ref", reference);
   return url;

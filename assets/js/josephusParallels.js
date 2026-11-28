@@ -1,5 +1,5 @@
 import {loadPublishedConcordance} from "./dehParallelsCore.js?v=20261127-bell-parallels";
-import {dehComparisonUrl, josephusParallelBooks} from "./dehParallelLinks.js?v=20261127-bell-parallels";
+import {dehComparisonUrl, josephusParallelBooks, frobenSources} from "./dehParallelLinks.js?v=20261128-froben-parallels";
 
 const sourcesByWork = {
   BJ: {latin: ["ussani", "cardwell"], english: ["pollard", "whiston"], greek: ["ussani", "niese"]},
@@ -33,8 +33,64 @@ if (reader?.dataset.work) {
   const workName = work === "AJ" ? "Antiquities" : "Bellum";
   let books, pending, view;
 
+  function comparisonLinks(book, section, dehSource, source, label = "") {
+    const matches = books.get(book)?.get(section);
+    if (!matches) return [];
+
+    return [...matches.values()].map(({record, supplementary, possibleAllusion}) => {
+      const link = document.createElement("a");
+      const reference = `${book}.${section}`;
+      const destination = `DEH${matches.size > 1 ? ` ${record.deh.citation}` : ""}`;
+      const qualifier = possibleAllusion ? " (possible allusion)" : supplementary ? " (supplementary)" : "";
+      link.className = "deh-parallel-link josephus-parallel-link";
+      link.href = dehComparisonUrl(dehBase, record, {work, source, dehSource, reference});
+      link.textContent = `Compare${label ? ` ${label}` : ""} with ${destination}${qualifier}`;
+      link.setAttribute("aria-label", `Compare ${workName} ${reference} with DEH ${record.deh.citation}${qualifier}`);
+      return link;
+    });
+  }
+
+  function addFrobenLinks() {
+    const reading = reader.querySelector("#froben:not([hidden]) #froben-source");
+    if (!books || !reading || reading.querySelector("[data-froben-deh-links]")) return;
+
+    const pattern = work === "AJ" ? /^niese-(\d+)-(\d+)$/ : /^niese-bellum(\d+)-(\d+)$/;
+    const linksFor = (id, exact) => {
+      const match = pattern.exec(id);
+      if (!match) return [];
+      const book = Number(match[1]), section = Number(match[2]);
+      return comparisonLinks(book, section, "ussani", frobenSources[work], exact ? "" : `${book}.${section}`);
+    };
+
+    const exact = reading.dataset.frobenNiese;
+    const ids = new Set([...reading.querySelectorAll("[data-froben-niese]")].map(node => node.dataset.frobenNiese));
+    const links = exact ? linksFor(exact, true) : [...ids].flatMap(id => linksFor(id, false));
+    if (!links.length) return;
+
+    const group = document.createElement(exact ? "div" : "details");
+    group.dataset.frobenDehLinks = "";
+    group.lang = "en";
+    if (exact) {
+      group.append(...links);
+      reading.append(group);
+    } else {
+      const title = document.createElement("summary");
+      title.textContent = "DEH parallels";
+      const list = document.createElement("ul");
+      for (const link of links) {
+        const item = document.createElement("li");
+        item.append(link);
+        list.append(item);
+      }
+      group.append(title, list);
+      reading.prepend(group);
+    }
+  }
+
   const updateLinks = () => {
-    reader.querySelectorAll(".josephus-parallel-link").forEach(link => link.remove());
+    reader.querySelectorAll(".josephus-parallel-link").forEach(link => {
+      if (!link.closest("#froben-source")) link.remove();
+    });
     const book = Number(view.book);
     const sections = books.get(book);
     if (!view.available || view.level === "contents-level" || !sections) return;
@@ -48,28 +104,13 @@ if (reader?.dataset.work) {
       if (!pane) continue;
 
       for (const [paragraph, numbers] of inlineLocations(pane, selection)) {
-        const links = [];
-        for (const section of numbers) {
-          const matches = sections.get(section);
-          if (!matches) continue;
-
-          for (const {record, supplementary, possibleAllusion} of matches.values()) {
-            const link = document.createElement("a");
-            const reference = `${book}.${section}`;
-            const destination = `DEH${matches.size > 1 ? ` ${record.deh.citation}` : ""}`;
-            const qualifier = possibleAllusion ? " (possible allusion)" : supplementary ? " (supplementary)" : "";
-            link.className = "deh-parallel-link josephus-parallel-link";
-            link.href = dehComparisonUrl(dehBase, record, {work, source, dehSource, reference});
-            link.textContent = `Compare${exact ? "" : ` §${section}`} with ${destination}${qualifier}`;
-            link.setAttribute("aria-label", `Compare ${workName} ${reference} with DEH ${record.deh.citation}${qualifier}`);
-            links.push(link);
-          }
-        }
+        const links = [...numbers].flatMap(section => comparisonLinks(book, section, dehSource, source, exact ? "" : `§${section}`));
         if (links.length) paragraph.after(...links);
       }
     }
   };
 
+  document.addEventListener("froben-view-rendered", addFrobenLinks);
   const viewEvent = work === "AJ" ? "antiquities-view-rendered" : "bellum-view-rendered";
   document.addEventListener(viewEvent, event => {
     // The rendered view may precede the corresponding URL update.
@@ -80,6 +121,7 @@ if (reader?.dataset.work) {
       pending = loadPublishedConcordance(alignmentUrl).then(data => {
         books = josephusParallelBooks(data, work);
         updateLinks();
+        addFrobenLinks();
       }).catch(error => {
         console.warn("Could not load DEH parallels.", error);
       }).finally(() => { pending = null; });

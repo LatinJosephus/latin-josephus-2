@@ -5,7 +5,8 @@ import {
 } from "./dehParallelsCore.js?v=20261127-bell-parallels";
 
 import {ajSources, ajTargets, loadAjLayer, createAjTextLoader, ajSection} from "./dehAntiquitiesCore.js?v=20261127-bell-parallels";
-import {dehReadingUrl, dehComparisonUrl, parallelReference} from "./dehParallelLinks.js?v=20261127-bell-parallels";
+import {dehReadingUrl, dehComparisonUrl, parallelReference, frobenSources} from "./dehParallelLinks.js?v=20261128-froben-parallels";
+import {loadFrobenIndex, frobenSection} from "./dehFrobenParallels.js?v=20261128-froben-parallels";
 const antiquitiesRomanBooks = [...romanBooks,"VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX"];
 const bellKinds = {alternative_account: "Alternative account. ", possible_allusion: "Possible allusion. "};
 
@@ -28,7 +29,8 @@ const initialize = () => {
   const unitMenu = document.getElementById("parallel-unit");
   const dehMenu = document.getElementById("parallel-deh-source");
   const workMenu = document.getElementById("parallel-work");
-  const allSources = {...sources,...ajSources};
+  const froben = {language: "Latin", lang: "la", identity: "Froben (Basel, 1524) — Latin transcription."};
+  const allSources = {...sources, ...ajSources, [frobenSources.BJ]: froben, [frobenSources.AJ]: froben};
   let concordance, ajPromise;
   const getAj = () => ajPromise ||= loadAjLayer(panel.dataset.ajAlignmentUrl,panel.dataset.ajAlignmentSha,concordance).then(layer => ({layer,load:createAjTextLoader(new URL(panel.dataset.xmlBase,window.location.href),layer)})).catch(e => {ajPromise=null;throw e;});
   const bjMenu = document.getElementById("parallel-bj-source");
@@ -50,9 +52,13 @@ const initialize = () => {
     const url = new URL(work === "AJ" ? panel.dataset.antiquitiesUrl : panel.dataset.bellumUrl, window.location.href);
     url.searchParams.set("book", book);
     url.searchParams.set("niese", section);
-    // The ordinary Bellum reader retains its existing Greek source key.
-    const readerSource = work === "AJ" ? ajSources[source].readerKey : source === "niese" ? "current" : source;
-    url.searchParams.set(allSources[source].language.toLowerCase(), readerSource);
+    if (source === frobenSources[work]) {
+      url.searchParams.set("froben", "1");
+    } else {
+      // The ordinary Bellum reader retains its existing Greek source key.
+      const readerSource = work === "AJ" ? ajSources[source].readerKey : source === "niese" ? "current" : source;
+      url.searchParams.set(allSources[source].language.toLowerCase(), readerSource);
+    }
     return url;
   };
   const fillMenu = (menu, options, selected) => {
@@ -70,6 +76,7 @@ const initialize = () => {
   const renderComparison = async record => {
     const currentGeneration = ++generation;
     const dehSource = dehMenu.value, bjSource = bjMenu.value, work = workMenu.value;
+    const isFroben = bjSource === frobenSources[work];
     const shareUrl = comparisonUrl(record, dehSource, bjSource, work);
     const reference = parallelReference(record, work, shareUrl.searchParams.get("parallel-ref"));
     dehText.replaceChildren();
@@ -119,9 +126,10 @@ const initialize = () => {
           appendBellNote(item, ref);
           if (c.display_note) {const note=document.createElement("p");note.className="parallel-editorial-note";note.textContent=c.display_note;item.append(note);}
           for (const a of c.annotations) {const note=document.createElement("p");note.className="parallel-editorial-note";note.textContent=`${a.raw_token} — ${a.interpretation} (${a.editorial_decision})`;item.append(note);}
-          const data=await aj.load(bjSource,ref.book);
-          for (const section of c.sections[ajSources[bjSource].language]) {
-            item.append(markReference(namespaceIds(ajSection(data, section), `parallel-aj-${i}-${section.number}`), ref.book, section.number));
+          const data = isFroben ? await loadFrobenIndex(work, ref.book) : await aj.load(bjSource, ref.book);
+          for (const section of c.sections[allSources[bjSource].language]) {
+            const excerpt = isFroben ? frobenSection(data, work, ref.book, section.number) : ajSection(data, section);
+            item.append(markReference(namespaceIds(excerpt, `parallel-aj-${i}-${section.number}`), ref.book, section.number));
           }
           const link = document.createElement("a");
           link.href = josephusReadingUrl(work, bjSource, ref.book, ref.section_start);
@@ -132,8 +140,8 @@ const initialize = () => {
       }
       // Filter BJ without sorting, merging or deduplicating authoritative targets.
       for (const [componentIndex, ref] of (work === "BJ" ? bjTargets(record) : []).entries()) {
-        const data = await loadText(bjSource, ref.book);
-        if (!indexes.has(data)) indexes.set(data, bellumIndex(data, bjSource, ref.book));
+        const data = isFroben ? await loadFrobenIndex(work, ref.book) : await loadText(bjSource, ref.book);
+        if (!isFroben && !indexes.has(data)) indexes.set(data, bellumIndex(data, bjSource, ref.book));
         const component = document.createElement("li");
         component.dataset.order = ref.order;
         component.dataset.book = ref.book;
@@ -149,8 +157,8 @@ const initialize = () => {
           component.appendChild(note);
         }
         for (let section = ref.section_start; section <= ref.section_end; section += 1) {
-          const excerpt = namespaceIds(bellumSection(indexes.get(data), section), `parallel-bj-${componentIndex}-${section}`);
-          component.appendChild(markReference(excerpt, ref.book, section));
+          const excerpt = isFroben ? frobenSection(data, work, ref.book, section) : bellumSection(indexes.get(data), section);
+          component.appendChild(markReference(namespaceIds(excerpt, `parallel-bj-${componentIndex}-${section}`), ref.book, section));
         }
         const link = document.createElement("a");
         link.href = josephusReadingUrl(work, bjSource, ref.book, ref.section_start);
@@ -209,8 +217,13 @@ const initialize = () => {
     const aj=workMenu.value==="AJ";
     document.getElementById("parallel-bj-title").textContent=aj?"Antiquitates Judaicae":"Bellum Judaicum";
     document.getElementById("parallel-josephus-source-label").textContent=aj?"Antiquities language / source:":"Bellum language / source:";
-    const options=aj?[["Greek — Niese","aj_niese"],["Latin — Antiquities (Bamberg 78)","aj_latin"],["English — Whiston","aj_whiston"]]:[["Greek — Niese","niese"],["Latin — Cardwell (1837)","cardwell"],["English — Whiston","whiston"]];
-    const value=params?.get(aj?"aj-source":"bj-source");fillMenu(bjMenu,options,options.some(o=>o[1]===value)?value:aj?"aj_whiston":"whiston");
+    const frobenOption = ["Latin — Froben (1524)", frobenSources[workMenu.value]];
+    const options = aj
+      ? [["Greek — Niese", "aj_niese"], ["Latin — Antiquities (Bamberg 78)", "aj_latin"], frobenOption, ["English — Whiston", "aj_whiston"]]
+      : [["Greek — Niese", "niese"], ["Latin — Cardwell (1837)", "cardwell"], frobenOption, ["English — Whiston", "whiston"]];
+    const selectedFroben = Object.values(frobenSources).includes(bjMenu.value);
+    const value = params ? params.get(aj ? "aj-source" : "bj-source") : selectedFroben ? frobenOption[1] : null;
+    fillMenu(bjMenu, options, options.some(option => option[1] === value) ? value : aj ? "aj_whiston" : "whiston");
   };
   document.addEventListener("deh-view-rendered", event => { navigation = event.detail; refresh(); });
   const navigate = record => {

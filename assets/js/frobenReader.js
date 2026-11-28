@@ -1,4 +1,5 @@
 const editions = new URL("../data/antiquities-froben1524/", import.meta.url);
+const bellumEdition = new URL("../data/bellum-froben1524/reader.json", import.meta.url);
 const requests = new Map();
 const modes = {
   running: "Text · current reading view",
@@ -21,21 +22,30 @@ function locationState() {
   };
 }
 
-function bookData(book) {
-  if (!requests.has(book)) {
-    const filename = book === "preface" ? "preface" : `book-${book.padStart(2, "0")}`;
-    requests.set(book, fetch(new URL(`${filename}.json`, editions)).then(response => {
-      if (!response.ok) throw new Error("The Froben text for this book is unavailable.");
+function editionData(url, unavailable, verify = data => data) {
+  const key = String(url);
+  if (!requests.has(key)) {
+    requests.set(key, fetch(url).then(response => {
+      if (!response.ok) throw new Error(unavailable);
       return response.json();
-    }).then(data => {
-      if (data.book.id !== book) throw new Error("The Froben book file does not match the requested book.");
-      return data;
-    }).catch(error => {
-      requests.delete(book);
+    }).then(verify).catch(error => {
+      requests.delete(key);
       throw error;
     }));
   }
-  return requests.get(book);
+  return requests.get(key);
+}
+
+function bookData(book) {
+  const filename = book === "preface" ? "preface" : `book-${book.padStart(2, "0")}`;
+  return editionData(new URL(`${filename}.json`, editions), "The Froben text for this book is unavailable.", data => {
+    if (data.book.id !== book) throw new Error("The Froben book file does not match the requested book.");
+    return data;
+  });
+}
+
+function bellumData(url = bellumEdition) {
+  return editionData(url, "The Froben text is unavailable.");
 }
 
 const element = (tag, text, attributes = {}) => {
@@ -47,7 +57,18 @@ const element = (tag, text, attributes = {}) => {
 const flowHeading = text => text.replace(/¬[ \t]*\r?\n\s*/g, "").replace(/\s+/g, " ").trim();
 const pointKey = ([image, id]) => `${image}:${id}`;
 const unitLabel = id => `Bamberg alignment unit ${id.split("-num").at(-1)}`;
-const nieseLabel = number => element("tei-num", `[${number}]`, {class: "niese-generated froben-niese-number"});
+function nieseLabel(number, reference) {
+  const label = element("tei-num", `[${number}]`, {class: "niese-generated froben-niese-number"});
+  if (reference) label.dataset.frobenNiese = reference;
+  return label;
+}
+
+function announceFrobenReading(reading, selected, mode) {
+  if (mode === "running" && selected?.id.startsWith("niese-") && reading.querySelector(".froben-paragraph")) {
+    reading.dataset.frobenNiese = selected.id;
+  }
+  document.dispatchEvent(new Event("froben-view-rendered"));
+}
 
 function indexText(data, labelForNiese = entry => entry.number) {
   const rows = [];
@@ -97,7 +118,7 @@ function indexText(data, labelForNiese = entry => entry.number) {
     if (!spans.length || status === "parallel-partial") continue;
     const {i, cp} = point(spans[0].start);
     const starts = nieseStarts.get(rows[i]) || [];
-    starts.push([cp, labelForNiese(entry)]);
+    starts.push([cp, labelForNiese(entry), entry.id]);
     nieseStarts.set(rows[i], starts);
   }
   return {rows, point, moved, placed, approved, byId, offsets, units, links, nieseStarts};
@@ -260,8 +281,8 @@ function appendReading(root, parts, pages, shown, scanLink, intervals, nieseStar
         line.append(label);
       }
       if (i + 1 === edges.length) continue;
-      for (const [offset, number] of starts) {
-        if (offset === cp + lo) line.append(nieseLabel(formatNiese(number)));
+      for (const [offset, number, reference] of starts) {
+        if (offset === cp + lo) line.append(nieseLabel(formatNiese(number), reference));
       }
       const hi = edges[i + 1];
       const textPart = chars.slice(lo, hi).join("");
@@ -424,7 +445,7 @@ function start() {
     let nieseStarts = index.nieseStarts;
     if (nieseNumber !== null && spans.length) {
       const {i, cp} = index.point(spans[0].start);
-      nieseStarts = new Map([[index.rows[i], [[cp, nieseNumber]]]]);
+      nieseStarts = new Map([[index.rows[i], [[cp, nieseNumber, selected.id]]]]);
     }
     for (const [i, span] of spans.entries()) {
       if (spans.length > 1) reading.append(element("p", `Fragment ${i + 1}`, {class: "froben-locator", lang: "en"}));
@@ -456,6 +477,7 @@ function start() {
     pane.dataset.frobenSelection = selected?.id || "";
     writeUrl();
     share.href = location.href;
+    announceFrobenReading(reading, selected, state.mode);
     if (focus) document.getElementById(focus)?.focus({preventScroll: true});
   }
 
@@ -524,5 +546,6 @@ else start();
 
 export {
   modes, preferences, locationState, element, flowHeading, indexText, sliceRows, appendReading,
+  bookData, bellumData, announceFrobenReading,
   selectControl, checkbox, frobenControls, pageSteps, latinTargets, correspondingUnits, correspondenceDetails
 };

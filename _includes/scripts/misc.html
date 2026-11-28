@@ -2,7 +2,7 @@
 <!-- CETEIcean and TEI display JS -->
 <script src="{{ site.baseurl }}/assets/js/CETEI.js"></script>
 {% if page.permalink == '/deh/' %}
-<script type="module" src="{{ site.baseurl }}/assets/js/dehParallels.js?v=20261127-bell-parallels"></script>
+<script type="module" src="{{ site.baseurl }}/assets/js/dehParallels.js?v=20261128-froben-parallels"></script>
 <script type="module" src="{{ site.baseurl }}/assets/js/milletReader.js?v=20261117-millet-aligned"></script>
 <script type="module" src="{{ site.baseurl }}/assets/js/lauroReader.js"></script>
 <script type="module" src="{{ site.baseurl }}/assets/js/dehCommentary.js"></script>
@@ -10,12 +10,12 @@
 <script src="{{ site.baseurl }}/assets/js/dehManuscriptAnnotations.js?v={{ site.time | date: '%s' }}"></script>
 {% endif %}
 {% if page.permalink == '/antiquities/' %}
-<script type="module" src="{{ '/assets/js/frobenReader.js' | relative_url }}?v=20261126-froben-bellum"></script>
+<script type="module" src="{{ '/assets/js/frobenReader.js' | relative_url }}?v=20261128-froben-parallels"></script>
 {% elsif page.permalink == '/bellum-judaicum/' %}
-<script type="module" src="{{ '/assets/js/frobenBellumReader.js' | relative_url }}?v=20261126-froben-bellum"></script>
+<script type="module" src="{{ '/assets/js/frobenBellumReader.js' | relative_url }}?v=20261128-froben-parallels"></script>
 {% endif %}
 {% if page.permalink == '/antiquities/' or page.permalink == '/bellum-judaicum/' %}
-<script type="module" src="{{ '/assets/js/josephusParallels.js' | relative_url }}?v=20261127-bell-parallels"></script>
+<script type="module" src="{{ '/assets/js/josephusParallels.js' | relative_url }}?v=20261128-froben-parallels"></script>
 {% endif %}
 <script src="{{ site.baseurl }}/assets/js/annotationEditorialEnglish.js?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ site.baseurl }}/assets/js/annotationEditorialUpdates.js?v={{ site.time | date: '%s' }}"></script>
