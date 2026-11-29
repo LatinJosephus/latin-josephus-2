@@ -298,13 +298,26 @@
     label.append(record);
     const classification = witness.families?.find(group => !group.passages ||
       group.passages.some(([book, first, last]) => book === position[0] && first <= position[1] && position[1] <= last));
-    if (classification || witness.levensonMartinFamily) {
+    const levensonMartin = classification ?? (witness.levensonMartinFamily ? {
+      label: "L-M family " + witness.levensonMartinFamily,
+      citation: "Levenson–Martin (2016), fig. 21.1 · BJ 6.193–213 and names at 6.237–238",
+    } : null);
+    for (const group of [levensonMartin, witness.lukasFamily]) {
+      if (!group) continue;
       const family = document.createElement("span");
       family.className = "facsimile-witness-family";
-      family.textContent = classification?.label ?? "L-M family " + witness.levensonMartinFamily;
-      family.title = classification?.citation ?? "Levenson–Martin (2016), fig. 21.1 · BJ 6.193–213 and names at 6.237–238";
-      if (classification) family.style.whiteSpace = "normal";
+      family.textContent = group.label;
+      family.title = group.citation;
+      if (classification || witness.lukasFamily) family.style.whiteSpace = "normal";
       label.append(" ", family);
+    }
+
+    entry.append(label);
+    if (!folios.length) {
+      const note = document.createElement("p");
+      note.textContent = "No folio is mapped for this section.";
+      entry.append(note);
+      return entry;
     }
 
     const links = document.createElement("ul");
@@ -324,7 +337,6 @@
       item.append(link);
       links.append(item);
     }
-    entry.append(label);
     if (excerpt?.omission) {
       const note = document.createElement("p");
       note.textContent = (excerpt.omission.label || "Passage omitted.") + " " + excerpt.omission.note;
@@ -391,7 +403,8 @@
             : [...new Set(parts.map(part => part.column))];
           return columnLabels.length ? [{...folio, columnLabels}] : [];
         });
-        if (!folios.length) return null;
+        const mappedBook = work === "antiquities" && witness.lineMaps?.[mapBook];
+        if (!folios.length && !mappedBook) return null;
         return renderWitness(witness, folios, position, excerpt);
       }));
       if (version !== renderVersion) return;
