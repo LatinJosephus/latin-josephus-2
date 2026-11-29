@@ -287,7 +287,19 @@
     dialog.showModal();
   }
 
-  function renderWitness(witness, folios, position, excerpt) {
+  function appendFacsimileLink(links, url, text, description) {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = text;
+    link.setAttribute("aria-label", description + " (opens in a new tab)");
+    item.append(link);
+    links.append(item);
+  }
+
+  function renderWitness(witness, folios, position, excerpt, linkedPassages = []) {
     const entry = document.createElement("li");
     const label = document.createElement("h3");
     label.className = "facsimile-witness-name";
@@ -313,7 +325,7 @@
     }
 
     entry.append(label);
-    if (!folios.length) {
+    if (!folios.length && !linkedPassages.length) {
       const note = document.createElement("p");
       note.textContent = "No folio is mapped for this section.";
       entry.append(note);
@@ -322,20 +334,24 @@
 
     const links = document.createElement("ul");
     links.className = "facsimile-folios";
+    const passageLinks = new Map();
+    for (const passage of linkedPassages) {
+      if (passage.note) {
+        const note = document.createElement("p");
+        note.textContent = passage.note;
+        entry.append(note);
+      }
+      for (const {url, label} of passage.links) passageLinks.set(url, label);
+    }
+    for (const [url, label] of passageLinks) {
+      appendFacsimileLink(links, url, label, witness.label + ", " + label);
+    }
     for (const folio of folios) {
-      const item = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = folio.url;
-      link.target = "_blank";
-      link.rel = "noopener";
       const columns = folio.columnLabels;
-      link.textContent = locatorPrefix(witness) + folio.label + columns.join("–");
       const columnLabel = columns.length === 1 ? "column " : "columns ";
-      link.setAttribute("aria-label",
-        witness.label + ", " + locatorUnit(witness) + " " + folio.label + ", " + columnLabel + columns.join(" and ") + " (opens in a new tab)"
+      appendFacsimileLink(links, folio.url, locatorPrefix(witness) + folio.label + columns.join("–"),
+        witness.label + ", " + locatorUnit(witness) + " " + folio.label + ", " + columnLabel + columns.join(" and ")
       );
-      item.append(link);
-      links.append(item);
     }
     if (excerpt?.omission) {
       const note = document.createElement("p");
@@ -389,7 +405,8 @@
       const records = await loadCatalogue();
       const rendered = await Promise.all(records.map(async witness => {
         const excerpt = await loadPassage(witness, position, mapBook);
-        const folios = witness.folios.flatMap(folio => {
+        const linkedPassages = witness.passageLinks?.[mapBook]?.filter(link => link.start <= section && section <= link.end);
+        const folios = (witness.folios ?? []).flatMap(folio => {
           if (excerpt?.omission) {
             return folio.label === excerpt.omission.folio ?
               [{...folio, columnLabels: [excerpt.omission.column]}] : [];
@@ -404,8 +421,8 @@
           return columnLabels.length ? [{...folio, columnLabels}] : [];
         });
         const mappedBook = work === "antiquities" && witness.lineMaps?.[mapBook];
-        if (!folios.length && !mappedBook) return null;
-        return renderWitness(witness, folios, position, excerpt);
+        if (!folios.length && !mappedBook && !linkedPassages?.length) return null;
+        return renderWitness(witness, folios, position, excerpt, linkedPassages);
       }));
       if (version !== renderVersion) return;
       witnesses.append(...rendered.filter(Boolean));
