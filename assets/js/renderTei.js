@@ -1118,7 +1118,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // by canonical URLs.
     url.searchParams.delete("num");
 
-    Object.entries(activeWork.languages).forEach(([language, config]) => {
+    // The DEH translation panes own their URL parameters, including whether they are open.
+    const readerSources = Object.entries(activeWork.languages).filter(([language]) =>
+      activeWork.slug !== "deh" || (language !== "French" && language !== "Italian"));
+    readerSources.forEach(([language, config]) => {
       const paramKey = language.toLowerCase();
       const selectedSource = state.sources[language];
 
@@ -1143,9 +1146,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "niese",
       ...(activeWork.slug === "deh" ? ["ussaniPage", "pollard"] : []),
       ...(["bellum", "contra-apionem"].includes(activeWork.slug) ? ["lodgeNotes"] : []),
-      ...Object.keys(activeWork.languages).map(
-        language => language.toLowerCase()
-      )
+      ...readerSources.map(([language]) => language.toLowerCase())
     ]);
 
     const extras = [...url.searchParams.entries()].filter(
@@ -1216,7 +1217,7 @@ document.addEventListener("DOMContentLoaded", () => {
       orderedParams.set("niese", String(state.nieseNum));
     }
 
-    Object.entries(activeWork.languages).forEach(([language, config]) => {
+    readerSources.forEach(([language, config]) => {
       const selectedSource = state.sources[language];
 
       if (
