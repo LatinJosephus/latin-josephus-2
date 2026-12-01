@@ -1,0 +1,231 @@
+(() => {
+  const toggle = document.getElementById("facsimiles-pane-select");
+  const panel = document.getElementById("deh-facsimiles");
+  if (!toggle || !panel) return;
+
+  const reference = document.getElementById("deh-facsimiles-reference");
+  const status = document.getElementById("deh-facsimiles-status");
+  const witnesses = document.getElementById("deh-facsimiles-witnesses");
+  const catalogueURL = new URL(panel.dataset.catalogueUrl, location.href);
+  const bookLabels = ["Prologue", "I", "II", "III", "IV", "V"];
+  const maps = new Map();
+  let catalogue;
+  let section;
+  let rendered = false;
+  let version = 0;
+  let passageDialog;
+
+  function node(tag, text, className) {
+    const element = document.createElement(tag);
+    if (text) element.textContent = text;
+    if (className) element.className = className;
+    return element;
+  }
+
+  function link(href, label) {
+    const element = node("a", label);
+    element.href = href;
+    element.target = "_blank";
+    element.rel = "noopener";
+    return element;
+  }
+
+  function citation(selection) {
+    return "DEH " + bookLabels[selection.b] + " §" + selection.n;
+  }
+
+  async function loadJSON(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Facsimile data request failed");
+    return response.json();
+  }
+
+  function loadCatalogue() {
+    if (!catalogue) {
+      catalogue = loadJSON(catalogueURL).then(data => {
+        if (data.schemaVersion !== 2 || !Array.isArray(data.witnesses)) {
+          throw new Error("Unsupported facsimile catalogue");
+        }
+        return data.witnesses;
+      }).catch(error => {
+        catalogue = undefined;
+        throw error;
+      });
+    }
+    return catalogue;
+  }
+
+  function loadBook(witness, book) {
+    const path = witness.sectionMaps[book];
+    if (!path) return Promise.resolve(null);
+    const url = new URL(path, catalogueURL).href;
+    if (!maps.has(url)) {
+      maps.set(url, loadJSON(url).then(data => {
+        if (data.schemaVersion !== 1 || data.book !== book || !data.sections) {
+          throw new Error("Unsupported Pollard manuscript map");
+        }
+        return data;
+      }).catch(error => {
+        maps.delete(url);
+        throw error;
+      }));
+    }
+    return maps.get(url);
+  }
+
+  function setStatus(message = "") {
+    status.textContent = message;
+    status.hidden = !message;
+  }
+
+  function opening(witness, part) {
+    return witness.digitisation.url + "/f" + part.view + ".item";
+  }
+
+  function openPassage(witness, selection, record, opener) {
+    if (passageDialog) passageDialog.close();
+    const dialog = node("dialog", "", "facsimile-passage deh-facsimile-passage");
+    passageDialog = dialog;
+    dialog.setAttribute("aria-labelledby", "deh-facsimile-passage-heading");
+    const heading = node("h2", witness.label + " · " + citation(selection));
+    heading.id = "deh-facsimile-passage-heading";
+    const close = node("button", "Close");
+    close.type = "button";
+    close.autofocus = true;
+    close.addEventListener("click", () => dialog.close());
+    const header = node("header");
+    header.append(heading, close);
+    dialog.append(header);
+    if (record.note) dialog.append(node("p", record.note, "deh-facsimile-note"));
+
+    const omitted = record.status === "omitted";
+    const parts = omitted ? [record.context] : record.parts;
+    for (const part of parts) {
+      const folio = "f. " + part.folio;
+      const item = node("section");
+      item.append(node("h3", folio));
+      if (part.note) item.append(node("p", part.note, "deh-facsimile-note"));
+      const url = new URL(part.file, witness.imageDirectory);
+      const image = node("img");
+      image.alt = omitted ? "Line showing the omission on " + folio :
+        citation(selection) + " on " + folio;
+      image.width = part.width;
+      image.height = part.height;
+      image.decoding = "async";
+      const full = link(url, "");
+      full.className = "deh-facsimile-image";
+      full.title = "Open crop at full size";
+      full.append(image);
+      const unavailable = node("p", "Crop unavailable.", "deh-facsimile-note");
+      unavailable.hidden = true;
+      unavailable.setAttribute("role", "status");
+      image.addEventListener("error", () => {
+        full.hidden = true;
+        unavailable.hidden = false;
+      }, {once: true});
+      image.src = url.href;
+      item.append(full, unavailable, link(opening(witness, part), "Open in Gallica"));
+      dialog.append(item);
+    }
+    const credit = node("p", "Source ", "facsimile-image-credit");
+    credit.append(link(witness.digitisation.url, witness.digitisation.credit));
+    dialog.append(credit);
+    dialog.addEventListener("close", () => {
+      if (passageDialog === dialog) passageDialog = null;
+      dialog.remove();
+      if (opener.isConnected) opener.focus();
+    }, {once: true});
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+
+  function renderWitness(witness, selection, record) {
+    const entry = node("li");
+    entry.append(node("h3", witness.label, "facsimile-witness-name"),
+      node("p", witness.shelfmark, "facsimile-shelfmark"));
+    if (!record) {
+      const end = witness.extent.end;
+      const beyond = selection.b > end.book ||
+        (selection.b === end.book && selection.n > end.section);
+      entry.append(node("p", beyond ? witness.extent.trailing : "No crop is available for this section.",
+        "facsimiles-status"));
+    } else {
+      const omitted = record.status === "omitted";
+      if (omitted || record.status === "partial") {
+        entry.append(node("p", omitted ? "Section omitted in this manuscript." : "Partial section.",
+          "facsimile-shelfmark"));
+      }
+      const button = node("button", omitted ? "Show omission" : "Show passage", "facsimile-show-passage");
+      button.type = "button";
+      button.setAttribute("aria-haspopup", "dialog");
+      button.addEventListener("click", () => openPassage(witness, selection, record, button));
+      entry.append(button);
+      const folios = node("ul", "", "facsimile-folios");
+      for (const part of omitted ? [record.context] : record.parts) {
+        const item = node("li");
+        item.append(link(opening(witness, part), "f. " + part.folio));
+        folios.append(item);
+      }
+      entry.append(folios);
+    }
+    const catalogueLink = new URL(panel.dataset.manuscriptsUrl, location.href);
+    catalogueLink.hash = witness.id;
+    const details = node("p", "", "deh-facsimile-catalogue");
+    details.append(link(catalogueLink, "Catalogue"));
+    entry.append(details);
+    return entry;
+  }
+
+  async function render() {
+    const time = ++version;
+    const enabled = new URLSearchParams(location.search).get("facsimiles") === "1";
+    toggle.checked = enabled;
+    panel.hidden = !enabled;
+    panel.parentElement.classList.toggle("has-facsimiles", enabled);
+    if (!enabled) return;
+
+    const selection = section;
+    reference.hidden = !selection;
+    reference.textContent = selection ? citation(selection) : "";
+    witnesses.replaceChildren();
+    if (!selection) {
+      setStatus(rendered ? "Select Pollard section under View." : "Loading passage…");
+      return;
+    }
+    setStatus("Loading facsimile links…");
+    try {
+      const records = await loadCatalogue();
+      const results = await Promise.all(records.map(async witness => {
+        const map = await loadBook(witness, selection.b);
+        return renderWitness(witness, selection, map?.sections[selection.n]);
+      }));
+      if (time !== version) return;
+      witnesses.append(...results);
+      setStatus();
+    } catch {
+      if (time === version) setStatus("Manuscript facsimiles could not be loaded.");
+    }
+  }
+
+  toggle.addEventListener("change", () => {
+    const url = new URL(location.href);
+    if (toggle.checked) url.searchParams.set("facsimiles", "1");
+    else url.searchParams.delete("facsimiles");
+    history.replaceState(history.state, "", url);
+    render();
+  });
+  document.addEventListener("deh-view-rendered", event => {
+    const next = event.detail.pollard?.section;
+    if (passageDialog && (next?.b !== section?.b || next?.n !== section?.n)) passageDialog.close();
+    section = next;
+    rendered = true;
+    render();
+  });
+  window.addEventListener("popstate", () => {
+    if (passageDialog) passageDialog.close();
+    section = undefined;
+    rendered = false;
+    render();
+  });
+  render();
+})();
