@@ -415,7 +415,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const loadPollardIndex = (book) => {
     if (!pollardRequests.has(book)) {
       pollardRequests.set(book, (async () => {
-        pollardModule ??= await import("/assets/js/dehPollard.js?v=20261201-pollard-v2");
+        pollardModule ??= await import("/assets/js/dehPollard.js?v=20261201-pollard-v4");
         return pollardModule.loadBook(book);
       })().catch(error => {
         pollardRequests.delete(book);

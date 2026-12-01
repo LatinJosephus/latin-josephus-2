@@ -1,5 +1,5 @@
 import {createLauroLoader,indexBook,lineAtoms,canonicalIds,locationFromUrl,updateLauroUrl,flowGroups,flowSeparator,folioLabels,readingParts,readingView,chapterMappings,readerText,editorialLabel} from './lauroCore.js';
-import {translationView as pollardTranslation} from './dehPollard.js?v=20261201-pollard-v2';
+import {translationView as pollardTranslation} from './dehPollard.js?v=20261201-pollard-v4';
 
 const start=()=>{
   const pane=document.getElementById('italian'),toggle=document.getElementById('italian-pane-select');

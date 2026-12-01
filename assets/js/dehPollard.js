@@ -102,6 +102,7 @@ export function updateHeader(header, book, section) {
     const a = element("a", "Ussani " + unit.ref);
     const link = new URL(location.href);
     for (const key of ["pollard", "ussaniPage", "parallel", "parallel-work", "view"]) link.searchParams.delete(key);
+    link.searchParams.set("book", book.book);
     link.searchParams.set("chapter",unit.c);
     link.searchParams.set("unit",unit.u);
     a.href = link.href;
