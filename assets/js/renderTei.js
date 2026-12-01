@@ -51,6 +51,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const highlightCheckbox = document.getElementById("highlight-annotations");
   const ussaniPagesCheckbox = document.getElementById("ussani-page-numbers");
   const ussaniPageSelectMenu = document.getElementById("ussani-page-selector");
+  const pollardSelectMenu = document.getElementById("pollard-selector");
+  const pollardControl = document.getElementById("pollard-level");
+  const pollardHeader = document.getElementById("pollard-header");
+  let pollardIndex, pollardModule;
+  const pollardRequests = new Map();
   if (ussaniPagesCheckbox) {
     try {
       const saved = localStorage.getItem("deh-ussani-page-numbers");
@@ -396,8 +401,28 @@ document.addEventListener("DOMContentLoaded", () => {
     nieseNum: null,
     viewingLevel: 'book-level',
     ussaniPage: null,
+    pollardNum: null,
     lodgeNotesVisible: true,
     sources: initialSources
+  };
+
+  const hasPollard = () => pollardControl && Number(state.bookNum) >= 1 && Number(state.bookNum) <= 5;
+  const isPollardView = () => hasPollard() && state.viewingLevel === "pollard-level";
+  const pollardPrologue = () => Number(state.bookNum) === 1 && state.chapterNum === "0";
+  const pollardSections = () => pollardIndex?.book === Number(state.bookNum)
+    ? (pollardPrologue() ? pollardIndex.prologue : pollardIndex.sections) : [];
+  const pollardSection = () => isPollardView() ? pollardSections()[state.pollardNum - 1] : null;
+  const loadPollardIndex = (book) => {
+    if (!pollardRequests.has(book)) {
+      pollardRequests.set(book, (async () => {
+        pollardModule ??= await import("/assets/js/dehPollard.js?v=20261201-pollard-v2");
+        return pollardModule.loadBook(book);
+      })().catch(error => {
+        pollardRequests.delete(book);
+        throw error;
+      }));
+    }
+    return pollardRequests.get(book);
   };
 
 
@@ -426,6 +451,7 @@ document.addEventListener("DOMContentLoaded", () => {
     state.chapterNum = null; state.subchapterNum = null; state.bambergId = null;
     state.nieseNum = null; state.sectionNum = null; pendingUrlUnit = null;
     state.ussaniPage = null;
+    state.pollardNum = null;
   };
   const contentsView = async language => {
     const wrapper = document.createElement("section");
@@ -836,7 +862,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "unit",
       "num",
       "niese",
-      ...(activeWork.slug === "deh" ? ["ussaniPage"] : []),
+      ...(activeWork.slug === "deh" ? ["ussaniPage", "pollard"] : []),
       ...(["bellum", "contra-apionem"].includes(activeWork.slug) ? ["lodgeNotes"] : []),
       ...sourceParamKeys
     ].some(key => params.has(key));
@@ -936,6 +962,8 @@ document.addEventListener("DOMContentLoaded", () => {
       nieseNum,
       sourceSelections,
       ussaniPage: activeWork.slug === "deh" && !explicitBookInvalid ? params.get("ussaniPage") : null,
+      pollardNum: pollardControl && !explicitBookInvalid
+        && /^[1-9]\d*$/.test(params.get("pollard") ?? "") ? Number(params.get("pollard")) : null,
       lodgeNotesVisible: !["bellum", "contra-apionem"].includes(activeWork.slug) || params.get("lodgeNotes") !== "0",
       hasLocationParams
     };
@@ -963,6 +991,13 @@ document.addEventListener("DOMContentLoaded", () => {
     normalizeSourcesForBook();
     pendingUrlUnit = null;
     state.ussaniPage = location.ussaniPage;
+    state.pollardNum = location.pollardNum;
+
+    if (state.pollardNum !== null) {
+      state.ussaniPage = null;
+      state.viewingLevel = "pollard-level";
+      return true;
+    }
 
     if (state.ussaniPage !== null && activeWork.slug === "deh") {
       clearContentsLocation();
@@ -1106,7 +1141,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "unit",
       "num",
       "niese",
-      ...(activeWork.slug === "deh" ? ["ussaniPage"] : []),
+      ...(activeWork.slug === "deh" ? ["ussaniPage", "pollard"] : []),
       ...(["bellum", "contra-apionem"].includes(activeWork.slug) ? ["lodgeNotes"] : []),
       ...Object.keys(activeWork.languages).map(
         language => language.toLowerCase()
@@ -1120,6 +1155,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const orderedParams = new URLSearchParams();
 
     orderedParams.set("book", numericBook);
+    if (pollardSection()) {
+      if (pollardPrologue()) orderedParams.set("chapter", "0");
+      orderedParams.set("pollard", state.pollardNum);
+    }
     if (activeWork.slug === "deh" && state.ussaniPage !== null) {
       orderedParams.set("ussaniPage", state.ussaniPage);
     }
@@ -1127,6 +1166,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (
       state.viewingLevel !== "book-level"
       && state.viewingLevel !== "niese-level"
+      && state.viewingLevel !== "pollard-level"
       && state.chapterNum !== null
       && state.chapterNum !== ""
     ) {
@@ -1220,7 +1260,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (invalidNieseRequest) return; // Keep the typed unsupported URL and history intact.
     if (state.viewingLevel !== "contents-level") return syncNavigationLocation(mode);
     const url = new URL(window.location.href);
-    ["chapter", "subchapter", "bamberg", "niese", "unit", "num"].forEach(key => url.searchParams.delete(key));
+    ["chapter", "subchapter", "bamberg", "niese", "unit", "num", "pollard"].forEach(key => url.searchParams.delete(key));
     url.searchParams.set("book", isPreface() ? "preface" : String(Number(state.bookNum)));
     url.searchParams.set("view", "contents");
     Object.entries(activeWork.languages).forEach(([language, config]) => {
@@ -3036,6 +3076,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const selectView = (language, data, idBase) => {
     if (!data) return null;
+    const pollard = pollardSection();
+    if (pollard && ["Latin", "English"].includes(language)) return pollardModule.textView(language, pollardIndex, pollard);
     if (language === "English" && usesLodgeNative()) return lodgeSelectView(data);
     if (usesTraditionalStructure()) {
       if (state.viewingLevel === "bamberg-level") {
@@ -3383,6 +3425,7 @@ document.addEventListener("DOMContentLoaded", () => {
       state.viewingLevel !== "book-level"
       && state.viewingLevel !== "niese-level"
       && state.viewingLevel !== "bamberg-level"
+      && state.viewingLevel !== "pollard-level"
       && !isPreface()
     );
     const showSection = state.viewingLevel === "section-level";
@@ -3437,6 +3480,28 @@ document.addEventListener("DOMContentLoaded", () => {
     if (nieseLevelWrapper) {
       nieseLevelWrapper.hidden = !nieseAvailable;
       nieseLevelWrapper.classList.toggle("hidden", !nieseAvailable);
+    }
+    if (pollardControl) {
+      pollardControl.closest(".pollard-option").hidden = !hasPollard();
+      pollardSelectMenu.hidden = !isPollardView();
+      if (isPollardView() && pollardIndex?.book === Number(state.bookNum)
+        && pollardSelectMenu.dataset.book !== state.bookNum) {
+        const options = pollardIndex.sections.map(s => new Option(s.n, s.n));
+        if (pollardIndex.prologue.length) {
+          const prologue = document.createElement("optgroup");
+          prologue.label = "Prologue";
+          prologue.append(...pollardIndex.prologue.map(s => new Option("Prol. §" + s.n, "prologue-" + s.n)));
+          const book = document.createElement("optgroup");
+          book.label = "Book I";
+          book.append(...options);
+          pollardSelectMenu.replaceChildren(prologue, book);
+        } else {
+          pollardSelectMenu.replaceChildren(...options);
+        }
+        pollardSelectMenu.dataset.book = state.bookNum;
+      }
+      pollardSelectMenu.value = pollardPrologue() && isPollardView()
+        ? "prologue-" + state.pollardNum : state.pollardNum ?? "";
     }
   };
 
@@ -3599,6 +3664,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const fetchData = async () => {
     normalizeSourcesForBook();
+    if (isPollardView()) {
+      const status = document.getElementById("pollard-status");
+      status.textContent = "";
+      try {
+        pollardIndex = await loadPollardIndex(Number(state.bookNum));
+        const section = pollardSection();
+        const label = pollardPrologue() ? "The Prologue" : "Book " + pollardModule.bookLabel(pollardIndex.book);
+        if (!section) throw new Error(label + " has Pollard sections §1–" + pollardSections().length + ".");
+        const unit = pollardIndex.units[section.parts[0].i];
+        state.chapterNum = String(unit.c);
+        state.sectionNum = String(unit.ordinal);
+      } catch (error) {
+        state.viewingLevel = "book-level";
+        state.pollardNum = state.chapterNum = state.sectionNum = null;
+        status.textContent = error.message;
+      }
+    }
     await loadLodgeMetadata();
     await loadTraditionalRegistry();
     await loadContentsRegistry();
@@ -3671,7 +3753,17 @@ document.addEventListener("DOMContentLoaded", () => {
       Object.entries(fullData).forEach(([language, data]) => markJosephusParallelStarts(language, data));
     }
 
-    canonicalViewData = invalidNieseRequest ? null : selectCanonicalView(canonicalFullData, idBase);
+    const pollard = pollardSection();
+    if (pollard) {
+      canonicalViewData = document.createElement("div");
+      for (const q of pollard.parts) {
+        const id = pollardIndex.units[q.i].id;
+        const paragraph = canonicalFullData.querySelector(`tei-p[id="${id}"]`);
+        if (paragraph) canonicalViewData.append(paragraph.cloneNode(true));
+      }
+    } else {
+      canonicalViewData = invalidNieseRequest ? null : selectCanonicalView(canonicalFullData, idBase);
+    }
 
     Object.entries(fullData).forEach(([language, data]) => {
       viewData[language] = invalidNieseRequest ? null : selectView(language, data, idBase);
@@ -3906,7 +3998,7 @@ document.addEventListener("DOMContentLoaded", () => {
             marker.textContent = "†";
           });
           if (ussaniPagesCheckbox && state.sources.Latin === "ussani") {
-            ussaniOpeningPage = ussaniPageAtStart(data);
+            ussaniOpeningPage = pollardSection()?.p1 ?? ussaniPageAtStart(data);
           }
         }
 
@@ -3966,6 +4058,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (usesTraditionalStructure() && state.viewingLevel === "bamberg-level")
       sectionLabel.innerText = bambergSelection() ? `Bamberg division ${bambergSelection().display}` : "Bamberg division";
     if (state.viewingLevel === "contents-level") { chapterLabel.innerText = "Table of contents"; sectionLabel.innerText = ""; }
+    const pollard = pollardSection();
+    if (pollard) {
+      bookLabel.innerText = pollardPrologue() ? "Prologue" : "Book " + pollardModule.bookLabel(pollardIndex.book);
+      chapterLabel.innerText = "";
+      sectionLabel.innerText = pollardModule.reference(pollard);
+    }
+    if (pollardHeader && pollardModule) pollardModule.updateHeader(pollardHeader, pollardIndex, pollard);
     if (invalidNieseRequest) {
       if (invalidNieseRequest.book !== null) bookLabel.innerText = "Unsupported Antiquities book";
       sectionLabel.innerText = "Unsupported Niese request";
@@ -4018,9 +4117,10 @@ document.addEventListener("DOMContentLoaded", () => {
         book: parseInt(state.bookNum, 10),
         chapter: state.chapterNum,
         num: state.sectionNum,
-        level: state.viewingLevel
+        level: pollard ? "section-level" : state.viewingLevel
       };
       if (frenchPane) frenchPane.dataset.dehLocation = JSON.stringify(detail);
+      if (pollard) detail.pollard = {section:pollard, units:pollard.parts.map(q => pollardIndex.units[q.i])};
       document.dispatchEvent(new CustomEvent("deh-view-rendered", {detail}));
     }
   };
@@ -4472,6 +4572,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const options = menu => [...(menu?.options || [])]
       .filter(option => option.value && option.value !== "contents" && !option.disabled);
     switch (state.viewingLevel) {
+      case "pollard-level": return pollardSections().map(s => ({pollardNum: s.n, chapterNum: state.chapterNum}));
       case "book-level": return [{bookNum: state.bookNum}];
       case "chapter-level":
         return options(chapterSelectMenu).map(option => ({chapterNum: option.value}));
@@ -4511,6 +4612,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const readingBooks = () => [...bookSelectMenu.options].filter(option => {
     if (!option.value || option.disabled) return false;
+    if (isPollardView()) return option.value === state.bookNum;
     const scheme = {"chapter-level": "chapter", "subchapter-level": "subchapter", "bamberg-level": "bamberg"}[state.viewingLevel];
     if (!usesTraditionalStructure() || !scheme) return true;
     const rows = scheme === "bamberg" ? bambergRegistry : traditionalRegistry;
@@ -4522,10 +4624,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const readingUnitLabel = () => ({
     "book-level": "book", "chapter-level": "chapter", "subchapter-level": "subchapter",
     "bamberg-level": "Bamberg division", "niese-level": "Niese section",
+    "pollard-level": "Pollard section",
     "section-level": sectionLevelUsesNiese() ? "Niese section" : hasAlignmentUnitLevel ? "alignment unit" : "sub-chapter"
   })[state.viewingLevel] || "passage";
 
   const citationReference = () => {
+    const pollard = pollardSection();
+    if (pollard) return pollardModule.citation(pollardIndex, pollard);
     const book = isPreface() ? "1" : String(Number(state.bookNum));
     const bookName = isPreface() ? "Proem" : "Book " + book;
     const niese = state.viewingLevel === "niese-level" ? state.nieseNum
@@ -4598,7 +4703,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const author = activeWork.slug === "deh" ? "" :
         (["bamberg78", "cardwell", "boysen", "froben"].includes(source)
           ? "Flavius Josephus (Latin trans.), " : "Flavius Josephus, ");
-      const reference = nativeCitationReference(source) || citationReference();
+      const usesPollard = pollardSection() &&
+        (!["millet1556", "lauro1544"].includes(source) || document.querySelector(`.pollard-translation[data-source="${source}"]`));
+      const reference = usesPollard ? citationReference() : nativeCitationReference(source) || citationReference();
       const url = new URL(window.location.href);
       if (!url.searchParams.has("book")) url.searchParams.set("book", isPreface() ? "preface" : String(Number(state.bookNum)));
       const link = document.createElement("a");
@@ -4666,6 +4773,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const updateReaderSteps = () => {
     if (citeViewButton) citeViewButton.disabled = readerLoading || !readerHasCitation;
+    if (pollardSelectMenu) pollardSelectMenu.disabled = readerLoading;
     if (!readerFrame || !readerPrevious || !readerNext) return;
     scheduleReaderStepFit();
     readerFrame.setAttribute("aria-busy", String(readerLoading));
@@ -4802,6 +4910,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // Add event listeners.
   const addEventListeners = () => {
     initReaderCitation();
+    pollardSelectMenu?.addEventListener("change", () => setState(() => {
+      const value = pollardSelectMenu.value;
+      const prologue = value.startsWith("prologue-");
+      state.pollardNum = Number(prologue ? value.slice("prologue-".length) : value);
+      state.chapterNum = prologue ? "0" : null;
+      state.sectionNum = null;
+    }));
     window.addEventListener("scroll", scheduleReaderStepFit, {passive: true});
     window.addEventListener("resize", scheduleReaderStepFit);
     readerPrevious?.addEventListener("click", () => advanceReading(-1));
@@ -4813,6 +4928,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       setState(() => {
         const keepContents = state.viewingLevel === "contents-level";
+        if (isPollardView()) {
+          state.bookNum = event.target.value;
+          state.chapterNum = state.sectionNum = null;
+          state.pollardNum = 1;
+          return;
+        }
+        state.pollardNum = null;
         state.bookNum = event.target.value;
         if (keepContents) { clearContentsLocation(); return; }
         if (usesTraditionalStructure()) {
@@ -4911,8 +5033,25 @@ document.addEventListener("DOMContentLoaded", () => {
     nieseNext?.addEventListener("click", () => advanceNiese(1));
     viewingLevelSelectMenu.addEventListener("change", (event) => {
       if (!event.target.matches("input[type=radio]")) return;
-      setState(() => {
+      setState(async () => {
         const nextLevel = event.target.value;
+        if (nextLevel === "pollard-level" && hasPollard()) {
+          const status = document.getElementById("pollard-status");
+          try {
+            pollardIndex = await loadPollardIndex(Number(state.bookNum));
+            const section = pollardSections().find(s => s.parts.some(q => {
+              const unit = pollardIndex.units[q.i];
+              return state.sectionNum ? unit.ordinal === Number(state.sectionNum)
+                : state.chapterNum ? unit.c === Number(state.chapterNum) : false;
+            }));
+            state.pollardNum = section?.n ?? 1;
+            state.viewingLevel = "pollard-level";
+          } catch (error) {
+            status.textContent = error.message;
+          }
+          return;
+        }
+        state.pollardNum = null;
         if (activeWork.slug === "deh" && nextLevel === "ussani-page-level") {
           const page = ussaniOpeningPage || ussaniBookPages[0];
           clearContentsLocation();
@@ -5047,7 +5186,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setState(() => {
       state.bookNum = String(c.book).padStart(2, "0");
       state.chapterNum = String(c.chapter); state.sectionNum = String(c.ordinal);
-      state.nieseNum = null; state.viewingLevel = "section-level";
+      state.nieseNum = null; state.pollardNum = null; state.viewingLevel = "section-level";
     });
   });
 

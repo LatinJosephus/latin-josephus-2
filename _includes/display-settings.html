@@ -204,6 +204,12 @@
               <select id="ussani-page-selector" aria-label="Ussani page number" aria-describedby="ussani-page-status" hidden></select>
             </div>
             <span id="ussani-page-status" role="status"></span>
+            <div class="form-check form-check-inline pollard-option" hidden>
+              <input class="form-check-input" type="radio" name="level-options" id="pollard-level" value="pollard-level">
+              <label class="form-check-label" for="pollard-level">Pollard section</label>
+              <select id="pollard-selector" aria-label="Pollard section number" aria-describedby="pollard-status" hidden></select>
+            </div>
+            <span id="pollard-status" role="status"></span>
             {% endif %}
 
             {% if page.permalink == "/antiquities/" %}

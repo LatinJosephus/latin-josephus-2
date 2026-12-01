@@ -1,5 +1,6 @@
 import {createMilletLoader,indexBook,lineAtoms,codepoints,canonicalIds,locationFromUrl,updateMilletUrl,flowGroups,flowSeparator,folioLabels,readingParts,readingView,chapterMappings,isMilletSourceMode} from './milletCore.js?v=20261117-millet-aligned';
 import {createModernisedMilletLoader,modernisedMilletSelection,modernisedMilletAtoms} from './milletModernised.js?v=20261117-millet-aligned';
+import {translationView as pollardTranslation} from './dehPollard.js?v=20261201-pollard-v2';
 
 const start=()=>{
   const pane=document.getElementById('french'),toggle=document.getElementById('french-pane-select');
@@ -33,7 +34,7 @@ const start=()=>{
   const selectionLabel=()=>chapterSelected()?String(navigation.chapter)==='0'?'Prologue':`${['','I','II','III','IV','V'][navigation.book]}.${navigation.chapter}`:selectedCanonical()?.citation;
   const canonicalLink=c=>{
     const u=updateMilletUrl(location.href,{...state,canonical:c.xml_id});
-    for(const k of ['num','niese','parallel','parallel-work','deh-source','bj-source','aj-source','view','millet-select'])u.searchParams.delete(k);
+    for(const k of ['num','niese','pollard','parallel','parallel-work','deh-source','bj-source','aj-source','view','millet-select'])u.searchParams.delete(k);
     u.searchParams.set('book',c.book);u.searchParams.set('chapter',c.chapter);u.searchParams.set('unit',c.unit);u.hash='';return u;
   };
   const markLatin=()=>{
@@ -134,6 +135,7 @@ const start=()=>{
     for(const[v,t]of [['running','Text — current reading view'],['book','Complete text'],['source','Complete source (original)'],['chapter','Millet chapter'],['page','Folio'],['preliminary','Preliminary matter (original)']])mode.add(new Option(t,v));mode.value=state.mode;
     mode.addEventListener('change',()=>{state.mode=mode.value;if(state.mode!=='running')state.fullParagraphs=false;if(isMilletSourceMode(state.mode)){state.modernised=false;unavailableBook=null;}writeUrl(true);refresh();});
     options.append(label('French display:',mode));
+    const selectedPollard=navigation.pollard&&state.mode==='running';
     const chapters=data.divisions.filter(d=>d.is_native_chapter);
     if(state.mode==='chapter'){
       const menu=el('select',null,{id:'millet-chapter','aria-label':'Printed French chapter'});
@@ -154,13 +156,13 @@ const start=()=>{
     const highlight=label('Highlight correspondences',alignment);highlight.className='millet-highlight-control';highlight.title='Highlight corresponding Millet and Ussani passages';toolbar.append(highlight);
     const folioToggle=el('input',null,{type:'checkbox',id:'millet-folios'});folioToggle.checked=state.folios;
     folioToggle.addEventListener('change',()=>{state.folios=folioToggle.checked;writeUrl(true);rerender();});options.append(label('Show folio labels',folioToggle));
-    if(data.book){
+    if(data.book&&!selectedPollard){
       const units=el('select',null,{id:'millet-ussani','aria-label':'Aligned passage (Ussani)',title:'Select any correspondence in this book, independently of the global sub-chapter selector'});units.add(new Option(chapterNavigation()?'Whole Ussani chapter':'Select a correspondence…',''));
       for(const [id,records]of index.byCanonical){const c=(records[0].canonical_targets||[records[0].canonical]).find(c=>c.xml_id===id);units.add(new Option(c.citation,id));}
       units.value=state.canonical||'';units.addEventListener('change',()=>{if(units.value)choose(units.value,true);else if(chapterNavigation()){unitOverride=false;state.canonical=null;writeUrl(true);rerender();}});options.append(label('Aligned passage:',units));
     }
     const view=readingView(data,state,chapterSelected()?{...navigation,level:'chapter-level'}:navigation,state.canonical);
-    if(modernBook&&view.included&&view.lines.length){
+    if(!selectedPollard&&modernBook&&view.included&&view.lines.length){
       const context=button(state.fullParagraphs?'Show aligned French':'Show full paragraphs',()=>{
         state.fullParagraphs=!state.fullParagraphs;
         writeUrl(true);rerender();
@@ -172,6 +174,14 @@ const start=()=>{
     }
     const share=el('a','Link',{id:'millet-share',href:updateMilletUrl(location.href,state).href,title:'Link to this French view','aria-label':'Link to this French view'});toolbar.append(about,settings,share);
     controls.append(toolbar);
+    if(selectedPollard){
+      pane.append(controls,pollardTranslation(modernBook?'modern':'millet',navigation.pollard));
+      pane.dataset.milletReady=String(data.book);
+      pane.dataset.milletVersion=data.version;
+      pane.dataset.milletEdition=modernBook?'modernised':'original';
+      writeUrl();share.href=location.href;
+      return;
+    }
     const status=disclosure('millet-status','Correspondence'),mm=selectedMappings(),mappedIds=new Set(mm.map(m=>m.id));status.className='millet-status';
     status.firstElementChild.title='About the selected Millet–Ussani correspondence';
     const ll=view.lines,visibleIds=new Set(ll.map(l=>l.TEI_line_id)),all=mm.flatMap(m=>m.fragments),shown=all.filter(f=>visibleIds.has(f.line));

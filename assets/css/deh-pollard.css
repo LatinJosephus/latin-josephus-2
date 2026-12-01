@@ -1,0 +1,53 @@
+.pollard-option[hidden], #pollard-selector[hidden], #pollard-header[hidden] {
+  display: none !important;
+}
+
+#pollard-selector {
+  margin-inline-start: .5rem;
+}
+
+#pollard-status:not(:empty) {
+  display: block;
+}
+
+.pollard-references {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  margin: .45rem 0 .8rem;
+  padding-inline: .75rem;
+  font-size: .92rem;
+}
+
+.pollard-translation {
+  margin-top: .6rem;
+}
+
+.pollard-correlation {
+  font-size: .87rem;
+  font-weight: 600;
+  margin: .55em 0;
+}
+
+.pollard-source {
+  font-size: .86rem;
+  margin: .45em 0;
+}
+
+.pollard-translation-text {
+  white-space: pre-line;
+}
+
+.pollard-translation-part + .pollard-translation-part {
+  margin-top: .8rem;
+}
+
+.pollard-context {
+  font: inherit;
+  font-size: .88rem;
+  color: inherit;
+  border: 1px solid currentColor;
+  padding: .25rem .55rem;
+  border-radius: .22rem;
+  background: transparent;
+}

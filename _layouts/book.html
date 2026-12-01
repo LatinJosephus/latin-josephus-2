@@ -31,6 +31,7 @@ layout: default
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/lauro.css">
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/deh-commentary.css">
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/ussani-lines.css?v=20261122-full">
+    <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/deh-pollard.css?v=20261201-pollard-v1">
     {% endif %}
     <!-- Font Awesome -->
     <link
@@ -73,6 +74,7 @@ layout: default
       <p id="reader-citation-status" role="status"></p>
     </dialog>
     {% if page.permalink == '/deh/' %}
+    <div id="pollard-header" hidden></div>
     {% include deh-parallels.html %}
     {% endif %}
     <div id="reader-frame" class="reader-frame">

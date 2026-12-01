@@ -1,4 +1,5 @@
 import {createLauroLoader,indexBook,lineAtoms,canonicalIds,locationFromUrl,updateLauroUrl,flowGroups,flowSeparator,folioLabels,readingParts,readingView,chapterMappings,readerText,editorialLabel} from './lauroCore.js';
+import {translationView as pollardTranslation} from './dehPollard.js?v=20261201-pollard-v2';
 
 const start=()=>{
   const pane=document.getElementById('italian'),toggle=document.getElementById('italian-pane-select');
@@ -28,7 +29,7 @@ const start=()=>{
   const selectionLabel=()=>chapterSelected()?String(navigation.chapter)==='0'?'Prologue':`${['','I','II','III','IV','V'][navigation.book]}.${navigation.chapter}`:selectedCanonical()?.citation;
   const canonicalLink=c=>{
     const u=updateLauroUrl(location.href,{...state,canonical:c.xml_id});
-    for(const k of ['num','niese','parallel','parallel-work','deh-source','bj-source','aj-source','view','lauro-select'])u.searchParams.delete(k);
+    for(const k of ['num','niese','pollard','parallel','parallel-work','deh-source','bj-source','aj-source','view','lauro-select'])u.searchParams.delete(k);
     u.searchParams.set('book',c.book);u.searchParams.set('chapter',c.chapter);u.searchParams.set('unit',c.unit);u.hash='';return u;
   };
   const markLatin=()=>{
@@ -66,6 +67,7 @@ const start=()=>{
     for(const[v,t]of [['running','Text — current reading view'],['book','Complete Italian text'],['source','Source lines'],['chapter','Lauro chapter'],['page','Folio']])mode.add(new Option(t,v));mode.value=state.mode;
     mode.addEventListener('change',()=>{state.mode=mode.value;writeUrl(true);refresh();});
     options.append(label('Italian display:',mode));
+    const selectedPollard=navigation.pollard&&state.mode==='running';
     const chapters=data.divisions.filter(d=>d.is_native_chapter);
     if(state.mode==='chapter'){
       const menu=el('select',null,{id:'lauro-chapter','aria-label':'Printed Italian chapter'});
@@ -86,13 +88,20 @@ const start=()=>{
     const highlight=label('Highlight correspondences',alignment);highlight.className='lauro-highlight-control';highlight.title='Highlight corresponding Lauro and Ussani passages';toolbar.append(highlight);
     const folioToggle=el('input',null,{type:'checkbox',id:'lauro-folios'});folioToggle.checked=state.folios;
     folioToggle.addEventListener('change',()=>{state.folios=folioToggle.checked;writeUrl(true);rerender();});options.append(label('Show folio labels',folioToggle));
-    if(data.book){
+    if(data.book&&!selectedPollard){
       const units=el('select',null,{id:'lauro-ussani','aria-label':'Aligned passage (Ussani)',title:'Select any correspondence in this book, independently of the global sub-chapter selector'});units.add(new Option(chapterNavigation()?'Whole Ussani chapter':'Select a correspondence…',''));
       for(const [id,records]of index.byCanonical){const c=(records[0].canonical_targets||[records[0].canonical]).find(c=>c.xml_id===id);units.add(new Option(c.citation,id));}
       units.value=state.canonical||'';units.addEventListener('change',()=>{if(units.value)choose(units.value,true);else if(chapterNavigation()){unitOverride=false;state.canonical=null;writeUrl(true);rerender();}});options.append(label('Aligned passage:',units));
     }
     const share=el('a','Link',{id:'lauro-share',href:updateLauroUrl(location.href,state).href,title:'Link to this Italian view','aria-label':'Link to this Italian view'});toolbar.append(about,settings,share);
     controls.append(toolbar);
+    if(selectedPollard){
+      pane.append(controls,pollardTranslation('lauro',navigation.pollard));
+      pane.dataset.lauroReady=String(data.book);
+      pane.dataset.lauroVersion=data.version;
+      writeUrl();share.href=location.href;
+      return;
+    }
     const status=disclosure('lauro-status','Correspondence'),mm=selectedMappings(),mappedIds=new Set(mm.map(m=>m.id));status.className='lauro-status';
     status.firstElementChild.title='About the selected Lauro–Ussani correspondence';
     const view=readingView(data,state,chapterSelected()?{...navigation,level:'chapter-level'}:navigation,state.canonical),ll=view.lines,visibleIds=new Set(ll.map(l=>l.TEI_line_id)),all=mm.flatMap(m=>m.fragments),shown=all.filter(f=>visibleIds.has(f.line));
