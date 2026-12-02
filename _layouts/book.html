@@ -10,7 +10,7 @@ layout: default
 {% assign facsimile_version = '20261127-bamberg79-crops' %}
 {% elsif page.permalink == '/deh/' %}
 {% assign facsimile_work = 'deh' %}
-{% assign facsimile_version = '20261201-nal1490' %}
+{% assign facsimile_version = '20261201-nal1490-witness-label' %}
 {% endif %}
 
 <!DOCTYPE html>
@@ -35,7 +35,7 @@ layout: default
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/deh-commentary.css">
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/ussani-lines.css?v=20261122-full">
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/deh-pollard.css?v=20261201-pollard-v1">
-    <link rel="stylesheet" href="{{ '/assets/css/deh-facsimiles.css' | relative_url }}?v=20261201-nal1490">
+    <link rel="stylesheet" href="{{ '/assets/css/deh-facsimiles.css' | relative_url }}?v=20261201-nal1490-witness-label">
     {% endif %}
     <!-- Font Awesome -->
     <link
@@ -150,7 +150,7 @@ layout: default
     </div>
     <p id="reader-step-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
     {% if facsimile_work == 'deh' %}
-    <script src="{{ '/assets/js/dehFacsimiles.js' | relative_url }}?v=20261201-nal1490"></script>
+    <script src="{{ '/assets/js/dehFacsimiles.js' | relative_url }}?v=20261201-nal1490-witness-label"></script>
     {% endif %}
   </body>
 </html>

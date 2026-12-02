@@ -7,6 +7,7 @@
   const status = document.getElementById("deh-facsimiles-status");
   const witnesses = document.getElementById("deh-facsimiles-witnesses");
   const catalogueURL = new URL(panel.dataset.catalogueUrl, location.href);
+  const manuscriptsURL = new URL(panel.dataset.manuscriptsUrl, location.href);
   const bookLabels = ["Prologue", "I", "II", "III", "IV", "V"];
   const maps = new Map();
   let catalogue;
@@ -141,8 +142,12 @@
 
   function renderWitness(witness, selection, record) {
     const entry = node("li");
-    entry.append(node("h3", witness.label, "facsimile-witness-name"),
-      node("p", witness.shelfmark, "facsimile-shelfmark"));
+    const label = node("h3", "", "facsimile-witness-name");
+    const manuscript = node("a", witness.label);
+    manuscript.href = new URL("#" + witness.id, manuscriptsURL).href;
+    label.append(manuscript);
+    entry.append(label);
+    if (witness.note) entry.append(node("p", witness.note, "deh-facsimile-note"));
     if (!record) {
       const end = witness.extent.end;
       const beyond = selection.b > end.book ||
@@ -168,11 +173,6 @@
       }
       entry.append(folios);
     }
-    const catalogueLink = new URL(panel.dataset.manuscriptsUrl, location.href);
-    catalogueLink.hash = witness.id;
-    const details = node("p", "", "deh-facsimile-catalogue");
-    details.append(link(catalogueLink, "Catalogue"));
-    entry.append(details);
     return entry;
   }
 
