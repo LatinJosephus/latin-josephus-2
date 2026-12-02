@@ -69,6 +69,8 @@ Some texts were transcribed for this project; others draw on existing digital ed
 
 - **Cardwell’s _Bellum Judaicum_.** The electronic text was made in 2017 by OCR from three different scans of the printed edition. It was corrected with AI assistance in 2026. [Google Books: volume II](https://books.google.ca/books?id=zoENAAAAQAAJ&printsec=frontcover).
 
+- **Froben’s _Bellum Judaicum_ (1524).** The prologue and all seven books were transcribed in Transkribus and proofread against the [digitised Basel copy](https://www.e-rara.ch/bau_1/content/titleinfo/27897140) (UBH FQ I 5). The text can be read alongside Cardwell by Niese section or browsed by Froben’s printed divisions and pages.
+
 - **Boysen’s _Contra Apionem_.** The starting point was the [Open Greek and Latin](https://github.com/OpenGreekAndLatin/csel-dev) digital transcription of Boysen’s 1898 edition. This was corrected and aligned for the site. [Printed edition: Internet Archive](https://archive.org/details/flaviilosephiope37joseuoft).
 
 - **Ussani’s _De excidio Hierosolymitano_.** The electronic text is based on the digilibLT transcription of Ussani’s 1932 edition, with corrections made for this project. [Printed edition: Google Books](https://books.google.com/books?id=RWcwAAAAYAAJ&printsec=frontcover).
