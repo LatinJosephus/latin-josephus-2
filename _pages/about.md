@@ -57,7 +57,7 @@ In autumn of 2026, the content and website were thoroughly updated and expanded 
 
 [Latin Josephus 3.0 — Read the release announcement]({{ '/releases/3.0/' | relative_url }})
 
- 1. The [*De excidio Hierosolymitano*]({{site.baseurl}}/deh/) was added in Ussani’s Latin edition, with Richard Pollard’s English translation, Jean Millet’s French translation (1556), and Pietro Lauro’s Italian translation (1544). The reader includes early medieval manuscript annotations and an [English commentary]({{site.baseurl}}/texts/#deh-commentary), with notes drawn from Dominique Estève’s thesis among other sources. Its [parallel passage tool]({{site.baseurl}}/deh/?book=1&chapter=15&unit=3&parallel=deh-1-15-3&deh-source=pollard) lets readers compare Ussani’s Latin or Pollard’s English (v1.2) with the *Jewish War* and the *Antiquities* side by side.
+ 1. The [*De excidio Hierosolymitano*]({{site.baseurl}}/deh/) was added in Ussani’s Latin edition, with Richard Pollard’s English translation, Jean Millet’s French translation (1556), and Pietro Lauro’s Italian translation (1544). The reader includes early medieval manuscript annotations and an [English commentary]({{site.baseurl}}/texts/#deh-commentary), with notes drawn from Dominique Estève’s thesis among other sources. Its [parallel passage tool]({{site.baseurl}}/deh/?book=1&chapter=15&unit=3&parallel=deh-1-15-3&deh-source=pollard) lets readers compare Ussani’s Latin or Pollard’s English (v1.2) with the *Jewish War* and the *Antiquities* side by side. Links between the *De excidio* and corresponding passages in the *Jewish War* and *Antiquities* now work in both directions. The tool adds 40 comparisons drawn from A. A. Bell Jr.’s 1977 dissertation and offers Froben’s 1524 Latin for both works.
  2. The [*Against Apion*]({{site.baseurl}}/contra-apionem/) was added.
  3. The Latin texts of the *Antiquities* and *Jewish War* were carefully corrected, removing thousands of mistakes.
  4. The Greek text was added for the *Jewish War*.
@@ -65,11 +65,21 @@ In autumn of 2026, the content and website were thoroughly updated and expanded 
  6. Thomas Lodge’s [English translations (1602)]({{site.baseurl}}/texts/lodge/), which draw on the Latin and French, were added for the *Antiquities*, *Jewish War*, and *Against Apion*.
  7. A complete transcription of [Froben’s 1524 *Antiquities*]({{site.baseurl}}/texts/froben-1524/), including the Proem and all twenty books, was added alongside the Bamberg text.
  8. A [search and concordance tool]({{site.baseurl}}/search/) was added for the Latin texts, English, French and Italian translations, and manuscript annotations.
- 9. A [catalogue of over 500 Latin Josephus manuscripts]({{site.baseurl}}/manuscripts/) was added. Recent updates include [Boysen’s sigla and manuscript families]({{site.baseurl}}/manuscripts/#ljm-ref-boysen) for *Against Apion*, a [witness in Trento]({{site.baseurl}}/manuscripts/#ljm-A0020), and revised records for Casanatense 718 and 719.
+ 9. A [catalogue of over 500 Latin Josephus manuscripts]({{site.baseurl}}/manuscripts/) was added. Recent updates include [Boysen’s sigla and manuscript families]({{site.baseurl}}/manuscripts/#ljm-ref-boysen) for *Against Apion*, a [witness in Trento]({{site.baseurl}}/manuscripts/#ljm-A0020), and revised records for Casanatense 718 and 719. Each record now has a permanent ID and a direct link. The catalogue’s 551 records include [Paris, BnF, lat. 5500]({{site.baseurl}}/manuscripts/#LJ-UKFW), where Jean-Félix Aubé-Pronce identified an incomplete copy of the *De excidio*.
  10. A [survey of early medieval library catalogues]({{site.baseurl}}/library-catalogues/) traces references to Josephus and Hegesippus in booklists, inventories, and records of gifts up to c. 1000.
  11. The [Background page]({{site.baseurl}}/background/) was expanded with an introduction to Josephus and his works, their Latin versions, and a bibliography.
  12. All four readers gained a **Cite this view** button that copies a citation for the selected passage and edition, with a link back to that view.
- 13. A [modernised reading of Jean Millet’s French DEH (1556)]({{site.baseurl}}/deh/?book=1&chapter=2&unit=1&french=millet1556&millet-edition=modernised) was added. It follows the selected Ussani unit, with **Show full paragraphs** available for context. The original transcription opens by default.
+ 13. A [modernised reading of Jean Millet’s French DEH (1556)]({{site.baseurl}}/deh/?book=1&chapter=2&unit=1&french=millet1556&millet-edition=modernised) was added. It follows the selected Ussani unit or Pollard section. **Show full paragraphs** gives context in the Ussani view. The original transcription opens by default.
+
+### Latin Josephus 3.1
+{: #latin-josephus-3-1}
+
+December 2026
+
+ 1. **[Manuscript facsimiles]({{site.baseurl}}/texts/#manuscript-facsimiles).** Readers can now see manuscript crops alongside the corresponding passages. The *Jewish War* has images from six witnesses. The *Antiquities* additions include Monte Cassino 124, Florence Plut. 66.2, Valenciennes 546, and selected images from Cimelio 1 and Monti’s transcript. The first *De excidio* manuscript in the reader is the late ninth-century Paris, BnF, NAL 1490.
+ 2. **[Pollard sections]({{site.baseurl}}/deh/?book=1&pollard=33).** All five books of the *De excidio* can now be read and cited by shorter numbered sections. The same numbers help readers find the corresponding passages in the English, French and Italian translations.
+ 3. **[Froben’s 1524 *Jewish War*]({{site.baseurl}}/texts/froben-1524/bellum/).** The complete Latin transcription, including the prologue, is now searchable. It can be read alongside Cardwell by Niese section or browsed by Froben’s printed divisions and pages.
+ 4. **Ussani’s printed pages and lines.** The *De excidio* reader can open directly to a page of Ussani’s 1932 edition and display its page and line numbers throughout all five books.
 
 For details on the texts and how they were prepared, see [Our editions and translations]({{site.baseurl}}/texts/).
 
@@ -79,12 +89,12 @@ The Latin transcription was very thoroughly checked and corrected in autumn of 2
 
 ## How to cite:
 
-Give the work, the passage reference displayed in the reader, a link to the passage, and the date of access. For the _Antiquities_, _Bellum Judaicum_ and _Contra Apionem_, use the book and Niese section where available. For _De excidio Hierosolymitano_, use the book, chapter and paragraph, or the Prologue paragraph. Suggested forms for the Latin texts are:
+Give the work, the passage reference displayed in the reader, a link to the passage, and the date of access. For the _Antiquities_, _Bellum Judaicum_ and _Contra Apionem_, use the book and Niese section where available. For _De excidio Hierosolymitano_, give the book and Pollard section or Ussani’s book, chapter and paragraph. For the Prologue, give the paragraph number. Suggested forms for the Latin texts are:
 
 -   Flavius Josephus (Latin trans.), _Antiquities_, book and Niese section, eds. R.M. Pollard, J. Timmermann, J. di Gregorio, M. Laprade, and J.-F. Aubé-Pronce, 2013–2019, revised 2026, [_Latin Josephus Project_]({{site.baseurl}}/antiquities/).
 -   Flavius Josephus (Latin trans.), _Bellum Judaicum_, book and Niese section, ed. E. Cardwell (1837), electronic edition by R.M. Pollard, 2017, revised 2026, [_Latin Josephus Project_]({{site.baseurl}}/bellum-judaicum/).
 -   Flavius Josephus (Latin trans.), _Contra Apionem_, book and Niese section, ed. K. Boysen (1898), electronic edition by R.M. Pollard, 2026, [_Latin Josephus Project_]({{site.baseurl}}/contra-apionem/).
--   _De excidio Hierosolymitano_, book, chapter and paragraph, ed. V. Ussani (1932), electronic edition by R.M. Pollard, 2026, [_Latin Josephus Project_]({{site.baseurl}}/deh/).
+-   _De excidio Hierosolymitano_, book and Pollard section or Ussani reference, ed. V. Ussani (1932), electronic edition by R.M. Pollard, 2026, [_Latin Josephus Project_]({{site.baseurl}}/deh/).
 
 When citing a Greek text, a translation, or a manuscript annotation, also identify the editor, translator or manuscript shown in the reader.
 

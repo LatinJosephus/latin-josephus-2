@@ -30,6 +30,10 @@ Notes on the editions, translations, manuscript annotations and textual correspo
 - Available at the bottom of the reader is an edition of marginal and other annotations added to a variety of late antique and early medieval copies of the Josephan corpus: the *Antiquities*, the *Jewish War* and *DEH*.
 - See the [manuscript sources](#manuscript-annotation-sources) below, or [search the annotations]({{site.baseurl}}/search/?content=annotations).
 
+## Manuscript facsimiles
+
+In the *Antiquities*, *Jewish War* and *De excidio*, choose **Manuscript facsimiles** to see the relevant part of the manuscript page beside the text you’re reading. The crops do some of the work of a critical apparatus by letting you check the edition against additional witnesses and see for yourself where their readings differ.
+
 ## Translations
 
 - [Whiston (1737) — English *Antiquities*, *Jewish War* and *Against Apion*]({{site.baseurl}}/texts/whiston/).
@@ -40,8 +44,12 @@ Notes on the editions, translations, manuscript annotations and textual correspo
     <a href="{{ '/assets/downloads/deh/deh-pollard-english.epub' | relative_url }}" download aria-label="Download the English DEH as EPUB">EPUB</a> ·
     <a href="{{ '/assets/downloads/deh/deh-pollard-english.pdf' | relative_url }}" download aria-label="Download the English DEH as PDF">PDF</a>
   </span>
-- [Millet (1556) — French DEH]({{site.baseurl}}/texts/millet-1556/). [Modernised French]({{site.baseurl}}/deh/?book=1&chapter=2&unit=1&french=millet1556&millet-edition=modernised) follows the selected Ussani unit. Choose **Show full paragraphs** for context. The original transcription opens by default.
+- [Millet (1556) — French DEH]({{site.baseurl}}/texts/millet-1556/). [Modernised French]({{site.baseurl}}/deh/?book=1&chapter=2&unit=1&french=millet1556&millet-edition=modernised) follows the selected Ussani unit or Pollard section. Choose **Show full paragraphs** in the Ussani view for context. The original transcription opens by default.
 - [Lauro (1544) — Italian DEH]({{site.baseurl}}/texts/lauro-1544/).
+
+## Pollard sections
+
+We’ve divided longer passages of the *De excidio* at sentence boundaries to make them easier to cite and compare. The sections are numbered from §1 in each book. The same numbers help you find the passage in English, French or Italian, and the reader gives the corresponding Ussani reference.
 
 ## DEH commentary
 
@@ -74,8 +82,6 @@ Some texts were transcribed for this project; others draw on existing digital ed
 - **Pollard.** The English DEH was drafted by AI from the Latin, under Richard Matthew Pollard’s supervision and editorial direction. Subsequent review included systematic comparisons with Millet and Lauro, leading to revisions approved by Pollard.
 
 - **Millet and Lauro.** Google Books scans of the French edition of [1556](https://books.google.com/books?id=DedoAAAAcAAJ&printsec=frontcover) and the Italian edition of [1544](https://books.google.com/books?id=Ozkwtn9R1pMC&printsec=frontcover) were transcribed with Transkribus. The resulting texts underwent human-guided AI audits against the scans.
-
-The DEH texts and translations are brought together using Ussani’s book, chapter and paragraph divisions.
 
 ### Manuscript annotation sources
 

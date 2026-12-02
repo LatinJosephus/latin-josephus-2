@@ -11,7 +11,7 @@ For 1000 years, medieval readers eagerly studied the works of the Jewish histori
 
 This project allows the scholars of today to read Josephus in the Latin versions known during the Middle Ages, including these notes, alongside the original Greek, and translations into English, French, and Italian.
 
-This site was thoroughly revised and expanded in autumn of 2026 to [Latin Josephus 3.0 — Read the release announcement]({{ '/releases/3.0/' | relative_url }})
+See what’s new in [Latin Josephus 3.1]({{site.baseurl}}/about/#latin-josephus-3-1). [Read the 3.0 release announcement]({{site.baseurl}}/releases/3.0/).
 
 ___
 
