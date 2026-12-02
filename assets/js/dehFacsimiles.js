@@ -80,7 +80,13 @@
   }
 
   function opening(witness, part) {
-    return witness.digitisation.url + "/f" + part.view + ".item";
+    return witness.digitisation.openingURL?.replace("{view}", part.view) || null;
+  }
+
+  function passageParts(record) {
+    if (record.status === "omitted") return [record.context];
+    if (record.status === "lacuna") return record.context;
+    return record.parts;
   }
 
   function openPassage(witness, selection, record, opener) {
@@ -100,16 +106,16 @@
     if (record.note) dialog.append(node("p", record.note, "deh-facsimile-note"));
 
     const omitted = record.status === "omitted";
-    const parts = omitted ? [record.context] : record.parts;
-    for (const part of parts) {
+    const lacuna = record.status === "lacuna";
+    for (const part of passageParts(record)) {
       const folio = "f. " + part.folio;
       const item = node("section");
-      item.append(node("h3", folio));
+      item.append(node("h3", part.label ? folio + " · " + part.label : folio));
       if (part.note) item.append(node("p", part.note, "deh-facsimile-note"));
       const url = new URL(part.file, witness.imageDirectory);
       const image = node("img");
       image.alt = omitted ? "Line showing the omission on " + folio :
-        citation(selection) + " on " + folio;
+        lacuna ? "Lacuna boundary on " + folio : citation(selection) + " on " + folio;
       image.width = part.width;
       image.height = part.height;
       image.decoding = "async";
@@ -125,7 +131,9 @@
         unavailable.hidden = false;
       }, {once: true});
       image.src = url.href;
-      item.append(full, unavailable, link(opening(witness, part), "Open in Gallica"));
+      item.append(full, unavailable);
+      const source = opening(witness, part);
+      if (source) item.append(link(source, witness.digitisation.openingLabel));
       dialog.append(item);
     }
     const credit = node("p", "Source ", "facsimile-image-credit");
@@ -140,7 +148,7 @@
     dialog.showModal();
   }
 
-  function renderWitness(witness, selection, record) {
+  function renderWitness(witness, selection, record, loadFailed = false) {
     const entry = node("li");
     const label = node("h3", "", "facsimile-witness-name");
     const manuscript = node("a", witness.label);
@@ -148,27 +156,37 @@
     label.append(manuscript);
     entry.append(label);
     if (witness.note) entry.append(node("p", witness.note, "deh-facsimile-note"));
-    if (!record) {
+    if (loadFailed) {
+      entry.append(node("p", "Facsimiles for this manuscript could not be loaded.", "facsimiles-status"));
+    } else if (!record) {
       const end = witness.extent.end;
       const beyond = selection.b > end.book ||
         (selection.b === end.book && selection.n > end.section);
-      entry.append(node("p", beyond ? witness.extent.trailing : "No crop is available for this section.",
+      const message = beyond && witness.extent.trailing || "No crop is available for this section.";
+      entry.append(node("p", message,
         "facsimiles-status"));
     } else {
-      const omitted = record.status === "omitted";
-      if (omitted || record.status === "partial") {
-        entry.append(node("p", omitted ? "Section omitted in this manuscript." : "Partial section.",
-          "facsimile-shelfmark"));
-      }
-      const button = node("button", omitted ? "Show omission" : "Show passage", "facsimile-show-passage");
+      const caption = {
+        omitted: "Section omitted in this manuscript.",
+        partial: "Partial section.",
+        lacuna: "Lacuna in this manuscript.",
+      }[record.status];
+      if (caption) entry.append(node("p", caption, "facsimile-shelfmark"));
+      const action = {omitted: "Show omission", lacuna: "Show lacuna"}[record.status] || "Show passage";
+      const button = node("button", action, "facsimile-show-passage");
       button.type = "button";
       button.setAttribute("aria-haspopup", "dialog");
       button.addEventListener("click", () => openPassage(witness, selection, record, button));
       entry.append(button);
       const folios = node("ul", "", "facsimile-folios");
-      for (const part of omitted ? [record.context] : record.parts) {
+      const seen = new Set();
+      for (const part of passageParts(record)) {
+        if (seen.has(part.folio)) continue;
+        seen.add(part.folio);
         const item = node("li");
-        item.append(link(opening(witness, part), "f. " + part.folio));
+        const label = "f. " + part.folio;
+        const source = opening(witness, part);
+        item.append(source ? link(source, label) : node("span", label));
         folios.append(item);
       }
       entry.append(folios);
@@ -196,8 +214,12 @@
     try {
       const records = await loadCatalogue();
       const results = await Promise.all(records.map(async witness => {
-        const map = await loadBook(witness, selection.b);
-        return renderWitness(witness, selection, map?.sections[selection.n]);
+        try {
+          const map = await loadBook(witness, selection.b);
+          return renderWitness(witness, selection, map?.sections[selection.n]);
+        } catch {
+          return renderWitness(witness, selection, null, true);
+        }
       }));
       if (time !== version) return;
       witnesses.append(...results);
