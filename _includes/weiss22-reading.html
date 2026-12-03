@@ -1,0 +1,53 @@
+  <nav class="weiss-controls" aria-label="Manuscript navigation and display" hidden>
+    <div class="weiss-pages">
+      <a class="weiss-step" id="weiss-previous" rel="prev" aria-label="Previous folio">←</a>
+      <label for="weiss-folio">Folio</label>
+      <select id="weiss-folio"></select>
+      <a class="weiss-step" id="weiss-next" rel="next" aria-label="Next folio">→</a>
+    </div>
+    <div class="weiss-register">
+      <label for="weiss-book">Chapter registers</label>
+      <select id="weiss-book" aria-label="Go to a book's chapter register">
+        <option value="">Choose a book</option>
+      </select>
+    </div>
+    <fieldset class="weiss-numbering">
+      <legend class="sr-only">Numbering</legend>
+      <label><input id="weiss-show-line-numbers" type="checkbox" autocomplete="off"> Line numbers</label>
+      <label><input id="weiss-show-folio-numbers" type="checkbox" autocomplete="off"> Folio numbers</label>
+    </fieldset>
+  </nav>
+  <p class="weiss-status" id="weiss-status" role="status">Loading the folio index…</p>
+  <div id="weiss-sheet" class="weiss-sheet" hidden>
+    <article class="weiss-transcript{% unless include.pane %} pane{% endunless %}" aria-labelledby="weiss-latin-heading">
+      <header class="weiss-folio-header">
+        {% if include.pane %}
+        <h4 class="sr-only" id="weiss-latin-heading"><span id="weiss-folio-heading" tabindex="-1"></span></h4>
+        {% else %}
+        <h2 id="weiss-latin-heading">Latin <span class="sr-only" id="weiss-folio-heading" tabindex="-1"></span></h2>
+        {% endif %}
+        <a id="weiss-image" target="_blank" rel="noopener" hidden>View manuscript image <span aria-hidden="true">↗</span></a>
+      </header>
+      <div id="weiss-lines" class="weiss-lines" lang="la"></div>
+    </article>
+    <aside id="weiss-apparatus" class="weiss-apparatus" aria-labelledby="weiss-apparatus-heading">
+      {% if include.pane %}
+      <h4 id="weiss-apparatus-heading">Manuscript annotations</h4>
+      {% else %}
+      <h2 id="weiss-apparatus-heading">Manuscript annotations</h2>
+      {% endif %}
+      <div id="weiss-notes"></div>
+    </aside>
+  </div>
+  <details class="weiss-key">
+    <summary>Transcription signs</summary>
+    <dl>
+      <dt>¬</dt><dd>Word continues on the following manuscript line.</dd>
+      <dt>\[…]/</dt><dd>Raised or interlinear writing.</dd>
+      <dt>[[…]]</dt><dd>Cancelled letters or text.</dd>
+      <dt>[…]</dt><dd>Lost text.</dd>
+      <dt class="weiss-uncertain">Underlined text</dt><dd>An uncertain reading. The transcription may also mark uncertainty with brackets.</dd>
+      <dt>[illegible], [rubbed traces]</dt><dd>Visible writing that cannot be read securely, or surviving traces of erasure.</dd>
+    </dl>
+  </details>
+  <noscript><p>Enable JavaScript to select and read folios.</p></noscript>

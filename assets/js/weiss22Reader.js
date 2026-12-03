@@ -3,6 +3,9 @@
   if (!reader) return;
 
   const byId = (id) => document.getElementById(id);
+  const paneToggle = byId("weiss-pane-select");
+  const fullReader = byId("weiss-full-reader");
+  const folioParam = paneToggle ? "weiss-folio" : "folio";
   const controls = reader.querySelector(".weiss-controls");
   const folioSelect = byId("weiss-folio");
   const bookSelect = byId("weiss-book");
@@ -20,7 +23,10 @@
   const source = new URL(reader.dataset.source, location.href);
   const folioLabel = (folio) => "f. " + folio.replace(/^f/, "");
   const noteId = (note) => "weiss-note-" + note.id;
+  const lineId = (id) => paneToggle ? "weiss-line-" + id : id;
+  const openings = new Map();
   let folios = [];
+  let indexRequest;
   let activeFolio = "";
   let currentRequest = 0;
 
@@ -134,7 +140,7 @@
       const joinNext = line.kind !== "addition" && next?.kind === line.kind
         && line.text.endsWith("¬") && /^\p{L}/u.test(next.text) && !linkedNotes.has(line.id);
       const row = element("span", "weiss-line");
-      row.id = line.id;
+      row.id = lineId(line.id);
       if (line.number) {
         const marker = element("span", "weiss-line-number", line.number);
         marker.title = "Line " + line.number;
@@ -172,7 +178,7 @@
     data.notes.forEach((note, number) => {
       const entry = element("section", "weiss-note");
       entry.id = noteId(note);
-      entry.append(element("h3", "weiss-note-heading", (number + 1) + ". " + describeKind(note.kind)));
+      entry.append(element(paneToggle ? "h5" : "h3", "weiss-note-heading", (number + 1) + ". " + describeKind(note.kind)));
 
       const readings = note.readings?.length ? note.readings : [{ kind: note.kind, text: note.reading }];
       for (const value of readings) {
@@ -187,7 +193,7 @@
 
       for (const anchor of note.anchors) {
         const number = lineNumbers.get(anchor);
-        entry.append(fragmentLink(anchor, number ? "Back to line " + number : "Back to text", "weiss-note-return"));
+        entry.append(fragmentLink(lineId(anchor), number ? "Back to line " + number : "Back to text", "weiss-note-return"));
       }
       content.append(entry);
     });
@@ -195,16 +201,23 @@
     apparatus.hidden = data.notes.length === 0;
   }
 
+  function weissFragment(hash) {
+    return hash.startsWith("#weiss-line-") || hash.startsWith("#weiss-note-");
+  }
+
   function folioUrl(folio, fragment = "") {
     const url = new URL(location.href);
-    url.searchParams.set("folio", folio.replace(/^f/, ""));
-    url.hash = fragment;
+    url.searchParams.set(folioParam, folio.replace(/^f/, ""));
+    if (paneToggle) url.searchParams.set("weiss", "1");
+    if (fragment || !paneToggle || weissFragment(url.hash)) url.hash = fragment;
     return url.href;
   }
 
   function requestedFolio() {
-    const value = new URLSearchParams(location.search).get("folio") || "";
-    const normalized = value.startsWith("f") ? value : "f" + value;
+    const params = new URLSearchParams(location.search);
+    const value = params.get(folioParam);
+    if (paneToggle && value === null) return openings.get(String(Number(params.get("book")))) || folios[0];
+    const normalized = value?.startsWith("f") ? value : "f" + value;
     return folios.includes(normalized) ? normalized : folios[0];
   }
 
@@ -225,6 +238,12 @@
     }
   }
 
+  function updateSteps(folio) {
+    const position = folios.indexOf(folio);
+    setStep("weiss-previous", folios[position - 1]);
+    setStep("weiss-next", folios[position + 1]);
+  }
+
   async function showFolio(folio, { push = false, fragment = "" } = {}) {
     const request = ++currentRequest;
     status.textContent = "Loading " + folioLabel(folio) + "…";
@@ -239,21 +258,28 @@
       if (data.image_url) image.href = data.image_url;
       else image.removeAttribute("href");
       image.hidden = !data.image_url;
+      if (fullReader) {
+        const url = new URL(reader.dataset.fullReader, location.href);
+        url.searchParams.set("folio", folio.replace(/^f/, ""));
+        fullReader.href = url.href;
+      }
 
-      const position = folios.indexOf(folio);
       folioSelect.value = folio;
       bookSelect.selectedIndex = 0;
-      setStep("weiss-previous", folios[position - 1]);
-      setStep("weiss-next", folios[position + 1]);
       if (push && folioUrl(folio, fragment) !== location.href) {
         history.pushState(null, "", folioUrl(folio, fragment));
+      } else if (paneToggle && !new URLSearchParams(location.search).has(folioParam)) {
+        const url = new URL(location.href);
+        url.searchParams.set(folioParam, folio.replace(/^f/, ""));
+        history.replaceState(history.state, "", url);
       }
       activeFolio = folio;
-      document.title = folioLabel(folio) + " | Weiss. 22 | Latin Josephus";
+      updateSteps(folio);
+      if (!paneToggle) document.title = folioLabel(folio) + " | Weiss. 22 | Latin Josephus";
       sheet.hidden = false;
       status.textContent = "";
       if (location.hash) revealFragment();
-      else if (push) heading.focus({ preventScroll: true });
+      else if (push && !paneToggle) heading.focus({ preventScroll: true });
     } catch (error) {
       if (request !== currentRequest) return;
       if (activeFolio) folioSelect.value = activeFolio;
@@ -273,30 +299,73 @@
     if (target) void showFolio(target, { push: true });
   }
 
-  async function start() {
-    try {
-      const index = await readJson("index.json");
+  function prepareIndex() {
+    if (indexRequest) return indexRequest;
+    indexRequest = readJson("index.json").then((index) => {
       folios = index.folios.map((entry) => entry.folio);
       if (!folios.length) throw new Error("Empty folio index");
       for (const folio of folios) folioSelect.add(new Option(folioLabel(folio), folio));
       for (const book of index.books || []) {
         const label = "Book " + book.number + " · " + folioLabel(book.folio);
+        openings.set(String(book.number), book.folio);
         bookSelect.add(new Option(label, JSON.stringify(book)));
       }
       reader.querySelector(".weiss-register").hidden = bookSelect.length === 1;
       controls.hidden = false;
-      await showFolio(requestedFolio());
+    }).catch((error) => {
+      indexRequest = null;
+      throw error;
+    });
+    return indexRequest;
+  }
+
+  async function syncReader() {
+    if (paneToggle) {
+      const enabled = new URLSearchParams(location.search).get("weiss") === "1";
+      paneToggle.checked = enabled;
+      reader.hidden = !enabled;
+      reader.classList.toggle("hidden", !enabled);
+      if (!enabled) {
+        currentRequest += 1;
+        return;
+      }
+    }
+    try {
+      await prepareIndex();
+      if (reader.hidden) return;
+      const folio = requestedFolio();
+      if (folio !== activeFolio) {
+        await showFolio(folio);
+      } else {
+        currentRequest += 1;
+        status.textContent = "";
+        folioSelect.value = activeFolio;
+        updateSteps(activeFolio);
+        revealFragment();
+      }
     } catch (error) {
       status.textContent = "Could not load the Weiss 22 folio index. Reload the page to retry.";
       console.error(error);
     }
   }
 
+  function choosePane(enabled) {
+    const url = new URL(location.href);
+    if (enabled) {
+      url.searchParams.set("weiss", "1");
+    } else {
+      url.searchParams.delete("weiss");
+      if (weissFragment(url.hash)) url.hash = "";
+    }
+    if (url.href !== location.href) history.pushState(history.state, "", url);
+    return syncReader();
+  }
+
   folioSelect.addEventListener("change", () => void showFolio(folioSelect.value, { push: true }));
   bookSelect.addEventListener("change", () => {
     if (!bookSelect.value) return;
     const book = JSON.parse(bookSelect.value);
-    void showFolio(book.folio, { push: true, fragment: book.anchor || "" });
+    void showFolio(book.folio, { push: true, fragment: book.anchor ? lineId(book.anchor) : "" });
   });
   byId("weiss-previous").addEventListener("click", activateStep);
   byId("weiss-next").addEventListener("click", activateStep);
@@ -317,17 +386,22 @@
       }
     });
   }
-  addEventListener("popstate", () => {
-    const locationFolio = requestedFolio();
-    if (!locationFolio) return;
-    if (locationFolio === activeFolio) {
-      currentRequest += 1;
-      status.textContent = "";
-      folioSelect.value = activeFolio;
-      revealFragment();
-    } else {
-      void showFolio(locationFolio);
-    }
-  });
-  void start();
+  if (paneToggle) {
+    paneToggle.addEventListener("change", () => void choosePane(paneToggle.checked));
+    document.addEventListener("antiquities-view-rendered", () => {
+      if (!reader.hidden && activeFolio) updateSteps(activeFolio);
+    });
+    byId("open-weiss-pane")?.addEventListener("click", async (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      await choosePane(true);
+      if (!reader.hidden) {
+        const paneHeading = byId("weiss-pane-heading");
+        paneHeading.focus({ preventScroll: true });
+        paneHeading.scrollIntoView({ block: "nearest" });
+      }
+    });
+  }
+  addEventListener("popstate", () => void syncReader());
+  void syncReader();
 })();
