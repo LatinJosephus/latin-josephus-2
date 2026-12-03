@@ -51,6 +51,11 @@ html[data-theme="dark"] .weiss-reader { --weiss-addition: #9acfa9; }
 .weiss-numbering input { width: 1rem; height: 1rem; accent-color: var(--weiss-accent); }
 .weiss-status { font-size: .9rem; margin: .6rem 0; }
 .weiss-status:empty { margin: 0; }
+.weiss-punctuation-status {
+  font-family: var(--weiss-serif);
+  font-style: italic;
+  color: var(--weiss-accent);
+}
 .weiss-sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, .66fr); gap: 2rem; margin: 1.4rem 0; }
 .weiss-sheet:has(.weiss-apparatus[hidden]) { grid-template-columns: minmax(0, 1fr); }
 .weiss-transcript { min-width: 0; }

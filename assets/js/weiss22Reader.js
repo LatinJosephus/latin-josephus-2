@@ -585,10 +585,13 @@
     activeReading = key;
     activePunctuation = mode;
     sheet.hidden = false;
-    const punctuationMessage = mode === "reading"
-      ? (punctuation ? "Reading punctuation." : "Reading punctuation could not load. Showing manuscript punctuation.")
-      : "";
-    status.textContent = [message, punctuationMessage].filter(Boolean).join(" ");
+    status.textContent = message;
+    if (mode === "reading") {
+      if (message) status.append(" ");
+      status.append(punctuation
+        ? element("span", "weiss-punctuation-status", "Reading punctuation.")
+        : "Reading punctuation could not load. Showing manuscript punctuation.");
+    }
     revealFragment();
   }
 
