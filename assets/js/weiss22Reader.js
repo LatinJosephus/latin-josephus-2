@@ -381,8 +381,12 @@
           block.append(" ");
         }
         const next = group.rows[index + 1];
+        const caseBreak = /\p{Ll}¬$/u.test(line.text) && /^\p{Lu}/u.test(next?.line.text ?? "");
+        // The continuation MUS is capitalized in this one mixed-case rubric.
+        const mixedCaseRubric = group.data.folio === "f214r" && line.id === "l002" && next?.line.id === "l003";
         const joinNext = line.kind !== "addition" && next?.line.kind === line.kind && next.start === 0
           && end === length && line.text.endsWith("¬") && /^\p{L}/u.test(next.line.text)
+          && (!caseBreak || mixedCaseRubric)
           && !linkedNotes.has(anchor);
         const row = element("span", "weiss-line");
         row.id = anchor;
