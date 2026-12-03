@@ -25,9 +25,16 @@
   const noteId = (note) => "weiss-note-" + note.id;
   const lineId = (id) => paneToggle ? "weiss-line-" + id : id;
   const openings = new Map();
+  const folioRequests = new Map();
+  const nieseRequests = new Map();
+  const exactStatuses = new Set(["verified", "transposed", "parallel-partial"]);
+  const roman = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
   let folios = [];
   let indexRequest;
+  let editionPin;
   let activeFolio = "";
+  let activeReading = "";
+  let hostView = null;
   let currentRequest = 0;
 
   function element(tag, className, value) {
@@ -47,6 +54,63 @@
     const response = await fetch(new URL(path, source));
     if (!response.ok) throw new Error("Unable to load " + path);
     return response.json();
+  }
+
+  function loadCached(cache, key, path) {
+    if (!cache.has(key)) {
+      cache.set(key, readJson(path).catch(error => {
+        cache.delete(key);
+        throw error;
+      }));
+    }
+    return cache.get(key);
+  }
+
+  async function loadFolio(folio) {
+    const data = await loadCached(folioRequests, folio, "folios/" + encodeURIComponent(folio) + ".json");
+    if (data.folio !== folio) throw new Error("Folio mismatch");
+    return data;
+  }
+
+  function checkEdition(data) {
+    if (data.edition_sha256 && editionPin && data.edition_sha256 !== editionPin) {
+      throw new Error("Weiss 22 Niese data do not match the transcription edition");
+    }
+    return data;
+  }
+
+  async function loadNieseBook(book) {
+    const stem = book === "preface" ? "preface" : "book-" + book.padStart(2, "0");
+    return checkEdition(await loadCached(nieseRequests, book, "niese/" + stem + ".json"));
+  }
+
+  function nieseCitation(book, number) {
+    return (book === "preface" ? "I" : roman[Number(book)]) + "." + number;
+  }
+
+  async function folioNieseStarts(data) {
+    const index = checkEdition(await loadCached(nieseRequests, "index", "niese/index.json"));
+    let starts = index.starts?.[data.folio] || [];
+    if (!index.starts) {
+      const books = await Promise.all((index.folios?.[data.folio] || []).map(book => loadNieseBook(String(book))));
+      starts = books.flatMap(book => book.sections.flatMap(section => {
+        if (section.status !== "verified" && section.status !== "transposed") return [];
+        const start = section.spans?.[0]?.start;
+        if (start?.[0] !== data.folio) return [];
+        return [{ book: String(book.book), number: section.number, line: start[1], offset: start[2] }];
+      }));
+    }
+    const byLine = new Map();
+    for (const start of starts) {
+      const book = String(start.book);
+      const line = data.lines.find(line => line.id === start.line);
+      if (!line || !Number.isInteger(start.offset) || start.offset < 0
+          || start.offset > Array.from(line.text).length || !Number.isInteger(start.number)
+          || (book !== "preface" && !openings.has(book))) continue;
+      if (!byLine.has(start.line)) byLine.set(start.line, []);
+      byLine.get(start.line).push({ offset: start.offset, label: nieseCitation(book, start.number) });
+    }
+    return byLine;
   }
 
   function addTranscription(parent, value, lineMarks = [], joinNext = false, editor = { open: "" }) {
@@ -114,9 +178,105 @@
     if (joinNext) parent.append(element("span", "weiss-word-break", "¬"));
   }
 
-  function renderLines(data) {
+  function cropReading(node, start, end) {
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    let offset = 0;
+    while (walker.nextNode()) {
+      const text = walker.currentNode;
+      const characters = Array.from(text.data);
+      const left = Math.max(start - offset, 0);
+      const right = Math.min(end - offset, characters.length);
+      text.data = left < right ? characters.slice(left, right).join("") : "";
+      offset += characters.length;
+    }
+  }
+
+  function markNieseStarts(node, markers) {
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    const parts = [];
+    let offset = 0;
+    while (walker.nextNode()) {
+      const text = walker.currentNode;
+      const glyphs = Array.from(text.data);
+      if (!glyphs.length) continue;
+      parts.push({ text, glyphs, start: offset, end: offset + glyphs.length });
+      offset += glyphs.length;
+    }
+    const insertions = new Map();
+    for (const { offset, label } of markers) {
+      if (!insertions.has(offset)) insertions.set(offset, document.createDocumentFragment());
+      const marker = element("span", "weiss-inline-niese");
+      marker.dataset.number = "[" + label + "]";
+      marker.setAttribute("role", "note");
+      marker.setAttribute("aria-label", "Niese " + label);
+      insertions.get(offset).append(marker);
+    }
+    // Insert back to front so later cuts cannot move an earlier UTF-16 position.
+    for (const [offset, markers] of [...insertions].sort(([a], [b]) => b - a)) {
+      const part = parts.find(part => part.start <= offset && offset < part.end);
+      if (!part) {
+        node.append(markers);
+        continue;
+      }
+      const hidden = part.text.parentElement.closest("[hidden]");
+      if (hidden && node.contains(hidden)) {
+        hidden.before(markers);
+      } else {
+        const remainder = part.text.splitText(part.glyphs.slice(0, offset - part.start).join("").length);
+        remainder.before(markers);
+      }
+    }
+  }
+
+  function editorAt(rows, lineIndex) {
+    const editor = { open: "" };
+    for (const line of rows.slice(0, lineIndex)) {
+      for (const match of line.text.matchAll(/<(\/?)(add|del)>/gu)) {
+        editor.open = match[1] ? "" : match[2];
+      }
+    }
+    return editor;
+  }
+
+  function folioMarker(data) {
+    const node = element(data.image_url ? "a" : "span", "weiss-folio-number", folioLabel(data.folio));
+    if (data.image_url) {
+      node.href = data.image_url;
+      node.target = "_blank";
+      node.rel = "noopener";
+      node.setAttribute("aria-label", "Manuscript image of " + folioLabel(data.folio));
+    }
+    return node;
+  }
+
+  function readingGroups(sources, isExcerpt) {
+    const duplicateIds = new Map();
+    const apparatus = new Map();
+    const labels = new Map();
+    const groups = sources.map(group => {
+      const ids = new Map();
+      group.rows.forEach(row => {
+        const base = lineId(isExcerpt ? group.data.folio + "-" + row.line.id : row.line.id);
+        const occurrence = (duplicateIds.get(base) || 0) + 1;
+        duplicateIds.set(base, occurrence);
+        row.anchor = occurrence === 1 ? base : base + "-" + occurrence;
+        ids.set(row.line.id, row.anchor);
+        labels.set(row.anchor, row.line.number);
+      });
+      for (const note of group.data.notes) {
+        const anchors = note.anchors.filter(anchor => ids.has(anchor)).map(anchor => ids.get(anchor));
+        if (isExcerpt && !anchors.length) continue;
+        if (!apparatus.has(note.id)) apparatus.set(note.id, { ...note, anchors: [] });
+        apparatus.get(note.id).anchors.push(...anchors);
+      }
+      return group;
+    });
+    return { groups, notes: [...apparatus.values()], labels };
+  }
+
+  function renderLines(reading, citation = "") {
     const linkedNotes = new Map();
-    data.notes.forEach((note, number) => {
+    reading.notes.forEach((note, number) => {
       for (const anchor of note.anchors) {
         if (!linkedNotes.has(anchor)) linkedNotes.set(anchor, []);
         linkedNotes.get(anchor).push([note, number + 1]);
@@ -124,47 +284,56 @@
     });
 
     const content = document.createDocumentFragment();
-    content.append(element("div", "weiss-folio-number", folioLabel(data.folio)));
-    let block;
-    let previousKind;
-    let joiningPrevious = false;
-    const editor = { open: "" };
-    data.lines.forEach((line, index) => {
-      if (line.kind !== previousKind || line.kind === "addition") {
-        block = element("div", "weiss-block weiss-" + line.kind);
-        content.append(block);
-      } else if (!joiningPrevious) {
-        block.append(" ");
-      }
-      const next = data.lines[index + 1];
-      const joinNext = line.kind !== "addition" && next?.kind === line.kind
-        && line.text.endsWith("¬") && /^\p{L}/u.test(next.text) && !linkedNotes.has(line.id);
-      const row = element("span", "weiss-line");
-      row.id = lineId(line.id);
-      if (line.number) {
-        const marker = element("span", "weiss-line-number", line.number);
-        marker.title = "Line " + line.number;
-        row.append(marker);
-      }
-      const lineContent = element("span", "weiss-line-content");
-      const text = element("span", "weiss-text");
-      addTranscription(text, line.text, line.marks, joinNext, editor);
-      lineContent.append(text);
-
-      if (linkedNotes.has(line.id)) {
-        const links = element("sup", "weiss-note-links");
-        for (const [note, number] of linkedNotes.get(line.id)) {
-          const link = fragmentLink(noteId(note), "[" + number + "]", "weiss-note-link");
-          link.setAttribute("aria-label", "Manuscript annotation " + number);
-          links.append(link);
+    if (citation) content.append(element("p", "weiss-niese-number", "[" + citation + "]"));
+    for (const group of reading.groups) {
+      const part = element("div", citation ? "weiss-niese-fragment" : "");
+      part.append(folioMarker(group.data));
+      let block;
+      let previousKind;
+      let joiningPrevious = false;
+      const editor = editorAt(group.data.lines, group.rows[0].index);
+      group.rows.forEach(({ line, anchor, start, end, length }, index) => {
+        if (line.kind !== previousKind || line.kind === "addition") {
+          block = element("div", "weiss-block weiss-" + line.kind);
+          part.append(block);
+        } else if (!joiningPrevious) {
+          block.append(" ");
         }
-        lineContent.append(links);
-      }
-      row.append(lineContent);
-      block.append(row);
-      previousKind = line.kind;
-      joiningPrevious = joinNext;
-    });
+        const next = group.rows[index + 1];
+        const joinNext = line.kind !== "addition" && next?.line.kind === line.kind && next.start === 0
+          && end === length && line.text.endsWith("¬") && /^\p{L}/u.test(next.line.text)
+          && !linkedNotes.has(anchor);
+        const row = element("span", "weiss-line");
+        row.id = anchor;
+        if (line.number) {
+          const marker = element("span", "weiss-line-number", line.number);
+          marker.title = "Line " + line.number;
+          row.append(marker);
+        }
+        const lineContent = element("span", "weiss-line-content");
+        const text = element("span", "weiss-text");
+        addTranscription(text, line.text, line.marks, joinNext, editor);
+        if (start !== 0 || end !== length) cropReading(text, start, end);
+        const markers = group.nieseStarts?.get(line.id);
+        if (markers?.length) markNieseStarts(text, markers);
+        lineContent.append(text);
+
+        if (linkedNotes.has(anchor)) {
+          const links = element("sup", "weiss-note-links");
+          for (const [note, number] of linkedNotes.get(anchor)) {
+            const link = fragmentLink(noteId(note), "[" + number + "]", "weiss-note-link");
+            link.setAttribute("aria-label", "Manuscript annotation " + number);
+            links.append(link);
+          }
+          lineContent.append(links);
+        }
+        row.append(lineContent);
+        block.append(row);
+        previousKind = line.kind;
+        joiningPrevious = joinNext;
+      });
+      content.append(part);
+    }
     lines.replaceChildren(content);
   }
 
@@ -172,10 +341,9 @@
     return String(kind || "Note").replace(/[_-]+/g, " ").replace(/^\p{L}/u, (letter) => letter.toUpperCase());
   }
 
-  function renderNotes(data) {
+  function renderNotes(reading) {
     const content = document.createDocumentFragment();
-    const lineNumbers = new Map(data.lines.map((line) => [line.id, line.number]));
-    data.notes.forEach((note, number) => {
+    reading.notes.forEach((note, number) => {
       const entry = element("section", "weiss-note");
       entry.id = noteId(note);
       entry.append(element(paneToggle ? "h5" : "h3", "weiss-note-heading", (number + 1) + ". " + describeKind(note.kind)));
@@ -192,13 +360,13 @@
       if (note.note) entry.append(element("p", "", note.note));
 
       for (const anchor of note.anchors) {
-        const number = lineNumbers.get(anchor);
-        entry.append(fragmentLink(lineId(anchor), number ? "Back to line " + number : "Back to text", "weiss-note-return"));
+        const number = reading.labels.get(anchor);
+        entry.append(fragmentLink(anchor, number ? "Back to line " + number : "Back to text", "weiss-note-return"));
       }
       content.append(entry);
     });
     notes.replaceChildren(content);
-    apparatus.hidden = data.notes.length === 0;
+    apparatus.hidden = reading.notes.length === 0;
   }
 
   function weissFragment(hash) {
@@ -216,9 +384,21 @@
   function requestedFolio() {
     const params = new URLSearchParams(location.search);
     const value = params.get(folioParam);
-    if (paneToggle && value === null) return openings.get(String(Number(params.get("book")))) || folios[0];
+    if (paneToggle && value === null) return openings.get(hostBook()) || folios[0];
     const normalized = value?.startsWith("f") ? value : "f" + value;
     return folios.includes(normalized) ? normalized : folios[0];
+  }
+
+  function normalizeBook(book) {
+    return book == null || book === "preface" ? "preface" : String(Number(book));
+  }
+
+  function hostBook() {
+    return normalizeBook(hostView?.book ?? new URL(location.href).searchParams.get("book"));
+  }
+
+  function isFollowing() {
+    return paneToggle && !new URL(location.href).searchParams.has(folioParam);
   }
 
   function revealFragment() {
@@ -240,51 +420,156 @@
 
   function updateSteps(folio) {
     const position = folios.indexOf(folio);
-    setStep("weiss-previous", folios[position - 1]);
-    setStep("weiss-next", folios[position + 1]);
+    setStep("weiss-previous", position < 0 ? null : folios[position - 1]);
+    setStep("weiss-next", position < 0 ? null : folios[position + 1]);
   }
 
-  async function showFolio(folio, { push = false, fragment = "" } = {}) {
+  function groupSlice(data, start, end) {
+    function point(location, fallback) {
+      if (!location) return fallback;
+      const [, id, offset] = location;
+      const index = data.lines.findIndex(line => line.id === id);
+      if (index < 0 || !Number.isInteger(offset)
+          || offset < 0 || offset > Array.from(data.lines[index].text).length) {
+        throw new Error("Invalid Weiss 22 line boundary");
+      }
+      return [index, offset];
+    }
+
+    const [first, left] = point(start, [0, 0]);
+    const [last, right] = point(end, [data.lines.length, 0]);
+    if (first > last || (first === last && left > right)) {
+      throw new Error("Reversed Weiss 22 line boundary");
+    }
+    const rows = [];
+    for (let index = first; index <= last && index < data.lines.length; index += 1) {
+      const line = data.lines[index];
+      const length = Array.from(line.text).length;
+      const from = index === first ? left : 0;
+      const to = index === last ? right : length;
+      if (from < to || (!start && !end)) {
+        rows.push({ line, index, start: from, end: to, length });
+      }
+    }
+    return { data, rows };
+  }
+
+  async function spanGroups(span) {
+    const first = folios.indexOf(span.start?.[0]);
+    const last = folios.indexOf(span.end?.[0]);
+    if (first < 0 || last < first) throw new Error("Invalid Weiss 22 folio boundary");
+    const data = await Promise.all(folios.slice(first, last + 1).map(loadFolio));
+    const groups = data.map((folio, index) => groupSlice(folio,
+      index === 0 ? span.start : null,
+      index === data.length - 1 ? span.end : null));
+    return groups.filter(group => group.rows.length);
+  }
+
+  function setLocation(data, follow) {
+    activeFolio = data.folio;
+    heading.textContent = folioLabel(activeFolio);
+    if (data.image_url) image.href = data.image_url;
+    else image.removeAttribute("href");
+    image.hidden = !data.image_url;
+    if (fullReader) {
+      const url = new URL(reader.dataset.fullReader, location.href);
+      url.searchParams.set("folio", activeFolio.replace(/^f/, ""));
+      fullReader.href = url.href;
+    }
+    folioSelect.value = follow ? "" : activeFolio;
+    bookSelect.selectedIndex = 0;
+    updateSteps(activeFolio);
+  }
+
+  function paintReading(groups, { key, follow, citation = "", message = "" }) {
+    const reading = readingGroups(groups, Boolean(citation));
+    renderLines(reading, citation);
+    renderNotes(reading);
+    setLocation(groups[0].data, follow);
+    activeReading = key;
+    sheet.hidden = false;
+    status.textContent = message;
+    revealFragment();
+  }
+
+  function showNotice(message, key = "") {
+    activeReading = key;
+    activeFolio = "";
+    sheet.hidden = true;
+    lines.replaceChildren();
+    notes.replaceChildren();
+    folioSelect.value = "";
+    bookSelect.selectedIndex = 0;
+    updateSteps(activeFolio);
+    if (fullReader) fullReader.href = reader.dataset.fullReader;
+    status.textContent = message;
+  }
+
+  async function showFolio(folio, { push = false, fragment = "", follow = false } = {}) {
     const request = ++currentRequest;
+    const key = (follow ? "opening:" : "folio:") + folio;
+    if (push && folioUrl(folio, fragment) !== location.href) {
+      history.pushState(history.state, "", folioUrl(folio, fragment));
+    }
     status.textContent = "Loading " + folioLabel(folio) + "…";
     try {
-      const data = await readJson("folios/" + encodeURIComponent(folio) + ".json");
+      const data = await loadFolio(folio);
       if (request !== currentRequest) return;
-      if (data.folio !== folio) throw new Error("Folio mismatch");
-
-      renderLines(data);
-      renderNotes(data);
-      heading.textContent = folioLabel(folio);
-      if (data.image_url) image.href = data.image_url;
-      else image.removeAttribute("href");
-      image.hidden = !data.image_url;
-      if (fullReader) {
-        const url = new URL(reader.dataset.fullReader, location.href);
-        url.searchParams.set("folio", folio.replace(/^f/, ""));
-        fullReader.href = url.href;
+      const group = groupSlice(data, null, null);
+      if (paneToggle) {
+        try {
+          group.nieseStarts = await folioNieseStarts(data);
+        } catch (error) {
+          // The folio transcription remains available if the separate citation data fail to load.
+          console.error(error);
+        }
       }
-
-      folioSelect.value = folio;
-      bookSelect.selectedIndex = 0;
-      if (push && folioUrl(folio, fragment) !== location.href) {
-        history.pushState(null, "", folioUrl(folio, fragment));
-      } else if (paneToggle && !new URLSearchParams(location.search).has(folioParam)) {
-        const url = new URL(location.href);
-        url.searchParams.set(folioParam, folio.replace(/^f/, ""));
-        history.replaceState(history.state, "", url);
+      if (request !== currentRequest) return;
+      paintReading([group], {
+        key, follow,
+        message: follow ? "Select a Niese section in Antiquities to follow it here." : "",
+      });
+      if (!paneToggle) {
+        document.title = folioLabel(folio) + " | Weiss. 22 | Latin Josephus";
+        if (push && !location.hash) heading.focus({ preventScroll: true });
       }
-      activeFolio = folio;
-      updateSteps(folio);
-      if (!paneToggle) document.title = folioLabel(folio) + " | Weiss. 22 | Latin Josephus";
-      sheet.hidden = false;
-      status.textContent = "";
-      if (location.hash) revealFragment();
-      else if (push && !paneToggle) heading.focus({ preventScroll: true });
     } catch (error) {
       if (request !== currentRequest) return;
       if (activeFolio) folioSelect.value = activeFolio;
       status.textContent = "Could not load " + folioLabel(folio) + ". Select the folio again to retry.";
       bookSelect.selectedIndex = 0;
+      console.error(error);
+    }
+  }
+
+  async function showNiese(book, number) {
+    const request = ++currentRequest;
+    const key = "niese:" + book + ":" + number;
+    const citation = nieseCitation(book, number);
+    showNotice("Loading Niese " + citation + "…");
+    try {
+      const data = await loadNieseBook(book);
+      if (request !== currentRequest) return;
+      if (String(data.book) !== book || !Array.isArray(data.sections)) {
+        throw new Error("Niese book mismatch");
+      }
+      const section = data.sections.find(entry => entry.number === number);
+      if (!section || !exactStatuses.has(section.status) || !section.spans?.length) {
+        const reason = section?.status === "unrepresented"
+          ? "No corresponding Weiss 22 text is recorded for Niese " + citation + "."
+          : "The Weiss 22 boundaries for Niese " + citation + " have not been verified.";
+        showNotice([reason, section?.note, "Choose a folio to read the manuscript."].filter(Boolean).join(" "), key);
+        return;
+      }
+      const groups = (await Promise.all(section.spans.map(spanGroups))).flat();
+      if (request !== currentRequest) return;
+      if (!groups.length) throw new Error("Empty verified Weiss 22 excerpt");
+      const message = section.note || (section.status === "parallel-partial"
+        ? "Only part of this Niese section corresponds to the manuscript passage shown here." : "");
+      paintReading(groups, { key, follow: true, citation, message });
+    } catch (error) {
+      if (request !== currentRequest) return;
+      showNotice("Could not load the Weiss 22 reference for Niese " + citation + ". Choose a folio or reload to retry.");
       console.error(error);
     }
   }
@@ -303,6 +588,7 @@
     if (indexRequest) return indexRequest;
     indexRequest = readJson("index.json").then((index) => {
       folios = index.folios.map((entry) => entry.folio);
+      editionPin = index.edition_sha256;
       if (!folios.length) throw new Error("Empty folio index");
       for (const folio of folios) folioSelect.add(new Option(folioLabel(folio), folio));
       for (const book of index.books || []) {
@@ -320,30 +606,47 @@
   }
 
   async function syncReader() {
+    const request = ++currentRequest;
     if (paneToggle) {
       const enabled = new URLSearchParams(location.search).get("weiss") === "1";
       paneToggle.checked = enabled;
       reader.hidden = !enabled;
       reader.classList.toggle("hidden", !enabled);
-      if (!enabled) {
-        currentRequest += 1;
-        return;
-      }
+      if (!enabled) return;
     }
     try {
       await prepareIndex();
-      if (reader.hidden) return;
+      if (request !== currentRequest || reader.hidden) return;
+      const follow = isFollowing();
+      if (follow) {
+        const book = hostBook();
+        folioSelect.value = "";
+        if (book !== "preface" && !openings.has(book)) {
+          showNotice("Weiss 22 covers the Proem and Books I–XII. Choose a folio to read the manuscript.");
+          return;
+        }
+        if (hostView?.level === "niese-level") {
+          if (!hostView.available || !Number.isInteger(hostView.section)) {
+            showNotice("Choose a valid Niese section in Antiquities or browse Weiss 22 by folio.");
+          } else if (activeReading !== "niese:" + book + ":" + hostView.section) {
+            await showNiese(book, hostView.section);
+          } else {
+            updateSteps(activeFolio);
+            revealFragment();
+          }
+          return;
+        }
+      }
       const folio = requestedFolio();
-      if (folio !== activeFolio) {
-        await showFolio(folio);
+      if (activeReading !== (follow ? "opening:" : "folio:") + folio) {
+        await showFolio(folio, { follow });
       } else {
-        currentRequest += 1;
-        status.textContent = "";
-        folioSelect.value = activeFolio;
+        folioSelect.value = follow ? "" : activeFolio;
         updateSteps(activeFolio);
         revealFragment();
       }
     } catch (error) {
+      if (request !== currentRequest) return;
       status.textContent = "Could not load the Weiss 22 folio index. Reload the page to retry.";
       console.error(error);
     }
@@ -361,7 +664,17 @@
     return syncReader();
   }
 
-  folioSelect.addEventListener("change", () => void showFolio(folioSelect.value, { push: true }));
+  folioSelect.addEventListener("change", () => {
+    if (folioSelect.value) {
+      void showFolio(folioSelect.value, { push: true });
+    } else if (paneToggle) {
+      const url = new URL(location.href);
+      url.searchParams.delete(folioParam);
+      if (weissFragment(url.hash)) url.hash = "";
+      if (url.href !== location.href) history.pushState(history.state, "", url);
+      void syncReader();
+    }
+  });
   bookSelect.addEventListener("change", () => {
     if (!bookSelect.value) return;
     const book = JSON.parse(bookSelect.value);
@@ -388,8 +701,12 @@
   }
   if (paneToggle) {
     paneToggle.addEventListener("change", () => void choosePane(paneToggle.checked));
-    document.addEventListener("antiquities-view-rendered", () => {
-      if (!reader.hidden && activeFolio) updateSteps(activeFolio);
+    document.addEventListener("antiquities-view-rendered", event => {
+      hostView = event.detail;
+      if (!reader.hidden) {
+        if (isFollowing()) void syncReader();
+        else if (activeFolio) updateSteps(activeFolio);
+      }
     });
     byId("open-weiss-pane")?.addEventListener("click", async (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -402,6 +719,14 @@
       }
     });
   }
-  addEventListener("popstate", () => void syncReader());
+  addEventListener("popstate", () => {
+    if (hostView) {
+      const url = new URL(location.href);
+      const niese = url.searchParams.has("niese") ? Number(url.searchParams.get("niese")) : null;
+      if (normalizeBook(url.searchParams.get("book")) !== normalizeBook(hostView.book)
+          || niese !== hostView.section) hostView = null;
+    }
+    void syncReader();
+  });
   void syncReader();
 })();

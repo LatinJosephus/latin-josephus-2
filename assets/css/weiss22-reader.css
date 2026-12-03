@@ -75,6 +75,15 @@ html[data-theme="dark"] .weiss-reader { --weiss-addition: #9acfa9; }
   font-variant-numeric: tabular-nums;
 }
 .weiss-reader[data-folio-numbers] .weiss-folio-number { display: block; margin-bottom: .5rem; }
+.weiss-reader a.weiss-folio-number { text-decoration: underline; text-underline-offset: .12em; }
+.weiss-niese-number { font-weight: 700; margin-block: .3em; }
+.weiss-inline-niese {
+  font-weight: 700;
+  margin-inline: .15em .3em;
+  white-space: nowrap;
+}
+.weiss-inline-niese::before { content: attr(data-number); }
+.weiss-niese-fragment + .weiss-niese-fragment { margin-top: .7em; }
 .weiss-reader[data-line-numbers] .weiss-line {
   display: grid;
   grid-template-columns: 2.3ch minmax(0, 1fr);

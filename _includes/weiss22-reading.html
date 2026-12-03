@@ -2,7 +2,9 @@
     <div class="weiss-pages">
       <a class="weiss-step" id="weiss-previous" rel="prev" aria-label="Previous folio">←</a>
       <label for="weiss-folio">Folio</label>
-      <select id="weiss-folio"></select>
+      <select id="weiss-folio">
+        {% if include.pane %}<option value="">Follow Niese section</option>{% endif %}
+      </select>
       <a class="weiss-step" id="weiss-next" rel="next" aria-label="Next folio">→</a>
     </div>
     <div class="weiss-register">
