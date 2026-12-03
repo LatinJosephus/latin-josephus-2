@@ -1,3 +1,14 @@
+.pollard-marker {
+  font-weight: 600;
+  font-size: 0.9em;
+  margin-inline-end: 0.25em;
+  white-space: nowrap;
+}
+
+.pollard-marker::before {
+  content: attr(data-label);
+}
+
 .pollard-option[hidden], #pollard-selector[hidden], #pollard-header[hidden] {
   display: none !important;
 }

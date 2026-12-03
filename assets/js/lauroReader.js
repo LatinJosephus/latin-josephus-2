@@ -1,5 +1,6 @@
 import {createLauroLoader,indexBook,lineAtoms,canonicalIds,locationFromUrl,updateLauroUrl,flowGroups,flowSeparator,folioLabels,readingParts,readingView,chapterMappings,readerText,editorialLabel} from './lauroCore.js';
-import {translationView as pollardTranslation} from './dehPollard.js?v=20261201-pollard-v4';
+import {translationView as pollardTranslation} from './dehPollard.js?v=20261203-pollard-starts';
+import {decorateSourceLine} from './dehPollardMarkers.js?v=20261203-pollard-starts';
 
 const start=()=>{
   const pane=document.getElementById('italian'),toggle=document.getElementById('italian-pane-select');
@@ -124,6 +125,7 @@ const start=()=>{
     toolbar.append(status);pane.append(controls);
     const diplomatic=state.mode==='source'||state.mode==='page';
     const source=el('section',null,{id:'lauro-source',class:`lauro-source${diplomatic?' lauro-diplomatic':''}`,lang:'it','aria-label':'Lauro Italian transcription'});
+    const markers=state.mode==='running' ? navigation.pollardStarts?.lauro : null;
     const secondary=new Map();
     for(const a of data.annotations)for(const f of a.fragments||[]){if(!secondary.has(f.line))secondary.set(f.line,[]);secondary.get(f.line).push({...f,annotation:a.id});}
     const displayedAnnotationIds=new Set();
@@ -160,7 +162,9 @@ const start=()=>{
         }
         line.append(span);
       }
-      if(line.textContent!==readerText(l.text_exact))throw new Error('Lauro source-to-display reconstruction failed.');paragraph.append(line);previousLine=shownText;previousSourceLine=l;
+      if(line.textContent!==readerText(l.text_exact))throw new Error('Lauro source-to-display reconstruction failed.');
+      decorateSourceLine(line,markers?.[l.TEI_line_id],'lauro-outside-view');
+      paragraph.append(line);previousLine=shownText;previousSourceLine=l;
       }
       source.append(paragraph);
     }

@@ -116,21 +116,25 @@ export function updateHeader(header, book, section) {
   header.append(row);
 }
 
+export function translationReading(node, number) {
+  const override = node.fine?.[number];
+  if (override) return override;
+  const [a,b,first,last,mode] = node.runs.find(([, ,start,end])=>start<=number && number<=end);
+  return {ranges:[[a,b]],mode,with: mode!=="shared" || first===last ? [] :
+    Array.from({length:last-first+1},(_,index)=>first+index).filter(n=>n!==number)};
+}
+
 function extent(units, edition, number) {
   const readings = units.map(unit => {
     const node = unit.translations[edition];
-    const override = node.fine?.[number];
-    if (override) return {unit,node,...override};
-    const [a,b,first,last,mode] = node.runs.find(([, ,start,end])=>start<=number && number<=end);
-    return {unit,node,ranges:[[a,b]],mode,with: mode!=="shared" || first===last ? [] :
-      Array.from({length:last-first+1},(_,index)=>first+index).filter(n=>n!==number)};
+    return {unit,node,...translationReading(node,number)};
   });
   const modes = new Set(readings.map(r=>r.mode));
   if (modes.size>1 && modes.delete("omitted")) modes.add("partial");
   return {mode:priority.find(key=>modes.has(key)),readings};
 }
 
-function sourceIntervals(node, start, end) {
+export function sourceIntervals(node, start, end) {
   return node.src.flatMap(([a,z,id,x,,page]) => {
     const lo=Math.max(a,start), hi=Math.min(z,end);
     return lo<hi ? [{lo,hi,id,a:x+lo-a,b:x+hi-a,page}] : [];

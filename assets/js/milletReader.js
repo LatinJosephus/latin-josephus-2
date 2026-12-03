@@ -1,6 +1,7 @@
 import {createMilletLoader,indexBook,lineAtoms,codepoints,canonicalIds,locationFromUrl,updateMilletUrl,flowGroups,flowSeparator,folioLabels,readingParts,readingView,chapterMappings,isMilletSourceMode} from './milletCore.js?v=20261117-millet-aligned';
 import {createModernisedMilletLoader,modernisedMilletSelection,modernisedMilletAtoms} from './milletModernised.js?v=20261117-millet-aligned';
-import {translationView as pollardTranslation} from './dehPollard.js?v=20261201-pollard-v4';
+import {translationView as pollardTranslation} from './dehPollard.js?v=20261203-pollard-starts';
+import {decorateSourceLine, decorateText} from './dehPollardMarkers.js?v=20261203-pollard-starts';
 
 const start=()=>{
   const pane=document.getElementById('french'),toggle=document.getElementById('french-pane-select');
@@ -62,6 +63,7 @@ const start=()=>{
   function renderModernisedText(view, folios, mappedIds) {
     const source=el('section',null,{id:'millet-source',class:'millet-source',lang:'fr','aria-label':'Modernised Millet text'});
     const passages=modernisedMilletSelection(modernBook,state.mode,view);
+    const markers=state.mode==='running' ? navigation.pollardStarts?.modern : null;
     const included=state.fullParagraphs?null:view.included;
     const positions=included?new Map(modernBook.passages.map((passage,position)=>[passage.id,position])):null;
     const omission=()=>el('span',' … ',{class:'millet-reading-gap',lang:'en','aria-label':'Unaligned French omitted'});
@@ -88,10 +90,16 @@ const start=()=>{
           paragraph.append(gap.trim()?omission():document.createTextNode(gap));
         }
         end=atom.end_cp;
-        if(!atom.mappings.length){paragraph.append(document.createTextNode(atom.text));continue;}
+        if(!atom.mappings.length){
+          const text=document.createTextNode(atom.text);
+          paragraph.append(text);
+          decorateText(text,atom.start_utf16,markers?.[passage.id]);
+          continue;
+        }
         const span=el('span',atom.text,{'data-mappings':atom.mappings.join(' '),class:'millet-linked'});
         if(!included&&state.alignment&&atom.mappings.some(id=>mappedIds.has(id)))span.classList.add('millet-selected');
         paragraph.append(span);
+        decorateText(span.firstChild,atom.start_utf16,markers?.[passage.id]);
       }
       if(included)previousExcerpt={position,trailingOmission:characters.slice(end).join('').trim().length>0};
       block.append(paragraph);
@@ -233,6 +241,7 @@ const start=()=>{
   }
   function renderOriginalText(view,folios,mappedIds,mm){
     const source=el('section',null,{id:'millet-source',class:'millet-source',lang:'fr','aria-label':'Millet exact source text'}),ll=view.lines;
+    const markers=state.mode==='running' ? navigation.pollardStarts?.millet : null;
     const secondary=new Map();
     for(const a of data.annotations)for(const f of a.fragments||[]){if(!secondary.has(f.line))secondary.set(f.line,[]);secondary.get(f.line).push({...f,annotation:a.id});}
     let previousPage=null,previousSourceLine=null;
@@ -259,7 +268,9 @@ const start=()=>{
         if(atom.annotations.length){span.dataset.annotations=atom.annotations.join(' ');span.classList.add('millet-annotated');}
         line.append(span);
       }
-      if(line.textContent!==l.text_exact)throw new Error('Millet source-to-DOM reconstruction failed.');paragraph.append(line);previousLine=shownText;previousSourceLine=l;
+      if(line.textContent!==l.text_exact)throw new Error('Millet source-to-DOM reconstruction failed.');
+      decorateSourceLine(line,markers?.[l.TEI_line_id],'millet-outside-view');
+      paragraph.append(line);previousLine=shownText;previousSourceLine=l;
       }
       source.append(paragraph);
     }

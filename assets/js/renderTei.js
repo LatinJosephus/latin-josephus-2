@@ -415,7 +415,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const loadPollardIndex = (book) => {
     if (!pollardRequests.has(book)) {
       pollardRequests.set(book, (async () => {
-        pollardModule ??= await import("/assets/js/dehPollard.js?v=20261201-pollard-v4");
+      pollardModule ??= await import("/assets/js/dehPollard.js?v=20261203-pollard-starts");
         return pollardModule.loadBook(book);
       })().catch(error => {
         pollardRequests.delete(book);
@@ -423,6 +423,17 @@ document.addEventListener("DOMContentLoaded", () => {
       }));
     }
     return pollardRequests.get(book);
+  };
+  const loadPollardStarts = async () => {
+    if (!hasPollard() || isPollardView()) return null;
+    const book = Number(state.bookNum);
+    try {
+      const {loadStarts, decorateTei} = await import("/assets/js/dehPollardMarkers.js?v=20261203-pollard-starts");
+      return {starts: await loadStarts(book), decorateTei};
+    } catch (error) {
+      console.warn(error.message);
+      return null;
+    }
   };
 
 
@@ -3972,7 +3983,9 @@ document.addEventListener("DOMContentLoaded", () => {
     target.scrollIntoView({block: "center", behavior: "instant"});
   };
 
-  const renderUI = () => {
+  const renderUI = (pollardMarkers) => {
+    const pollardStarts = !isPollardView() && pollardMarkers?.starts.book === Number(state.bookNum)
+      ? pollardMarkers.starts : null;
     ussaniOpeningPage = null;
     // Clear panes if text already loaded.
     Object.values(languagePanes).forEach(pane => {
@@ -4015,6 +4028,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (usesTraditionalStructure()) data.querySelectorAll('tei-anchor[type="traditional-boundary"], tei-anchor[type="bamberg-boundary"]').forEach(marker => marker.hidden = true);
         decorateNieseMarkers(language, data);
         decorateContraApionemSectionMarkers(language, data);
+        if (pollardStarts) pollardMarkers.decorateTei(data, pollardStarts[language.toLowerCase()]);
         pane.appendChild(data);
         decorateOmittedGaps(language, data);
       }
@@ -4122,6 +4136,7 @@ document.addEventListener("DOMContentLoaded", () => {
       };
       if (frenchPane) frenchPane.dataset.dehLocation = JSON.stringify(detail);
       if (pollard) detail.pollard = {section:pollard, units:pollard.parts.map(q => pollardIndex.units[q.i])};
+      if (pollardStarts) detail.pollardStarts = pollardStarts;
       document.dispatchEvent(new CustomEvent("deh-view-rendered", {detail}));
     }
   };
@@ -4856,7 +4871,7 @@ document.addEventListener("DOMContentLoaded", () => {
         await fetchData();
       }
 
-      renderUI();
+      renderUI(await loadPollardStarts());
       readerHasCitation = !invalidNieseRequest && Boolean(viewData.Latin || viewData.English || viewData.Greek);
       if (invalidNieseRequest || state.viewingLevel === "contents-level") {
         annotatedParagraphs = [];
