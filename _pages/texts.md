@@ -13,6 +13,7 @@ Notes on the editions, translations, manuscript annotations and textual correspo
 ## Latin texts
 
 - [*Antiquitates Judaicae* — Bamberg Msc.Class.78]({{site.baseurl}}/texts/latin-antiquities/) (s. IX, n. Italy?).
+- [*Antiquitates Judaicae* — Wolfenbüttel, Weiss. 22]({{ '/antiquities/weiss-22/' | relative_url }}) (books I–XII).
 - [*Antiquitates Judaicae* — Johann Froben (Basel, 1524)]({{site.baseurl}}/texts/froben-1524/).
 - [*Bellum Judaicum* — E. Cardwell (Oxford, 1837)]({{site.baseurl}}/texts/latin-bellum-judaicum/).
 - [*Bellum Judaicum* — Johann Froben (Basel, 1524)]({{site.baseurl}}/texts/froben-1524/bellum/).
