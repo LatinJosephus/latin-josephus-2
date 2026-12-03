@@ -77,6 +77,12 @@
   const locatorPrefix = witness => witness.folioUnit === "page" ? "p. " : "f. ";
   const columnBox = (map, part) => part.columnBox ?? map.columnBoxes?.[part.scan]?.[part.column];
 
+  // A page-sized box with no column locator represents folio context.
+  const isFolioContext = (map, part) => {
+    const [x, y, width, height] = part.box ?? [];
+    return !part.column && x === 0 && y === 0 && width === map.width && height === map.height;
+  };
+
   function openPassage(witness, position, excerpt, folios) {
     const dialog = document.createElement("dialog");
     dialog.className = "facsimile-passage";
@@ -116,6 +122,7 @@
         note.textContent = part.note;
         section.append(note);
       }
+      const folioContext = isFolioContext(map, part);
       const box = part.box || columnBox(map, part);
       if (box) {
         const [x, y, width, height] = box;
@@ -131,7 +138,8 @@
         const cropHeight = scanSize ? height * scanSize[1] / map.height : height;
         frame.style.aspectRatio = cropWidth + "/" + cropHeight;
         const image = document.createElement("img");
-        image.alt = (part.box ? "Passage on " : "Column image on ") + locator.textContent;
+        const imageLabel = folioContext ? "Scan of " : part.box ? "Passage on " : "Column image on ";
+        image.alt = imageLabel + locator.textContent;
         const status = document.createElement("p");
         status.textContent = "Loading image…";
         const details = document.createElement("details");
@@ -156,12 +164,12 @@
           frame.hidden = true;
           details.hidden = true;
           status.hidden = false;
-          status.textContent = "Passage image unavailable.";
+          status.textContent = folioContext ? "Folio image unavailable." : "Passage image unavailable.";
         };
         image.addEventListener("load", () => {
           status.hidden = true;
           frame.hidden = false;
-          details.hidden = false;
+          details.hidden = folioContext;
         }, {once: true});
         frame.hidden = true;
         frame.append(image);
@@ -175,7 +183,8 @@
           outline.style.height = 100 * h / height + "%";
           frame.append(outline);
         }
-        section.append(status, frame, details);
+        section.append(status, frame);
+        if (!folioContext) section.append(details);
         const extension = map.scanExtension === "jpg" ? ".jpg" : ".webp";
         const service = map.iiif?.services?.[part.scan];
         const localFallback = service && map.iiif.localFallback;
@@ -347,10 +356,11 @@
       appendFacsimileLink(links, url, label, witness.label + ", " + label);
     }
     for (const folio of folios) {
-      const columns = folio.columnLabels;
+      const columns = folio.columnLabels.filter(Boolean);
       const columnLabel = columns.length === 1 ? "column " : "columns ";
+      const description = witness.label + ", " + locatorUnit(witness) + " " + folio.label;
       appendFacsimileLink(links, folio.url, locatorPrefix(witness) + folio.label + columns.join("–"),
-        witness.label + ", " + locatorUnit(witness) + " " + folio.label + ", " + columnLabel + columns.join(" and ")
+        columns.length ? description + ", " + columnLabel + columns.join(" and ") : description
       );
     }
     if (excerpt?.omission) {
@@ -363,14 +373,16 @@
       note.textContent = "Column location estimated from neighboring passages.";
       entry.append(note);
     }
-    const hasPassage = excerpt?.parts?.some(part => part.box);
+    const hasPassage = excerpt?.parts?.some(part => part.box && !isFolioContext(excerpt.map, part));
     const hasColumn = excerpt?.parts?.some(part => columnBox(excerpt.map, part));
-    if (hasPassage || hasColumn) {
+    const hasFolioContext = excerpt?.parts?.some(part => isFolioContext(excerpt.map, part));
+    if (hasPassage || hasColumn || hasFolioContext) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "facsimile-show-passage";
       button.setAttribute("aria-haspopup", "dialog");
-      const name = hasPassage ? "Show passage" : "Show column";
+      const name = hasPassage ? "Show passage" :
+        hasColumn ? "Show column" : "Show " + locatorUnit(witness) + " context";
       button.setAttribute("aria-label", witness.label + ", " + name.toLowerCase());
       button.textContent = name;
       button.addEventListener("click", () => openPassage(witness, position, excerpt, folios));
