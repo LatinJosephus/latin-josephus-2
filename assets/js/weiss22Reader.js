@@ -91,7 +91,7 @@
   }
 
   function requestedPunctuation() {
-    return new URLSearchParams(location.search).get(punctuationParam) === "reading" ? "reading" : "manuscript";
+    return new URLSearchParams(location.search).get(punctuationParam) === "manuscript" ? "manuscript" : "reading";
   }
 
   async function loadFolioPunctuation(folioData) {
@@ -476,7 +476,8 @@
   function fullReaderUrl(folio) {
     const url = new URL(reader.dataset.fullReader, location.href);
     if (folio) url.searchParams.set("folio", folio.replace(/^f/, ""));
-    if (requestedPunctuation() === "reading") url.searchParams.set(punctuationParam, "reading");
+    const mode = new URLSearchParams(location.search).get(punctuationParam);
+    if (mode === "reading" || mode === "manuscript") url.searchParams.set(punctuationParam, mode);
     return url.href;
   }
 
@@ -799,7 +800,7 @@
   });
   punctuationSelect.addEventListener("change", () => {
     const url = new URL(location.href);
-    if (punctuationSelect.value === "reading") url.searchParams.set(punctuationParam, "reading");
+    if (punctuationSelect.value === "manuscript") url.searchParams.set(punctuationParam, "manuscript");
     else url.searchParams.delete(punctuationParam);
     if (url.href !== location.href) history.pushState(history.state, "", url);
     void syncReader();
