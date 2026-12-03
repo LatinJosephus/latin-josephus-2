@@ -5,6 +5,7 @@
   const byId = (id) => document.getElementById(id);
   const paneToggle = byId("weiss-pane-select");
   const fullReader = byId("weiss-full-reader");
+  const options = byId("weiss-pane-options");
   const folioParam = paneToggle ? "weiss-folio" : "folio";
   const controls = reader.querySelector(".weiss-controls");
   const folioSelect = byId("weiss-folio");
@@ -284,10 +285,10 @@
     });
 
     const content = document.createDocumentFragment();
-    if (citation) content.append(element("p", "weiss-niese-number", "[" + citation + "]"));
-    for (const group of reading.groups) {
+    for (const [partIndex, group] of reading.groups.entries()) {
       const part = element("div", citation ? "weiss-niese-fragment" : "");
-      part.append(folioMarker(group.data));
+      const folio = folioMarker(group.data);
+      if (!options) part.append(folio);
       let block;
       let previousKind;
       let joiningPrevious = false;
@@ -311,6 +312,12 @@
           row.append(marker);
         }
         const lineContent = element("span", "weiss-line-content");
+        if (index === 0) {
+          if (options) lineContent.append(folio);
+          if (citation && partIndex === 0) {
+            lineContent.append(element("span", "weiss-niese-number", "[" + citation + "]"));
+          }
+        }
         const text = element("span", "weiss-text");
         addTranscription(text, line.text, line.marks, joinNext, editor);
         if (start !== 0 || end !== length) cropReading(text, start, end);
@@ -496,6 +503,7 @@
     activeReading = key;
     activeFolio = "";
     sheet.hidden = true;
+    image.hidden = true;
     lines.replaceChildren();
     notes.replaceChildren();
     folioSelect.value = "";
@@ -598,6 +606,7 @@
       }
       reader.querySelector(".weiss-register").hidden = bookSelect.length === 1;
       controls.hidden = false;
+      if (options) options.hidden = false;
     }).catch((error) => {
       indexRequest = null;
       throw error;
@@ -612,7 +621,10 @@
       paneToggle.checked = enabled;
       reader.hidden = !enabled;
       reader.classList.toggle("hidden", !enabled);
-      if (!enabled) return;
+      if (!enabled) {
+        if (options) options.open = false;
+        return;
+      }
     }
     try {
       await prepareIndex();
@@ -678,6 +690,10 @@
   bookSelect.addEventListener("change", () => {
     if (!bookSelect.value) return;
     const book = JSON.parse(bookSelect.value);
+    if (options?.open) {
+      options.open = false;
+      options.querySelector("summary").focus({ preventScroll: true });
+    }
     void showFolio(book.folio, { push: true, fragment: book.anchor ? lineId(book.anchor) : "" });
   });
   byId("weiss-previous").addEventListener("click", activateStep);
@@ -697,6 +713,20 @@
       } catch {
         // Storage can be blocked while the controls still work for this page.
       }
+    });
+  }
+  if (options) {
+    options.addEventListener("toggle", () => {
+      if (options.open) controls.scrollIntoView({ block: "nearest", behavior: "instant" });
+    });
+    document.addEventListener("pointerdown", event => {
+      if (options.open && !options.contains(event.target)) options.open = false;
+    });
+    options.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || event.defaultPrevented || !options.open) return;
+      event.preventDefault();
+      options.open = false;
+      options.querySelector("summary").focus();
     });
   }
   if (paneToggle) {

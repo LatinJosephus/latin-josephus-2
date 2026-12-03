@@ -1,3 +1,7 @@
+  {% if include.pane %}
+  <details class="weiss-pane-options" id="weiss-pane-options" hidden>
+    <summary aria-label="Weiss 22 options">Options</summary>
+  {% endif %}
   <nav class="weiss-controls" aria-label="Manuscript navigation and display" hidden>
     <div class="weiss-pages">
       <a class="weiss-step" id="weiss-previous" rel="prev" aria-label="Previous folio">←</a>
@@ -18,18 +22,27 @@
       <label><input id="weiss-show-line-numbers" type="checkbox" autocomplete="off"> Line numbers</label>
       <label><input id="weiss-show-folio-numbers" type="checkbox" autocomplete="off"> Folio numbers</label>
     </fieldset>
+    {% if include.pane %}
+    <div class="weiss-menu-links">
+      <a id="weiss-full-reader" href="{{ '/antiquities/weiss-22/' | relative_url }}">Full Weiss 22 reader</a>
+      <a id="weiss-image" target="_blank" rel="noopener" hidden>View manuscript image <span aria-hidden="true">↗</span></a>
+    </div>
+    {% endif %}
   </nav>
+  {% if include.pane %}</details>{% endif %}
+  {% unless include.pane %}
   <p class="weiss-status" id="weiss-status" role="status">Loading the folio index…</p>
+  {% endunless %}
   <div id="weiss-sheet" class="weiss-sheet" hidden>
     <article class="weiss-transcript{% unless include.pane %} pane{% endunless %}" aria-labelledby="weiss-latin-heading">
+      {% if include.pane %}
+      <h4 class="sr-only" id="weiss-latin-heading"><span id="weiss-folio-heading" tabindex="-1"></span></h4>
+      {% else %}
       <header class="weiss-folio-header">
-        {% if include.pane %}
-        <h4 class="sr-only" id="weiss-latin-heading"><span id="weiss-folio-heading" tabindex="-1"></span></h4>
-        {% else %}
         <h2 id="weiss-latin-heading">Latin <span class="sr-only" id="weiss-folio-heading" tabindex="-1"></span></h2>
-        {% endif %}
         <a id="weiss-image" target="_blank" rel="noopener" hidden>View manuscript image <span aria-hidden="true">↗</span></a>
       </header>
+      {% endif %}
       <div id="weiss-lines" class="weiss-lines" lang="la"></div>
     </article>
     <aside id="weiss-apparatus" class="weiss-apparatus" aria-labelledby="weiss-apparatus-heading">
@@ -41,6 +54,9 @@
       <div id="weiss-notes"></div>
     </aside>
   </div>
+  {% if include.pane %}
+  <p class="weiss-status" id="weiss-status" role="status">Loading the folio index…</p>
+  {% endif %}
   <details class="weiss-key">
     <summary>Transcription signs</summary>
     <dl>

@@ -27,7 +27,7 @@ layout: default
     <link rel="stylesheet" href="{{ '/assets/css/froben.css' | relative_url }}?v=20261126-froben-bellum">
     {% endif %}
     {% if page.permalink == '/antiquities/' %}
-    <link rel="stylesheet" href="{{ '/assets/css/weiss22-reader.css' | relative_url }}?v=20261203-niese">
+    <link rel="stylesheet" href="{{ '/assets/css/weiss22-reader.css' | relative_url }}?v=20261203-menu">
     {% endif %}
     {% if page.permalink == '/deh/' or page.permalink == '/antiquities/' or page.permalink == '/bellum-judaicum/' %}
     <link rel="stylesheet" href="{{ '/assets/css/deh-parallels.css' | relative_url }}?v=20261127-inline-deh-parallels">
@@ -119,10 +119,7 @@ layout: default
                data-source="{{ '/assets/data/weiss22/' | relative_url }}"
                data-full-reader="{{ '/antiquities/weiss-22/' | relative_url }}"
                aria-labelledby="weiss-pane-heading" hidden>
-        <header class="weiss-pane-header">
-          <h3 id="weiss-pane-heading" tabindex="-1">Latin: Weiss 22</h3>
-          <a id="weiss-full-reader" href="{{ '/antiquities/weiss-22/' | relative_url }}">Full Weiss 22 reader</a>
-        </header>
+        <h3 id="weiss-pane-heading" tabindex="-1">Latin: Weiss 22</h3>
         {% include weiss22-reading.html pane=true %}
       </section>
       {% endif %}
