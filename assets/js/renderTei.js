@@ -428,7 +428,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!hasPollard() || isPollardView()) return null;
     const book = Number(state.bookNum);
     try {
-      const {loadStarts, decorateTei} = await import("/assets/js/dehPollardMarkers.js?v=20261203-pollard-starts");
+      const {loadStarts, decorateTei} = await import("/assets/js/dehPollardMarkers.js?v=20261203-pollard-labels");
       return {starts: await loadStarts(book), decorateTei};
     } catch (error) {
       console.warn(error.message);

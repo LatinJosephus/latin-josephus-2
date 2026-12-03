@@ -40,7 +40,8 @@ function markerElement([, numbers, prologue, qualification]) {
   const marker = document.createElement("span");
   marker.className = "pollard-marker";
   marker.dataset.pollard = numbers.join(",");
-  marker.dataset.label = `[${prologue ? "Prol. " : ""}${label}]`;
+  const sign = numbers.length === 1 ? "§" : "§§";
+  marker.dataset.label = `${sign}${label}${prologue ? " (prol.)" : ""}`;
   if (prologue) marker.dataset.prologue = "";
   marker.setAttribute("role", "note");
   marker.setAttribute("aria-label", qualification ? `${name}, ${qualification}` : name);

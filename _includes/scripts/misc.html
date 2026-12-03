@@ -3,8 +3,8 @@
 <script src="{{ site.baseurl }}/assets/js/CETEI.js"></script>
 {% if page.permalink == '/deh/' %}
 <script type="module" src="{{ site.baseurl }}/assets/js/dehParallels.js?v=20261128-froben-parallels"></script>
-<script type="module" src="{{ site.baseurl }}/assets/js/milletReader.js?v=20261203-pollard-starts"></script>
-<script type="module" src="{{ site.baseurl }}/assets/js/lauroReader.js?v=20261203-pollard-starts"></script>
+<script type="module" src="{{ site.baseurl }}/assets/js/milletReader.js?v=20261203-pollard-labels"></script>
+<script type="module" src="{{ site.baseurl }}/assets/js/lauroReader.js?v=20261203-pollard-labels"></script>
 <script type="module" src="{{ site.baseurl }}/assets/js/dehCommentary.js"></script>
 <script type="module" src="{{ site.baseurl }}/assets/js/ussaniLines.js?v=20261122-full"></script>
 <script src="{{ site.baseurl }}/assets/js/dehManuscriptAnnotations.js?v={{ site.time | date: '%s' }}"></script>
@@ -24,7 +24,7 @@
 {% if page.permalink == '/bellum-judaicum/' or page.permalink == '/antiquities/' %}
 <script src="{{ '/assets/js/bellumFacsimiles.js' | relative_url }}?v=20261203-bamberg78-context"></script>
 {% endif %}
-<script src="{{ site.baseurl }}/assets/js/renderTei.js?v={% if page.permalink == '/deh/' %}20261203-pollard-starts{% elsif page.permalink == '/bellum-judaicum/' or page.permalink == '/antiquities/' %}20261127-inline-deh-parallels{% else %}20261110-antiquities-lacunae{% endif %}"></script>
+<script src="{{ site.baseurl }}/assets/js/renderTei.js?v={% if page.permalink == '/deh/' %}20261203-pollard-labels{% elsif page.permalink == '/bellum-judaicum/' or page.permalink == '/antiquities/' %}20261127-inline-deh-parallels{% else %}20261110-antiquities-lacunae{% endif %}"></script>
 
 {% if site.enable_tooltips %}
 <!-- Enable Tooltips -->
