@@ -33,7 +33,7 @@ html[data-theme="dark"] .weiss-reader { --weiss-addition: #9acfa9; }
   background: var(--weiss-surface);
   font-family: var(--weiss-ui);
 }
-.weiss-pages, .weiss-register { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.weiss-pages, .weiss-register, .weiss-punctuation { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
 .weiss-controls label { margin: 0; font-size: .94rem; font-weight: 600; }
 .weiss-controls select, .weiss-step {
   color: inherit;
@@ -173,7 +173,7 @@ html[data-theme="dark"] .weiss-reader { --weiss-addition: #9acfa9; }
 .weiss-reader--pane #weiss-previous { grid-area: 1 / 2; }
 .weiss-reader--pane #weiss-next { grid-area: 1 / 3; }
 .weiss-reader--pane #weiss-folio { grid-column: 1 / -1; }
-.weiss-reader--pane .weiss-register { display: grid; min-width: 0; gap: .35rem; }
+.weiss-reader--pane :is(.weiss-register, .weiss-punctuation) { display: grid; min-width: 0; gap: .35rem; }
 .weiss-reader--pane .weiss-controls select { min-width: 0; }
 .weiss-reader--pane .weiss-step { width: 2rem; }
 .weiss-reader--pane .weiss-controls select,

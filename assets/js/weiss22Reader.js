@@ -7,9 +7,11 @@
   const fullReader = byId("weiss-full-reader");
   const options = byId("weiss-pane-options");
   const folioParam = paneToggle ? "weiss-folio" : "folio";
+  const punctuationParam = "weiss-punctuation";
   const controls = reader.querySelector(".weiss-controls");
   const folioSelect = byId("weiss-folio");
   const bookSelect = byId("weiss-book");
+  const punctuationSelect = byId("weiss-punctuation");
   const sheet = byId("weiss-sheet");
   const heading = byId("weiss-folio-heading");
   const image = byId("weiss-image");
@@ -28,13 +30,16 @@
   const openings = new Map();
   const folioRequests = new Map();
   const nieseRequests = new Map();
+  const punctuationRequests = new Map();
   const exactStatuses = new Set(["verified", "transposed", "parallel-partial"]);
+  const punctuationMark = /^[.,;:!?·‧…“”‘’—–]$/u;
   const roman = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
   let folios = [];
   let indexRequest;
   let editionPin;
   let activeFolio = "";
   let activeReading = "";
+  let activePunctuation = "";
   let hostView = null;
   let currentRequest = 0;
 
@@ -83,6 +88,54 @@
   async function loadNieseBook(book) {
     const stem = book === "preface" ? "preface" : "book-" + book.padStart(2, "0");
     return checkEdition(await loadCached(nieseRequests, book, "niese/" + stem + ".json"));
+  }
+
+  function requestedPunctuation() {
+    return new URLSearchParams(location.search).get(punctuationParam) === "reading" ? "reading" : "manuscript";
+  }
+
+  async function loadFolioPunctuation(folioData) {
+    const { folio, lines } = folioData;
+    const data = await loadCached(punctuationRequests, folio, "punctuation/" + encodeURIComponent(folio) + ".json");
+    if (data.edition_sha256 !== editionPin || data.folio !== folio || !data.edits || Array.isArray(data.edits)
+        || typeof data.edits !== "object") {
+      throw new Error("Weiss 22 punctuation does not match " + folio);
+    }
+    const byLine = new Map(lines.map(line => [line.id, line]));
+    for (const [id, edits] of Object.entries(data.edits)) {
+      const line = byLine.get(id);
+      if (!line || !Array.isArray(edits)) throw new Error("Invalid punctuation line " + folio + " " + id);
+      const characters = Array.from(line.text);
+      const offsets = new Set();
+      for (const edit of edits) {
+        if (!Array.isArray(edit) || edit.length !== 3) throw new Error("Invalid punctuation edit");
+        const [offset, before, after] = edit;
+        if (!Number.isInteger(offset) || characters[offset] !== before || typeof before !== "string"
+            || typeof after !== "string" || before === after || !punctuationMark.test(before)
+            || !punctuationMark.test(after) || offsets.has(offset)) {
+          throw new Error("Invalid punctuation edit in " + folio + " " + id);
+        }
+        offsets.add(offset);
+      }
+    }
+    return data.edits;
+  }
+
+  async function loadReadingPunctuation(groups, mode) {
+    if (mode !== "reading") return null;
+    try {
+      const index = await loadCached(punctuationRequests, "index", "punctuation/index.json");
+      if (!editionPin || index.edition_sha256 !== editionPin || !Array.isArray(index.folios)) {
+        throw new Error("Weiss 22 punctuation index does not match the transcription edition");
+      }
+      const covered = new Set(index.folios);
+      const foliosById = new Map(groups.map(({ data }) => [data.folio, data]));
+      const edited = [...foliosById].filter(([folio]) => covered.has(folio));
+      return new Map(await Promise.all(edited.map(async ([folio, data]) => [folio, await loadFolioPunctuation(data)])));
+    } catch (error) {
+      console.error(error);
+      return null;
+    }
   }
 
   function nieseCitation(book, number) {
@@ -229,6 +282,32 @@
     }
   }
 
+  function applyReadingPunctuation(node, value, start, end, edits) {
+    if (!edits?.length) return;
+    const original = Array.from(value);
+    const replacements = new Map();
+    for (const [offset, , after] of edits) {
+      if (offset < start || offset >= end) continue;
+      replacements.set(offset, after);
+      if (offset > start && original[offset - 1] === " " && /[.,;:!?]/u.test(after)) {
+        replacements.set(offset - 1, "");
+      }
+    }
+    if (!replacements.size) return;
+    // Cropping, markup and inline Niese markers already use the original offsets.
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    const protectedWriting = "[hidden], del, .weiss-raised, .weiss-written-addition, .weiss-uncertain, .weiss-correction";
+    let offset = start;
+    while (walker.nextNode()) {
+      const text = walker.currentNode;
+      const glyphs = Array.from(text.data);
+      if (!text.parentElement.closest(protectedWriting)) {
+        text.data = glyphs.map((glyph, index) => replacements.get(offset + index) ?? glyph).join("");
+      }
+      offset += glyphs.length;
+    }
+  }
+
   function editorAt(rows, lineIndex) {
     const editor = { open: "" };
     for (const line of rows.slice(0, lineIndex)) {
@@ -275,7 +354,7 @@
     return { groups, notes: [...apparatus.values()], labels };
   }
 
-  function renderLines(reading, citation = "") {
+  function renderLines(reading, citation, punctuation) {
     const linkedNotes = new Map();
     reading.notes.forEach((note, number) => {
       for (const anchor of note.anchors) {
@@ -292,6 +371,7 @@
       let block;
       let previousKind;
       let joiningPrevious = false;
+      const edits = punctuation?.get(group.data.folio);
       const editor = editorAt(group.data.lines, group.rows[0].index);
       group.rows.forEach(({ line, anchor, start, end, length }, index) => {
         if (line.kind !== previousKind || line.kind === "addition") {
@@ -323,6 +403,7 @@
         if (start !== 0 || end !== length) cropReading(text, start, end);
         const markers = group.nieseStarts?.get(line.id);
         if (markers?.length) markNieseStarts(text, markers);
+        applyReadingPunctuation(text, line.text, start, end, edits?.[line.id]);
         lineContent.append(text);
 
         if (linkedNotes.has(anchor)) {
@@ -385,6 +466,13 @@
     url.searchParams.set(folioParam, folio.replace(/^f/, ""));
     if (paneToggle) url.searchParams.set("weiss", "1");
     if (fragment || !paneToggle || weissFragment(url.hash)) url.hash = fragment;
+    return url.href;
+  }
+
+  function fullReaderUrl(folio) {
+    const url = new URL(reader.dataset.fullReader, location.href);
+    if (folio) url.searchParams.set("folio", folio.replace(/^f/, ""));
+    if (requestedPunctuation() === "reading") url.searchParams.set(punctuationParam, "reading");
     return url.href;
   }
 
@@ -478,29 +566,30 @@
     if (data.image_url) image.href = data.image_url;
     else image.removeAttribute("href");
     image.hidden = !data.image_url;
-    if (fullReader) {
-      const url = new URL(reader.dataset.fullReader, location.href);
-      url.searchParams.set("folio", activeFolio.replace(/^f/, ""));
-      fullReader.href = url.href;
-    }
+    if (fullReader) fullReader.href = fullReaderUrl(activeFolio);
     folioSelect.value = follow ? "" : activeFolio;
     bookSelect.selectedIndex = 0;
     updateSteps(activeFolio);
   }
 
-  function paintReading(groups, { key, follow, citation = "", message = "" }) {
+  function paintReading(groups, { key, follow, citation = "", message = "", mode, punctuation }) {
     const reading = readingGroups(groups, Boolean(citation));
-    renderLines(reading, citation);
+    renderLines(reading, citation, punctuation);
     renderNotes(reading);
     setLocation(groups[0].data, follow);
     activeReading = key;
+    activePunctuation = mode;
     sheet.hidden = false;
-    status.textContent = message;
+    const punctuationMessage = mode === "reading"
+      ? (punctuation ? "Reading punctuation." : "Reading punctuation could not load. Showing manuscript punctuation.")
+      : "";
+    status.textContent = [message, punctuationMessage].filter(Boolean).join(" ");
     revealFragment();
   }
 
   function showNotice(message, key = "") {
     activeReading = key;
+    activePunctuation = requestedPunctuation();
     activeFolio = "";
     sheet.hidden = true;
     image.hidden = true;
@@ -509,13 +598,14 @@
     folioSelect.value = "";
     bookSelect.selectedIndex = 0;
     updateSteps(activeFolio);
-    if (fullReader) fullReader.href = reader.dataset.fullReader;
+    if (fullReader) fullReader.href = fullReaderUrl();
     status.textContent = message;
   }
 
   async function showFolio(folio, { push = false, fragment = "", follow = false } = {}) {
     const request = ++currentRequest;
     const key = (follow ? "opening:" : "folio:") + folio;
+    const mode = requestedPunctuation();
     if (push && folioUrl(folio, fragment) !== location.href) {
       history.pushState(history.state, "", folioUrl(folio, fragment));
     }
@@ -533,8 +623,10 @@
         }
       }
       if (request !== currentRequest) return;
+      const punctuation = await loadReadingPunctuation([group], mode);
+      if (request !== currentRequest) return;
       paintReading([group], {
-        key, follow,
+        key, follow, mode, punctuation,
         message: follow ? "Select a Niese section in Antiquities to follow it here." : "",
       });
       if (!paneToggle) {
@@ -554,6 +646,7 @@
     const request = ++currentRequest;
     const key = "niese:" + book + ":" + number;
     const citation = nieseCitation(book, number);
+    const mode = requestedPunctuation();
     showNotice("Loading Niese " + citation + "…");
     try {
       const data = await loadNieseBook(book);
@@ -572,9 +665,11 @@
       const groups = (await Promise.all(section.spans.map(spanGroups))).flat();
       if (request !== currentRequest) return;
       if (!groups.length) throw new Error("Empty verified Weiss 22 excerpt");
+      const punctuation = await loadReadingPunctuation(groups, mode);
+      if (request !== currentRequest) return;
       const message = section.note || (section.status === "parallel-partial"
         ? "Only part of this Niese section corresponds to the manuscript passage shown here." : "");
-      paintReading(groups, { key, follow: true, citation, message });
+      paintReading(groups, { key, follow: true, citation, message, mode, punctuation });
     } catch (error) {
       if (request !== currentRequest) return;
       showNotice("Could not load the Weiss 22 reference for Niese " + citation + ". Choose a folio or reload to retry.");
@@ -616,6 +711,8 @@
 
   async function syncReader() {
     const request = ++currentRequest;
+    const mode = requestedPunctuation();
+    punctuationSelect.value = mode;
     if (paneToggle) {
       const enabled = new URLSearchParams(location.search).get("weiss") === "1";
       paneToggle.checked = enabled;
@@ -640,7 +737,7 @@
         if (hostView?.level === "niese-level") {
           if (!hostView.available || !Number.isInteger(hostView.section)) {
             showNotice("Choose a valid Niese section in Antiquities or browse Weiss 22 by folio.");
-          } else if (activeReading !== "niese:" + book + ":" + hostView.section) {
+          } else if (activeReading !== "niese:" + book + ":" + hostView.section || activePunctuation !== mode) {
             await showNiese(book, hostView.section);
           } else {
             updateSteps(activeFolio);
@@ -650,7 +747,7 @@
         }
       }
       const folio = requestedFolio();
-      if (activeReading !== (follow ? "opening:" : "folio:") + folio) {
+      if (activeReading !== (follow ? "opening:" : "folio:") + folio || activePunctuation !== mode) {
         await showFolio(folio, { follow });
       } else {
         folioSelect.value = follow ? "" : activeFolio;
@@ -695,6 +792,13 @@
       options.querySelector("summary").focus({ preventScroll: true });
     }
     void showFolio(book.folio, { push: true, fragment: book.anchor ? lineId(book.anchor) : "" });
+  });
+  punctuationSelect.addEventListener("change", () => {
+    const url = new URL(location.href);
+    if (punctuationSelect.value === "reading") url.searchParams.set(punctuationParam, "reading");
+    else url.searchParams.delete(punctuationParam);
+    if (url.href !== location.href) history.pushState(history.state, "", url);
+    void syncReader();
   });
   byId("weiss-previous").addEventListener("click", activateStep);
   byId("weiss-next").addEventListener("click", activateStep);
