@@ -158,6 +158,8 @@
     if (witness.note) entry.append(node("p", witness.note, "deh-facsimile-note"));
     if (loadFailed) {
       entry.append(node("p", "Facsimiles for this manuscript could not be loaded.", "facsimiles-status"));
+    } else if (record?.status === "missing-scan") {
+      entry.append(node("p", record.note, "facsimiles-status"));
     } else if (!record) {
       const end = witness.extent.end;
       const beyond = selection.b > end.book ||
