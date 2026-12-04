@@ -240,7 +240,7 @@ if (siteIndex !== -1) {
       for (const [, href] of html.matchAll(/\shref="([^"]+)"/g)) {
         const url = new URL(href.replaceAll("&amp;", "&"), origin + route);
         if (url.origin !== origin || !url.pathname.startsWith("/fr/")) continue;
-        assert(translations.has(url.pathname), route + ": missing localized link target " + url.pathname);
+        assert(translations.has(url.pathname.slice(3)), route + ": missing localized link target " + url.pathname);
       }
       assert.equal((html.match(/static\.cloudflareinsights\.com\/beacon\.min\.js/g) || []).length,1,route + ": analytics count");
       assert(sitemap.includes("https://www.latinjosephus.org" + route + "</loc>"), route + ": sitemap entry");
