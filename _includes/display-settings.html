@@ -1,4 +1,7 @@
-<div class="accordion card{% if page.permalink == '/deh/' %} deh-settings{% elsif page.permalink == '/bellum-judaicum/' %} bellum-settings{% endif %}" id="display-settings">
+{%- assign lj_path = page.translation_of | default: page.url -%}
+{%- assign lj_lang = page.lang | default: 'en' -%}
+{%- assign lj = site.data.i18n[lj_lang] -%}
+<div class="accordion card{% if lj_path == '/deh/' %} deh-settings{% elsif lj_path == '/bellum-judaicum/' %} bellum-settings{% endif %}" id="display-settings">
   <div class="accordion-item">
     <h3 class="accordion-header" id="display-settings-header">
       <button
@@ -29,22 +32,22 @@
         <div class="form-check form-switch">
           <form class="accordion-row">
             <label class="form-check-label" for="highlight-annotations">
-              Highlight annotated paragraphs
+              {{ lj.reader_highlight_annotations }}
             </label>
             <input class="form-check-input" type="checkbox" id="highlight-annotations" />
           </form>
         </div>
 
-        {% if page.permalink == '/deh/' %}
+        {% if lj_path == '/deh/' %}
         <div class="form-check form-switch">
           <form class="accordion-row">
-            <label class="form-check-label" for="ussani-page-numbers">Show Ussani page numbers</label>
+            <label class="form-check-label" for="ussani-page-numbers">{{ lj.reader_show_ussani_pages }}</label>
             <input class="form-check-input" type="checkbox" id="ussani-page-numbers" autocomplete="off" checked />
           </form>
         </div>
         <div class="form-check form-switch">
           <form class="accordion-row">
-            <label class="form-check-label" for="ussani-line-numbers">Show Ussani line numbers</label>
+            <label class="form-check-label" for="ussani-line-numbers">{{ lj.reader_show_ussani_lines }}</label>
             <input class="form-check-input" type="checkbox" id="ussani-line-numbers" autocomplete="off" disabled />
           </form>
         </div>
@@ -52,74 +55,74 @@
 
         <div id="book-select">
           <form class="accordion-row">
-            <label for="book-selector">{% if page.permalink == '/deh/' %}Book:{% else %}Select a book:{% endif %}</label>
+            <label for="book-selector">{% if lj_path == '/deh/' %}{{ lj.reader_book_label }}{% else %}{{ lj.reader_select_book }}{% endif %}</label>
             <select id="book-selector"></select>
           </form>
         </div>
 
         <div id="chapter-select">
           <form class="accordion-row hidden">
-            <label for="chapter-selector">{% if page.permalink == '/deh/' %}Chapter:{% else %}Select a chapter:{% endif %}</label>
+            <label for="chapter-selector">{% if lj_path == '/deh/' %}{{ lj.reader_chapter_label }}{% else %}{{ lj.reader_select_chapter }}{% endif %}</label>
             <select id="chapter-selector"></select>
           </form>
         </div>
 
         <div id="subchapter-select">
           <form class="accordion-row hidden">
-            <label for="subchapter-selector">Select a Subchapter:</label>
+            <label for="subchapter-selector">{{ lj.reader_select_subchapter }}</label>
             <select id="subchapter-selector"></select>
           </form>
         </div>
 
         <div id="section-select">
           <form class="accordion-row hidden">
-            <label for="section-selector">{% if page.permalink == "/antiquities/" or page.permalink == "/bellum-judaicum/" %}Select an Alignment unit:{% elsif page.permalink == '/deh/' %}Sub-chapter:{% else %}Select a sub-chapter:{% endif %}</label>
+            <label for="section-selector">{% if lj_path == "/antiquities/" or lj_path == "/bellum-judaicum/" %}{{ lj.reader_select_alignment }}{% elsif lj_path == '/deh/' %}{{ lj.reader_subchapter_label }}{% else %}{{ lj.reader_select_sub_chapter }}{% endif %}</label>
             <select id="section-selector"></select>
-            {% if page.permalink == "/contra-apionem/" %}
-            <button type="button" id="niese-previous" aria-label="Previous Niese section">Previous</button>
-            <button type="button" id="niese-next" aria-label="Next Niese section">Next</button>
+            {% if lj_path == "/contra-apionem/" %}
+            <button type="button" id="niese-previous" aria-label="{{ lj.reader_prev_niese }}">{{ lj.ui_previous }}</button>
+            <button type="button" id="niese-next" aria-label="{{ lj.reader_next_niese }}">{{ lj.ui_next }}</button>
             {% endif %}
           </form>
         </div>
 
-        {% if page.permalink == "/antiquities/" %}
+        {% if lj_path == "/antiquities/" %}
         <div id="bamberg-select">
           <form class="accordion-row hidden">
-            <label for="bamberg-selector">Select a Bamberg division:</label>
+            <label for="bamberg-selector">{{ lj.reader_select_bamberg }}</label>
             <select id="bamberg-selector"></select>
-            <button type="button" id="bamberg-previous" aria-label="Previous Bamberg division">Previous</button>
-            <button type="button" id="bamberg-next" aria-label="Next Bamberg division">Next</button>
+            <button type="button" id="bamberg-previous" aria-label="{{ lj.reader_prev_bamberg }}">{{ lj.ui_previous }}</button>
+            <button type="button" id="bamberg-next" aria-label="{{ lj.reader_next_bamberg }}">{{ lj.ui_next }}</button>
           </form>
         </div>
         {% endif %}
 
         <div id="niese-select">
           <form class="accordion-row hidden">
-            <label for="niese-selector">Select a Niese section:</label>
+            <label for="niese-selector">{{ lj.reader_select_niese }}</label>
             <select id="niese-selector"></select>
-            {% if page.permalink == "/antiquities/" %}
-            <button type="button" id="niese-previous" aria-label="Previous Niese section">Previous</button>
-            <button type="button" id="niese-next" aria-label="Next Niese section">Next</button>
+            {% if lj_path == "/antiquities/" %}
+            <button type="button" id="niese-previous" aria-label="{{ lj.reader_prev_niese }}">{{ lj.ui_previous }}</button>
+            <button type="button" id="niese-next" aria-label="{{ lj.reader_next_niese }}">{{ lj.ui_next }}</button>
             {% endif %}
           </form>
         </div>
 
         <div id="languages-select" class="accordion-row">
-          <span>{% if page.permalink == '/deh/' %}Texts:{% else %}Select panes:{% endif %}</span>
+          <span>{% if lj_path == '/deh/' %}{{ lj.reader_texts_label }}{% else %}{{ lj.reader_panes_label }}{% endif %}</span>
           <div>
             <div class="form-check form-check-inline">
               <input class="form-check-input" type="checkbox" id="latin-pane-select" value="latin" checked disabled />
-              <label class="form-check-label" for="latin-pane-select">Latin</label>
+              <label class="form-check-label" for="latin-pane-select">{{ lj.ui_latin }}</label>
             </div>
 
-            {% if page.permalink == '/antiquities/' or page.permalink == '/bellum-judaicum/' %}
+            {% if lj_path == '/antiquities/' or lj_path == '/bellum-judaicum/' %}
             <div class="form-check form-check-inline">
               <input class="form-check-input" type="checkbox" id="froben-pane-select" aria-controls="froben" />
               <label class="form-check-label" for="froben-pane-select">Froben 1524</label>
             </div>
             {% endif %}
 
-            {% if page.permalink == '/antiquities/' %}
+            {% if lj_path == '/antiquities/' %}
             <div class="form-check form-check-inline">
               <input class="form-check-input" type="checkbox" id="weiss-pane-select" aria-controls="weiss-reader" />
               <label class="form-check-label" for="weiss-pane-select">Weiss 22</label>
@@ -128,32 +131,32 @@
 
             <div class="form-check form-check-inline">
               <input class="form-check-input" type="checkbox" id="english-pane-select" value="english" checked />
-              <label class="form-check-label" for="english-pane-select">English</label>
+              <label class="form-check-label" for="english-pane-select">{{ lj.ui_english }}</label>
             </div>
 
-            {% if page.permalink == '/deh/' %}
+            {% if lj_path == '/deh/' %}
             <div class="form-check form-check-inline">
               <input class="form-check-input" type="checkbox" id="french-pane-select" value="french" />
-              <label class="form-check-label" for="french-pane-select">French</label>
+              <label class="form-check-label" for="french-pane-select">{{ lj.ui_french }}</label>
             </div>
             <div class="form-check form-check-inline">
               <input class="form-check-input" type="checkbox" id="italian-pane-select" value="italian" />
-              <label class="form-check-label" for="italian-pane-select">Italian</label>
+              <label class="form-check-label" for="italian-pane-select">{{ lj.ui_italian }}</label>
             </div>
             <div class="form-check form-check-inline">
               <input class="form-check-input" type="checkbox" id="commentary-pane-select" aria-controls="commentary" />
-              <label class="form-check-label" for="commentary-pane-select">Commentary</label>
+              <label class="form-check-label" for="commentary-pane-select">{{ lj.reader_commentary }}</label>
             </div>
             {% endif %}
 
             <div class="form-check form-check-inline">
               <input class="form-check-input" type="checkbox" id="greek-pane-select" value="greek" checked />
-              <label class="form-check-label" for="greek-pane-select">Greek</label>
+              <label class="form-check-label" for="greek-pane-select">{{ lj.ui_greek }}</label>
             </div>
               {% if facsimile_work %}
               <div class="form-check form-check-inline">
                 <input class="form-check-input" type="checkbox" id="facsimiles-pane-select" aria-controls="{{ facsimile_work }}-facsimiles" />
-                <label class="form-check-label" for="facsimiles-pane-select">Manuscript facsimiles</label>
+                <label class="form-check-label" for="facsimiles-pane-select">{{ lj.ui_facsimiles }}</label>
               </div>
               {% endif %}
           </div>
@@ -161,74 +164,74 @@
 
         <div id="source-selects">
           <div class="accordion-row source-select-row" data-language="Latin" hidden>
-            <label for="latin-source-selector">Latin source:</label>
+            <label for="latin-source-selector">{{ lj.reader_source_latin }}</label>
             <select id="latin-source-selector"></select>
           </div>
 
           <div class="accordion-row source-select-row" data-language="English" hidden>
-            <label for="english-source-selector">English source:</label>
+            <label for="english-source-selector">{{ lj.reader_source_english }}</label>
             <select id="english-source-selector"></select>
           </div>
 
           <div id="lodge-notes-select" class="accordion-row hidden" hidden>
-            <label for="lodge-notes-visible">Show Lodge marginal notes</label>
+            <label for="lodge-notes-visible">{{ lj.reader_lodge_notes }}</label>
             <input class="form-check-input" type="checkbox" id="lodge-notes-visible" checked />
           </div>
 
           <div class="accordion-row source-select-row" data-language="Greek" hidden>
-            <label for="greek-source-selector">Greek source:</label>
+            <label for="greek-source-selector">{{ lj.reader_source_greek }}</label>
             <select id="greek-source-selector"></select>
           </div>
         </div>
 
         <div id="level-select" class="accordion-row">
-          <span>{% if page.permalink == '/deh/' %}View:{% else %}Select viewing level:{% endif %}</span>
+          <span>{% if lj_path == '/deh/' %}{{ lj.reader_view_label }}{% else %}{{ lj.reader_select_level }}{% endif %}</span>
           <div>
             <div class="form-check form-check-inline">
               <input class="form-check-input" type="radio" name="level-options" id="book-level" value="book-level" checked />
-              <label class="form-check-label" for="book-level">Book</label>
+              <label class="form-check-label" for="book-level">{{ lj.ui_book }}</label>
             </div>
 
             <div class="form-check form-check-inline">
               <input class="form-check-input" type="radio" name="level-options" id="chapter-level" value="chapter-level" />
-              <label class="form-check-label" for="chapter-level">Chapter</label>
+              <label class="form-check-label" for="chapter-level">{{ lj.ui_chapter }}</label>
             </div>
 
             <div class="form-check form-check-inline" hidden>
               <input class="form-check-input" type="radio" name="level-options" id="subchapter-level" value="subchapter-level" />
-              <label class="form-check-label" for="subchapter-level">Subchapter</label>
+              <label class="form-check-label" for="subchapter-level">{{ lj.reader_subchapter }}</label>
             </div>
 
             <div class="form-check form-check-inline">
               <input class="form-check-input" type="radio" name="level-options" id="section-level" value="section-level" />
-              <label class="form-check-label" for="section-level">{% if page.permalink == "/antiquities/" or page.permalink == "/bellum-judaicum/" %}Alignment unit{% else %}Sub-chapter{% endif %}</label>
+              <label class="form-check-label" for="section-level">{% if lj_path == "/antiquities/" or lj_path == "/bellum-judaicum/" %}{{ lj.ui_alignment_unit }}{% else %}{{ lj.ui_subchapter }}{% endif %}</label>
             </div>
 
-            {% if page.permalink == '/deh/' %}
+            {% if lj_path == '/deh/' %}
             <div class="form-check form-check-inline ussani-page-option">
               <input class="form-check-input" type="radio" name="level-options" id="ussani-page-level" value="ussani-page-level" />
-              <label class="form-check-label" for="ussani-page-level">Ussani page</label>
-              <select id="ussani-page-selector" aria-label="Ussani page number" aria-describedby="ussani-page-status" hidden></select>
+              <label class="form-check-label" for="ussani-page-level">{{ lj.reader_ussani_page }}</label>
+              <select id="ussani-page-selector" aria-label="{{ lj.reader_ussani_page_number }}" aria-describedby="ussani-page-status" hidden></select>
             </div>
             <span id="ussani-page-status" role="status"></span>
             <div class="form-check form-check-inline pollard-option" hidden>
               <input class="form-check-input" type="radio" name="level-options" id="pollard-level" value="pollard-level">
-              <label class="form-check-label" for="pollard-level">Pollard section (§)</label>
-              <select id="pollard-selector" aria-label="Pollard section number" aria-describedby="pollard-status" hidden></select>
+              <label class="form-check-label" for="pollard-level">{{ lj.reader_pollard }}</label>
+              <select id="pollard-selector" aria-label="{{ lj.reader_pollard_number }}" aria-describedby="pollard-status" hidden></select>
             </div>
             <span id="pollard-status" role="status"></span>
             {% endif %}
 
-            {% if page.permalink == "/antiquities/" %}
+            {% if lj_path == "/antiquities/" %}
             <div class="form-check form-check-inline">
               <input class="form-check-input" type="radio" name="level-options" id="bamberg-level" value="bamberg-level" />
-              <label class="form-check-label" for="bamberg-level">Bamberg division</label>
+              <label class="form-check-label" for="bamberg-level">{{ lj.ui_bamberg }}</label>
             </div>
             {% endif %}
 
             <div class="form-check form-check-inline">
               <input class="form-check-input" type="radio" name="level-options" id="niese-level" value="niese-level" />
-              <label class="form-check-label" for="niese-level">Niese section</label>
+              <label class="form-check-label" for="niese-level">{{ lj.ui_niese }}</label>
             </div>
           </div>
         </div>

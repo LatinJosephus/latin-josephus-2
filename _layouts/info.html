@@ -1,7 +1,7 @@
 <!-- This layout is for pages that just have a bunch of text and no major interactive components. -->
 
 <!DOCTYPE html>
-<html>
+<html lang="{{ page.lang | default: 'en' }}" data-site-base="{{ site.baseurl }}">
 
   <head>
     {% if page.redirect %}<meta http-equiv="refresh" content="3; url={{ site.baseurl }}/" />{% endif %}

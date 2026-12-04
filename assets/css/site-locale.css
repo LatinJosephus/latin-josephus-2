@@ -1,0 +1,40 @@
+.lj-nav-controls {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.lj-language {
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--global-text-color);
+  font-size: .875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lj-language > * {
+  padding: .32rem .25rem;
+}
+
+.lj-language [aria-current] {
+  border-bottom: 2px solid currentColor;
+}
+
+.lj-language a {
+  color: var(--global-text-color);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.lj-language a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (max-width: 767.98px) {
+  .lj-nav-controls {
+    justify-content: flex-end;
+    padding-block: .25rem;
+  }
+}

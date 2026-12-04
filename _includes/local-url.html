@@ -1,0 +1,9 @@
+{%- assign requested_lang = include.lang | default: page.lang | default: 'en' -%}
+{%- assign english_path = include.path | split: '#' | first | split: '?' | first -%}
+{%- assign state = include.path | remove_first: english_path -%}
+{%- assign destination = english_path -%}
+{%- if requested_lang == 'fr' -%}
+  {%- assign translation = site.pages | where: 'translation_of', english_path | first -%}
+  {%- if translation -%}{%- assign destination = translation.url -%}{%- endif -%}
+{%- endif -%}
+{{- destination | relative_url -}}{{- state -}}

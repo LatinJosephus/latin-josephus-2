@@ -1,0 +1,49 @@
+# Bilingual Latin Josephus
+
+## Baseline
+
+The feature branch starts at `f89d8e6edb6148cc8bfe4ce5f8c9db78c46ce108` on `v2-development`. The production tip checked at the start was `28a2b6ab6557dc5d2649196b0f3709c7b8d6c18b`. Both carried the Weiss 22 reading punctuation label change. Their recent history also included the DEH Pollard marks, Milan C 105 inf. and Kassel 65. The site names the current release 3.1.
+
+## Inventory and sequence
+
+| Pages and tools | Material to localize | Source to retain |
+| --- | --- | --- |
+| Shared navigation, homepage, reader toolbar, citation dialog | Controls, accessibility labels, status messages, descriptions, reciprocal links | Logos, heading and passage anchors, query conventions, edition credits |
+| `/deh/` | Ussani and Pollard navigation, historical and modernized Millet, Lauro, English commentary controls, annotations, facsimiles and parallels | TEI, translations, commentary, correspondence data and image URLs |
+| `/antiquities/`, `/bellum-judaicum/`, `/contra-apionem/`, `/antiquities/weiss-22/` | Reader status and navigation, all edition, annotation, facsimile and printed-source controls | Texts, Niese divisions, Bamberg divisions, foliation and classifications |
+| `/search/` | Search form, filters, help, result and concordance messages, result links | Indexed corpora, Boolean operators and search semantics |
+| `/about/`, `/background/`, `/texts/`, `/texts/*`, `/deh/millet-1556/`, `/releases/3.0/` | Explanatory prose, edition notices, headings and metadata | Bibliography, credits, historical quotations and version history |
+| `/manuscripts/`, `/library-catalogues/` | Interface, descriptive terminology, dating displays, modern editorial descriptions and notes | Shelfmarks, LJ IDs, original evidence, sigla and family assignments, bibliographic references and links |
+
+The navigation’s Works dropdown is a menu definition. Dedicated readers use `/bellum-judaicum/` and `/antiquities/weiss-22/`.
+
+## Implementation
+
+French pages use `lang: fr` and `translation_of` set to the English permalink. The `/fr/` route uses the English slug. The header, canonical and alternate metadata, reader work selection, and translated internal URLs use the English permalink as the shared route identity. The language selector copies the query and fragment directly from the active reading view. It uses the explicit URL to choose the language.
+
+The English and French dictionaries in `_data/i18n/` serve Liquid directly. Jekyll also serializes them into `assets/js/site-messages.js` for the shared JavaScript lookup. Use descriptive keys, named interpolation fields, and existing terms for buttons such as “Afficher le passage”. Distinguish text language from interface language. Shared data and assets remain at their existing paths.
+
+| English | French |
+| --- | --- |
+| Jewish Antiquities | Antiquités judaïques |
+| Jewish War | Guerre des Juifs |
+| Against Apion | Contre Apion |
+| Manuscript facsimiles | Fac-similés des manuscrits |
+| Show passage | Afficher le passage |
+| Show full folio | Afficher le folio entier |
+| Parallel passages | Passages parallèles |
+| Niese section | Section de Niese |
+| Pollard section | Section de Pollard |
+| Cite this view | Citer ce passage |
+| Medieval library catalogues | Catalogues médiévaux de bibliothèques |
+| Shelfmark | Cote |
+| Textual family | Famille textuelle |
+| Dating | Datation |
+| Origin | Origine |
+| Provenance | Provenance |
+
+## Status
+
+The feature branch and baseline are established. The homepage and DEH pilot are implemented as a development milestone. The Windows executor denied execution of the installed Ruby binary with status `0xC0000022`. Record the result of the real Jekyll build and browser checks before certifying the pilot. Source and JavaScript checks are independent of that build.
+
+The shared reader work and locale plumbing can be extended from this baseline. The remaining public translations, search, catalogues, and publication-grade browser and editorial QA still need to be completed. Production deployment requires Richard’s separate approval.

@@ -1,0 +1,107 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { spawnSync } from "node:child_process";
+
+const root = process.cwd();
+const read = file => fs.readFileSync(path.join(root, file), "utf8");
+const messages = Object.fromEntries(["en", "fr"].map(lang => [
+  lang, JSON.parse(read("_data/i18n/" + lang + ".json"))
+]));
+const keys = Object.keys(messages.en).sort();
+assert.deepEqual(keys, Object.keys(messages.fr).sort(), "Message keys differ between languages");
+for (const key of keys) {
+  assert(messages.fr[key].trim(), "Empty French message: " + key);
+  const placeholders = text => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
+  assert.deepEqual(placeholders(messages.en[key]), placeholders(messages.fr[key]), "Placeholders differ: " + key);
+}
+
+function files(directory) {
+  return fs.readdirSync(path.join(root, directory), {withFileTypes: true}).flatMap(entry => {
+    const file = path.join(directory, entry.name);
+    return entry.isDirectory() ? files(file) : [file];
+  });
+}
+
+const pageMetadata = file => {
+  const frontMatter = read(file).match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1] || "";
+  const field = key => frontMatter.match(new RegExp("^" + key + ": *([^\\r\\n]+)", "m"))?.[1].trim();
+  return { file, route: field("permalink"), language: field("lang"), translationOf: field("translation_of") };
+};
+
+const pages = files("_pages").map(pageMetadata).filter(page => page.route);
+const french = pages.filter(page => page.language === "fr");
+const englishRoutes = new Set(pages.filter(page => !page.language || page.language === "en").map(page => page.route));
+const translations = new Set();
+for (const page of french) {
+  assert(englishRoutes.has(page.translationOf), "Missing English page for " + page.file);
+  assert.equal(page.route, "/fr" + page.translationOf, "Unexpected French slug: " + page.file);
+  assert(!translations.has(page.translationOf), "Duplicate translation: " + page.translationOf);
+  translations.add(page.translationOf);
+}
+for (const route of ["/", "/deh/"]) assert(translations.has(route), "Missing pilot route: " + route);
+
+if (process.argv.includes("--complete")) {
+  assert.deepEqual([...translations].sort(), [...englishRoutes].sort(), "The French route inventory is incomplete");
+}
+
+for (const dir of ["_layouts", "_includes", "assets/js"]) {
+  for (const file of files(dir).filter(file => /\.(html|js)$/.test(file) && !file.includes("distillpub"))) {
+    const source = read(file);
+    for (const match of source.matchAll(/\{\{\s*lj\.(\w+)|\bt\(["']([a-z][a-z0-9_]{2,})["']\s*(?=[,)])/g)) {
+      const key = match[1] || match[2];
+      if (!match[1] && !source.includes("ljLocale")) continue;
+      assert(Object.hasOwn(messages.en, key), file + ": missing key " + key);
+    }
+  }
+}
+
+const location = new URL("https://www.latinjosephus.org/deh/?book=2&pollard=17&facsimiles=1&unknown=a%2Bb#anchor");
+const switchLink = {
+  href: "https://www.latinjosephus.org/fr/deh/",
+  addEventListener(name, listener) { this[name] = listener; }
+};
+const window = { location, ljMessages: messages, ljFrenchRoutes: [...translations], addEventListener() {} };
+const document = {
+  documentElement: { lang: "en", dataset: {siteBase: ""} },
+  querySelector() { return switchLink; },
+  addEventListener(name, listener) { assert.equal(name,"DOMContentLoaded"); listener(); }
+};
+const context = vm.createContext({ window, document, console, URL });
+vm.runInContext(read("assets/js/siteLocale.js"), context);
+assert.equal(switchLink.href, "https://www.latinjosephus.org/fr/deh/" + location.search + location.hash);
+const before = "?book=3&chapter=15&unit=4&parallel=deh-3-15-4&bj-source=froben";
+location.search = before;
+switchLink.click();
+assert.equal(switchLink.href, "https://www.latinjosephus.org/fr/deh/" + before + "#anchor");
+assert.equal(window.ljLocale.url(switchLink.href, "en").pathname, "/deh/");
+assert.equal(window.ljLocale.url("https://example.org/deh/", "fr").href, "https://example.org/deh/");
+assert.equal(window.ljLocale.url("/assets/xml/deh/Latin/book-03.xml", "fr").pathname, "/assets/xml/deh/Latin/book-03.xml");
+assert.equal(window.ljLocale.t("reader_book_number",{number:"III"}), "Book III");
+
+if (process.env.LJ_BASELINE) {
+  const changed = spawnSync("git", ["diff","--name-only",process.env.LJ_BASELINE,"HEAD","--",
+    "texts","assets/xml","assets/data","_data/manuscript_ids.json","assets/search/data"], { encoding:"utf8" });
+  assert.equal(changed.status,0,changed.stderr);
+  assert.equal(changed.stdout.trim(),"","Changes to authoritative data require separate review");
+}
+
+const siteIndex = process.argv.indexOf("--site");
+if (siteIndex !== -1) {
+  const built = process.argv[siteIndex + 1];
+  const sitemap = fs.readFileSync(path.join(built,"sitemap.xml"), "utf8");
+  for (const page of french) {
+    for (const [language, route] of [["fr",page.route],["en",page.translationOf]]) {
+      const html = fs.readFileSync(path.join(built, route, "index.html"), "utf8");
+      assert.match(html, new RegExp('<html lang="' + language + '"'));
+      assert(html.includes('rel="canonical" href="https://www.latinjosephus.org' + route + '"'), route + ": canonical");
+      assert(html.includes('hreflang="fr" href="https://www.latinjosephus.org' + page.route + '"'), route + ": French alternate");
+      assert(html.includes('hreflang="en" href="https://www.latinjosephus.org' + page.translationOf + '"'), route + ": English alternate");
+      assert(html.includes("data-language-switch"), route + ": language selector");
+      assert.equal((html.match(/static\.cloudflareinsights\.com\/beacon\.min\.js/g) || []).length,1,route + ": analytics count");
+      assert(sitemap.includes("https://www.latinjosephus.org" + route + "</loc>"), route + ": sitemap entry");
+    }
+  }
+}
+console.log(keys.length + " bilingual messages and " + french.length + " French routes verified.");

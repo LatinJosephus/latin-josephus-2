@@ -1,0 +1,42 @@
+{%- assign lj_path = page.translation_of | default: page.url -%}
+    <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/tei.css?v={% if lj_path == '/deh/' %}20261122-ussani-compact{% else %}20261109-bellum-reading-levels{% endif %}">
+    {% if lj_path == '/antiquities/' or lj_path == '/bellum-judaicum/' or lj_path == '/deh/' %}
+    <link rel="stylesheet" href="{{ '/assets/css/bellum-facsimiles.css' | relative_url }}?v=20261128-florence662">
+    {% endif %}
+    {% if lj_path == '/antiquities/' or lj_path == '/bellum-judaicum/' %}
+    <link rel="stylesheet" href="{{ '/assets/css/froben.css' | relative_url }}?v=20261126-froben-bellum">
+    {% endif %}
+    {% if lj_path == '/antiquities/' %}
+    <link rel="stylesheet" href="{{ '/assets/css/weiss22-reader.css' | relative_url }}?v=20261203-reading-punctuation-label">
+    {% endif %}
+    {% if lj_path == '/deh/' or lj_path == '/antiquities/' or lj_path == '/bellum-judaicum/' %}
+    <link rel="stylesheet" href="{{ '/assets/css/deh-parallels.css' | relative_url }}?v=20261127-inline-deh-parallels">
+    {% endif %}
+    {% if lj_path == '/deh/' %}
+    <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/millet.css?v=20261201-deh-settings-wrap">
+    <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/lauro.css">
+    <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/deh-commentary.css">
+    <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/ussani-lines.css?v=20261122-full">
+    <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/deh-pollard.css?v=20261203-pollard-starts">
+    <link rel="stylesheet" href="{{ '/assets/css/deh-facsimiles.css' | relative_url }}?v=20261201-nal1490-witness-label">
+    {% endif %}
+    <!-- Font Awesome -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- MDB -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/3.6.0/mdb.min.css"
+      rel="stylesheet"
+    />
+    <!-- MDB -->
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/3.6.0/mdb.min.js"
+    ></script>

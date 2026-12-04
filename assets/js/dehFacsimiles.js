@@ -1,4 +1,5 @@
 (() => {
+  const t = (key, values) => window.ljLocale.t(key, values);
   const toggle = document.getElementById("facsimiles-pane-select");
   const panel = document.getElementById("deh-facsimiles");
   if (!toggle || !panel) return;
@@ -96,7 +97,7 @@
     dialog.setAttribute("aria-labelledby", "deh-facsimile-passage-heading");
     const heading = node("h2", witness.label + " · " + citation(selection));
     heading.id = "deh-facsimile-passage-heading";
-    const close = node("button", "Close");
+    const close = node("button", t("ui_close"));
     close.type = "button";
     close.autofocus = true;
     close.addEventListener("click", () => dialog.close());
@@ -114,16 +115,16 @@
       if (part.note) item.append(node("p", part.note, "deh-facsimile-note"));
       const url = new URL(part.file, witness.imageDirectory);
       const image = node("img");
-      image.alt = omitted ? "Line showing the omission on " + folio :
-        lacuna ? "Lacuna boundary on " + folio : citation(selection) + " on " + folio;
+      image.alt = omitted ? t("deh_facsimile_alt_omission",{folio}) :
+        lacuna ? t("deh_facsimile_alt_lacuna",{folio}) : t("deh_facsimile_alt_passage",{passage:citation(selection),folio});
       image.width = part.width;
       image.height = part.height;
       image.decoding = "async";
       const full = link(url, "");
       full.className = "deh-facsimile-image";
-      full.title = "Open crop at full size";
+      full.title = t("facsimile_crop_full");
       full.append(image);
-      const unavailable = node("p", "Crop unavailable.", "deh-facsimile-note");
+      const unavailable = node("p", t("facsimile_crop_unavailable"), "deh-facsimile-note");
       unavailable.hidden = true;
       unavailable.setAttribute("role", "status");
       image.addEventListener("error", () => {
@@ -136,7 +137,7 @@
       if (source) item.append(link(source, witness.digitisation.openingLabel));
       dialog.append(item);
     }
-    const credit = node("p", "Source ", "facsimile-image-credit");
+    const credit = node("p", t("facsimile_credit"), "facsimile-image-credit");
     credit.append(link(witness.digitisation.url, witness.digitisation.credit));
     dialog.append(credit);
     dialog.addEventListener("close", () => {
@@ -157,24 +158,24 @@
     entry.append(label);
     if (witness.note) entry.append(node("p", witness.note, "deh-facsimile-note"));
     if (loadFailed) {
-      entry.append(node("p", "Facsimiles for this manuscript could not be loaded.", "facsimiles-status"));
+      entry.append(node("p", t("facsimile_load_error_witness"), "facsimiles-status"));
     } else if (record?.status === "missing-scan") {
       entry.append(node("p", record.note, "facsimiles-status"));
     } else if (!record) {
       const end = witness.extent.end;
       const beyond = selection.b > end.book ||
         (selection.b === end.book && selection.n > end.section);
-      const message = beyond && witness.extent.trailing || "No crop is available for this section.";
+      const message = beyond && witness.extent.trailing || t("facsimile_no_crop_section");
       entry.append(node("p", message,
         "facsimiles-status"));
     } else {
       const caption = {
-        omitted: "Section omitted in this manuscript.",
-        partial: "Partial section.",
-        lacuna: "Lacuna in this manuscript.",
+        omitted: t("facsimile_omitted"),
+        partial: t("facsimile_partial"),
+        lacuna: t("facsimile_lacuna"),
       }[record.status];
       if (caption) entry.append(node("p", caption, "facsimile-shelfmark"));
-      const action = {omitted: "Show omission", lacuna: "Show lacuna"}[record.status] || "Show passage";
+      const action = {omitted: t("facsimile_view_omission"), lacuna: t("facsimile_view_lacuna")}[record.status] || t("facsimile_view_crop");
       const button = node("button", action, "facsimile-show-passage");
       button.type = "button";
       button.setAttribute("aria-haspopup", "dialog");
@@ -209,10 +210,10 @@
     reference.textContent = selection ? citation(selection) : "";
     witnesses.replaceChildren();
     if (!selection) {
-      setStatus(rendered ? "Select Pollard section under View." : "Loading passage…");
+      setStatus(rendered ? t("facsimile_choose_pollard") : t("facsimile_loading_passage"));
       return;
     }
-    setStatus("Loading facsimile links…");
+    setStatus(t("facsimile_loading_links"));
     try {
       const records = await loadCatalogue();
       const results = await Promise.all(records.map(async witness => {
@@ -227,7 +228,7 @@
       witnesses.append(...results);
       setStatus();
     } catch {
-      if (time === version) setStatus("Manuscript facsimiles could not be loaded.");
+      if (time === version) setStatus(t("facsimile_load_error"));
     }
   }
 

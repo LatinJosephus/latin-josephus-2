@@ -1,4 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const {t, lang} = window.ljLocale;
+  const siteBase = document.documentElement.dataset.siteBase || "";
+  const displayLanguage = language => t("ui_" + language.toLowerCase());
+  const languageTags = {Latin: "la", English: "en", Greek: "grc", French: "fr", Italian: "it"};
   // DOM Elements
   const annotationsList = document.getElementById("annotations-list");
   const annotationsPanel = document.getElementById("reader-annotations");
@@ -160,7 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       },
       preface: {
-        label: "Proem",
+        label: t("ui_proem"),
         value: "preface",
         filename: "preface",
         idPrefix: "preface"
@@ -346,14 +350,15 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       },
       chapterLabels: {
-        "0": "Prologue"
+        "0": t("deh_prologue")
       },
       sectionLabelSource: "num",
       urlUnitScope: "chapter"
     }
   };
 
-  const activeWork = WORKS[window.location.pathname];
+  const readerPath = document.getElementById("pane-container")?.dataset.readerPath || window.location.pathname;
+  const activeWork = WORKS[readerPath];
   // General site pages have no reader data contract or reader controls.
   if (!activeWork || !bookTitle || !bookSelectMenu) return;
   const usesCardwellSubchapters = activeWork.slug === "bellum";
@@ -415,7 +420,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const loadPollardIndex = (book) => {
     if (!pollardRequests.has(book)) {
       pollardRequests.set(book, (async () => {
-      pollardModule ??= await import("/assets/js/dehPollard.js?v=20261203-pollard-starts");
+      pollardModule ??= await import(`${siteBase}/assets/js/dehPollard.js?v=20261203-pollard-starts`);
         return pollardModule.loadBook(book);
       })().catch(error => {
         pollardRequests.delete(book);
@@ -428,7 +433,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!hasPollard() || isPollardView()) return null;
     const book = Number(state.bookNum);
     try {
-      const {loadStarts, decorateTei} = await import("/assets/js/dehPollardMarkers.js?v=20261203-pollard-labels");
+      const {loadStarts, decorateTei} = await import(`${siteBase}/assets/js/dehPollardMarkers.js?v=20261203-pollard-labels`);
       return {starts: await loadStarts(book), decorateTei};
     } catch (error) {
       console.warn(error.message);
@@ -442,7 +447,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let contentsRegistry = [];
   const loadContentsRegistry = async () => {
     if (!contentsRegistryRequest) contentsRegistryRequest = (async () => {
-      const response = await fetch(`/assets/xml/source-contents.xml?v=${teiCacheToken}`);
+      const response = await fetch(`${siteBase}/assets/xml/source-contents.xml?v=${teiCacheToken}`);
       if (!response.ok) throw new Error("The source contents index could not be loaded.");
       const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
       if (xml.querySelector("parsererror")) throw new Error("Invalid source contents index.");
@@ -475,16 +480,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const row = bookContents().find(row => row.language === language && row.witness === state.sources[language]);
     if (!row) {
       const notice = document.createElement("p"); notice.setAttribute("role", "status");
-      notice.textContent = "No source table of contents is available for this witness.";
+      notice.textContent = t("reader_contents_missing");
       wrapper.appendChild(notice); return wrapper;
     }
-    const heading = document.createElement("h4"); heading.textContent = "Table of contents";
+    const heading = document.createElement("h4"); heading.textContent = t("ui_contents");
     wrapper.appendChild(heading);
     if (row.note) { const note = document.createElement("p"); note.className = "source-contents-note";
       note.textContent = row.note; wrapper.appendChild(note); }
     let contents;
     // Preserve paratext verbatim: default note/list decoration may duplicate source text.
-    await tei.getHTML5(`/${row.path}?v=${teiCacheToken}`, data => { contents = data; },
+    await tei.getHTML5(`${siteBase}/${row.path}?v=${teiCacheToken}`, data => { contents = data; },
       node => node.setAttribute("data-processed", ""));
     for (const selector of row.selectors) {
       const matches = contents?.querySelectorAll(selector);
@@ -508,7 +513,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!usesTraditionalStructure()) return;
     if (!traditionalRegistryRequest) {
       traditionalRegistryRequest = (async () => {
-        const response = await fetch(`/${activeWork.traditionalStructure}?v=${teiCacheToken}`);
+        const response = await fetch(`${siteBase}/${activeWork.traditionalStructure}?v=${teiCacheToken}`);
         if (!response.ok) throw new Error("The Chapter/Subchapter registry could not be loaded.");
         const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
         if (xml.querySelector("parsererror")) throw new Error("Invalid structural registry XML.");
@@ -662,10 +667,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const text = document.createElement("p"); text.textContent = explanation;
     const url = new URL(window.location.href);
     ["chapter", "subchapter", "niese", "unit", "num"].forEach(key => url.searchParams.delete(key));
-    const link = document.createElement("a"); link.href = url.href; link.textContent = "See Bamberg’s manuscript order in Book view";
+    const link = document.createElement("a"); link.href = url.href; link.textContent = t("reader_contents_order");
     if (Object.values(traditionalSelection()).some(value => value?.["presentation-note"])) {
       const title = document.createElement("strong");
-      title.textContent = "Canonical order from separate witness fragments";
+      title.textContent = t("reader_fragment_order");
       notice.appendChild(title);
     }
     notice.append(text, link); (readerFrame || panes).before(notice);
@@ -828,7 +833,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const loadNieseIdentityRegistry = async () => {
     const book = nieseBookKey(state.bookNum), path = activeWork.nieseIdentityBooks?.[book];
     if (!path || nieseIdentityRegistries.has(book)) return;
-    const response = await fetch(`/${path}?v=${teiCacheToken}`);
+    const response = await fetch(`${siteBase}/${path}?v=${teiCacheToken}`);
     if (!response.ok) throw new Error("The Niese identity registry could not be loaded.");
     const registry = await response.json();
     const [first, last] = registry.range || [];
@@ -1306,7 +1311,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const currentBookLabel = () => (
-    nieseIdentityRegistry()?.label || (isPreface() ? activeWork.preface.label : `Book ${state.bookNum}`)
+    nieseIdentityRegistry()?.label || (isPreface() ? activeWork.preface.label : t("reader_book_number",{number:state.bookNum}))
   );
 
   const chapterDisplayLabel = (chapterNum = state.chapterNum) => {
@@ -1317,7 +1322,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ) return "";
 
     return activeWork.chapterLabels?.[String(chapterNum)]
-      || `Chapter ${chapterNum}`;
+      || t("reader_chapter_number",{number:chapterNum});
   };
 
   const canonicalParagraphForSection = (sectionNum) => {
@@ -1348,7 +1353,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (visibleLabel) return visibleLabel;
     }
 
-    return `${hasAlignmentUnitLevel ? "Alignment unit" : "Section"} ${sectionNum}`;
+    return t(hasAlignmentUnitLevel ? "reader_alignment_number" : "reader_section_number",{number:sectionNum});
   };
 
   const sourceConfig = (language, sourceKey = state.sources[language]) => (
@@ -1376,7 +1381,7 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     }
 
-    return `../assets/xml/${activeWork.slug}/${source.directory}/${filename}.xml?v=${teiCacheToken}`;
+    return `${siteBase}/assets/xml/${activeWork.slug}/${source.directory}/${filename}.xml?v=${teiCacheToken}`;
   };
 
   const fetchTei = async (language, sourceKey, filename) => {
@@ -1407,7 +1412,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!lodgeMetadataRequests.has(key)) lodgeMetadataRequests.set(key, (async () => {
       const config = sourceConfig("English");
       const filename = key === "preface" ? "preface" : `book-${key.padStart(2, "0")}`;
-      const response = await fetch(`/${config.metadataDirectory}/${filename}.json?v=${teiCacheToken}`);
+      const response = await fetch(`${siteBase}/${config.metadataDirectory}/${filename}.json?v=${teiCacheToken}`);
       if (!response.ok) throw new Error("Lodge source metadata could not be loaded.");
       const metadata = await response.json();
       if (metadata.schema_version !== 1 || metadata.source !== "lodge1602"
@@ -1553,7 +1558,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!numbers.length) return structuralUnavailable("English", "This Alignment unit has no containing Niese identities.");
       const view = lodgeNieseRange(data, Math.min(...numbers), Math.max(...numbers) + 1);
       const note = document.createElement("p"); note.className = "niese-context-note";
-      note.textContent = "Lodge Niese context for this Alignment unit; no paragraph-level equivalence is asserted.";
+      note.textContent = t("reader_lodge_alignment");
       view.prepend(note); return view;
     }
     return lodgeBook(data);
@@ -1561,10 +1566,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const addLodgeSourceControls = () => {
     if (!usesLodgeNative() || !lodgeMetadata.native_chapters.length || invalidNieseRequest || state.viewingLevel !== "book-level") return;
     const controls = document.createElement("nav"); controls.className = "lodge-source-controls";
-    controls.setAttribute("aria-label", "Lodge printed chapters");
-    const label = document.createElement("label"); label.textContent = "Lodge printed chapter: "; label.htmlFor = "lodge-native-chapter";
+    controls.setAttribute("aria-label", t("reader_lodge_printed"));
+    const label = document.createElement("label"); label.textContent = t("reader_lodge_chapter"); label.htmlFor = "lodge-native-chapter";
     const select = document.createElement("select"); select.id = "lodge-native-chapter";
-    select.add(new Option("Select a source-native chapter", ""));
+    select.add(new Option(t("reader_lodge_select_chapter"), ""));
     for (const chapter of lodgeMetadata.native_chapters) select.add(new Option(chapter.source_label.replace(/\s+/g, " ").trim(), chapter.anchor_id));
     select.addEventListener("change", () => { if (select.value) document.getElementById(select.value)?.scrollIntoView({block:"start"}); });
     controls.append(label, select); englishPane.insertBefore(controls, englishPane.querySelector("tei-div1"));
@@ -2554,7 +2559,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const url = new URL(window.location.href);
       ["chapter", "subchapter", "niese", "unit", "num"].forEach(key => url.searchParams.delete(key));
       const link = document.createElement("a"); link.href = url.href;
-      link.textContent = "See Bamberg’s manuscript order in Book view";
+      link.textContent = t("reader_contents_order");
       notice.append(text, link); wrapper.prepend(notice);
     }
     return wrapper;
@@ -3385,6 +3390,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       pane.hidden = false;
+      for (const passage of pane.querySelectorAll("tei-text, tei-body, .pollard-text")) {
+        passage.lang = languageTags[language];
+      }
 
       if (checkbox && !checkbox.disabled) {
         pane.classList.toggle("hidden", !checkbox.checked);
@@ -3399,8 +3407,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (heading) {
         heading.innerText = selectedSource?.label
-          ? `${language}: ${selectedSource.label}`
-          : language;
+          ? t("reader_cited_source", {language: displayLanguage(language), source: selectedSource.label})
+          : displayLanguage(language);
       }
 
       if (sourceMenu) {
@@ -3467,8 +3475,8 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     if (sectionSelectorLabel) {
       sectionSelectorLabel.textContent = sectionIsNiese
-        ? "Select a Niese section:"
-        : (hasAlignmentUnitLevel ? "Select an Alignment unit:" : "Select a sub-chapter:");
+        ? t("reader_select_niese")
+        : (hasAlignmentUnitLevel ? t("reader_select_alignment") : t("reader_select_sub_chapter"));
     }
 
     const sectionLevelControl = document.getElementById("section-level");
@@ -3478,8 +3486,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (sectionLevelLabel) {
       sectionLevelLabel.textContent = sectionIsNiese
-        ? "Niese section"
-        : (hasAlignmentUnitLevel ? "Alignment unit" : "Sub-chapter");
+        ? t("ui_niese")
+        : (hasAlignmentUnitLevel ? t("ui_alignment_unit") : t("ui_subchapter"));
     }
 
     chapterSelectForm.classList.toggle("hidden", !(hasSourceContents() || showChapter) || (hasAlignmentUnitLevel && showSection));
@@ -3501,10 +3509,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const options = pollardIndex.sections.map(s => new Option(s.n, s.n));
         if (pollardIndex.prologue.length) {
           const prologue = document.createElement("optgroup");
-          prologue.label = "Prologue";
+          prologue.label = t("deh_prologue");
           prologue.append(...pollardIndex.prologue.map(s => new Option("Prol. §" + s.n, "prologue-" + s.n)));
           const book = document.createElement("optgroup");
-          book.label = "Book I";
+          book.label = t("reader_book_number",{number:"I"});
           book.append(...options);
           pollardSelectMenu.replaceChildren(prologue, book);
         } else {
@@ -3902,7 +3910,7 @@ document.addEventListener("DOMContentLoaded", () => {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = `[p. ${page}]`;
-    link.setAttribute("aria-label", `Ussani p. ${page} on Google Books (opens in a new tab)`);
+    link.setAttribute("aria-label", t("reader_ussani_google",{page}));
     return link;
   };
 
@@ -3952,7 +3960,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     } catch (error) {
       const status = document.getElementById("ussani-page-status");
-      if (status) status.textContent = "The page could not be loaded. Please try again.";
+      if (status) status.textContent = t("reader_page_load_error");
       console.error(error);
     }
   };
@@ -3968,7 +3976,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const status = document.getElementById("ussani-page-status");
     status.textContent = "";
     if (requested !== null && !valid) {
-      status.textContent = `This book contains Ussani pp. ${ussaniBookPages[0]}–${ussaniBookPages.at(-1)}. The requested page is unavailable.`;
+      status.textContent = t("reader_ussani_range_error",{start:ussaniBookPages[0],end:ussaniBookPages.at(-1)});
     }
   };
 
@@ -4056,33 +4064,33 @@ document.addEventListener("DOMContentLoaded", () => {
       state.nieseNum
       && state.viewingLevel === "niese-level"
     )
-      ? `Niese section ${parseInt(state.nieseNum, 10)}`
+      ? t("reader_niese_number",{number:parseInt(state.nieseNum, 10)})
       : (
         state.sectionNum
         && state.viewingLevel === "section-level"
       )
         ? (
           sectionLevelUsesNiese()
-            ? `Niese section ${parseInt(state.sectionNum, 10)}`
+            ? t("reader_niese_number",{number:parseInt(state.sectionNum, 10)})
             : sectionDisplayLabel()
         )
         : "";
 
     if (state.viewingLevel === "subchapter-level")
-      sectionLabel.innerText = state.subchapterNum ? `Subchapter ${state.subchapterNum}` : "";
+      sectionLabel.innerText = state.subchapterNum ? t("reader_subchapter_number",{number:state.subchapterNum}) : "";
     if (usesTraditionalStructure() && state.viewingLevel === "bamberg-level")
-      sectionLabel.innerText = bambergSelection() ? `Bamberg division ${bambergSelection().display}` : "Bamberg division";
-    if (state.viewingLevel === "contents-level") { chapterLabel.innerText = "Table of contents"; sectionLabel.innerText = ""; }
+      sectionLabel.innerText = bambergSelection() ? t("reader_bamberg_number",{number:bambergSelection().display}) : t("ui_bamberg");
+    if (state.viewingLevel === "contents-level") { chapterLabel.innerText = t("ui_contents"); sectionLabel.innerText = ""; }
     const pollard = pollardSection();
     if (pollard) {
-      bookLabel.innerText = pollardPrologue() ? "Prologue" : "Book " + pollardModule.bookLabel(pollardIndex.book);
+      bookLabel.innerText = pollardPrologue() ? t("deh_prologue") : t("reader_book_number",{number:pollardModule.bookLabel(pollardIndex.book)});
       chapterLabel.innerText = "";
       sectionLabel.innerText = pollardModule.reference(pollard);
     }
     if (pollardHeader && pollardModule) pollardModule.updateHeader(pollardHeader, pollardIndex, pollard);
     if (invalidNieseRequest) {
-      if (invalidNieseRequest.book !== null) bookLabel.innerText = "Unsupported Antiquities book";
-      sectionLabel.innerText = "Unsupported Niese request";
+      if (invalidNieseRequest.book !== null) bookLabel.innerText = t("reader_unsupported_aj_book");
+      sectionLabel.innerText = t("reader_unsupported_niese");
     }
     updateLanguageUI();
     addLodgeSourceControls();
@@ -4340,7 +4348,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const setChapterSelectOptions = () => {
     setChapterNavigationOptions();
     [...chapterSelectMenu.options].filter(option => option.value === "contents").forEach(option => option.remove());
-    if (hasSourceContents()) chapterSelectMenu.add(new Option("Table of contents", "contents"), 0);
+    if (hasSourceContents()) chapterSelectMenu.add(new Option(t("ui_contents"), "contents"), 0);
   };
 
   const setSectionSelectOptions = () => {
@@ -4760,11 +4768,11 @@ document.addEventListener("DOMContentLoaded", () => {
           range.selectNodeContents(text);
           window.getSelection()?.removeAllRanges();
           window.getSelection()?.addRange(range);
-          status.textContent = "Citation selected. Use your device’s copy command.";
+          status.textContent = t("reader_citation_selected");
           return;
         }
       }
-      status.textContent = "Citation copied.";
+      status.textContent = t("reader_citation_copied");
     });
   };
 
@@ -4805,9 +4813,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const withinBook = index < 0 ? stops.length > 0 : Boolean(stops[index + direction]);
       const acrossBook = bookIndex >= 0 && Boolean(books[bookIndex + direction]);
       button.disabled = !withinBook && !acrossBook;
-      const name = `${label} ${readingUnitLabel()}`;
+      const name = lang === "fr" ? t(direction < 0 ? "reader_previous" : "reader_next") : `${label} ${readingUnitLabel()}`;
       button.setAttribute("aria-label", name);
-      button.title = button.disabled ? `No ${label.toLowerCase()} ${readingUnitLabel()}` : name;
+      button.title = button.disabled ? (lang === "fr" ? t(direction < 0 ? "reader_cannot_go_back" : "reader_cannot_go_forward") : `No ${label.toLowerCase()} ${readingUnitLabel()}`) : name;
     });
   };
 
@@ -4851,7 +4859,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (error) {
       Object.assign(state, previousState);
       try { await reload(); } catch (restoreError) { console.error(restoreError); }
-      if (readerStepStatus) readerStepStatus.textContent = "The passage could not be loaded. Please try again.";
+      if (readerStepStatus) readerStepStatus.textContent = t("reader_passage_load_error");
       console.error(error);
     }
   };
@@ -5187,7 +5195,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  bookTitle.innerText = activeWork.title;
+  bookTitle.innerText = activeWork.slug === "antiquities" ? t("parallel_aj") : activeWork.title;
 
   const initialLocationRequested = applyNavigationFromUrl();
 

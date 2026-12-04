@@ -1,14 +1,16 @@
-const labels = {
-  checked: "Checked section match",
-  whole: "Whole Ussani passage",
-  "checked-shared": "Checked shared passage",
-  partial: "Checked partial match",
-  omitted: "No translation counterpart",
-  draft: "Draft section match",
-  "draft-shared": "Draft shared passage",
-  shared: "Shared passage",
-  context: "Ussani context"
-};
+const t = (key, values) => window.ljLocale.t(key, values);
+
+const labels = () => ({
+  checked: t("pollard_checked"),
+  whole: t("pollard_whole"),
+  "checked-shared": t("pollard_checked_shared"),
+  partial: t("pollard_partial"),
+  omitted: t("pollard_omitted"),
+  draft: t("pollard_draft"),
+  "draft-shared": t("pollard_draft_shared"),
+  shared: t("pollard_shared"),
+  context: t("pollard_context")
+});
 const priority = ["context", "omitted", "partial", "draft-shared", "draft", "shared", "checked-shared", "checked", "whole"];
 const sourceKeys = {millet: "millet1556", modern: "millet1556", lauro: "lauro1544"};
 
@@ -16,11 +18,11 @@ export async function loadBook(number) {
   const key = String(number).padStart(2, "0");
   const url = new URL("../data/deh-pollard/book-" + key + ".json?v=2", import.meta.url);
   const response = await fetch(url);
-  if (!response.ok) throw new Error("The Pollard index for Book " + bookLabel(number) + " could not be loaded.");
+  if (!response.ok) throw new Error(t("pollard_load_error", {book: bookLabel(number)}));
   const book = await response.json();
   if (book.schema !== 2 || book.book !== number || !Array.isArray(book.units)
     || !Array.isArray(book.sections) || !book.sections.length || !Array.isArray(book.prologue)) {
-    throw new Error("The Pollard index has an invalid format.");
+    throw new Error(t("pollard_bad_index"));
   }
   return book;
 }
@@ -74,10 +76,10 @@ export function textView(language, book, section) {
     view.append(paragraph);
   } else {
     const scope = {
-      checked: "Checked section match",
-      whole: "Whole Ussani passage",
-      aligned: "Section correspondence",
-      shared: "Shared English sentence"
+      checked: t("pollard_checked"),
+      whole: t("pollard_whole"),
+      aligned: t("pollard_correspondence"),
+      shared: t("pollard_shared_english")
     };
     const label = element("p", scope[section.english] || scope.aligned, "pollard-correlation");
     label.dataset.extent = section.english;
@@ -164,7 +166,7 @@ function printedSource(edition, number, fallback) {
 }
 
 function translationText(container, info, edition, section, context) {
-  const badge = element("p", context ? labels.context : labels[info.mode], "pollard-correlation");
+  const badge = element("p", labels()[context ? "context" : info.mode], "pollard-correlation");
   badge.lang = "en";
   badge.dataset.extent = context ? "context" : info.mode;
   container.replaceChildren(badge);
@@ -176,7 +178,7 @@ function translationText(container, info, edition, section, context) {
     const detail = element("p", info.readings.length>1 ? "Ussani " + read.unit.ref + " · " : "", "pollard-source");
     const firstPage = ranges.length ? sourceIntervals(node,...ranges[0])[0]?.page : null;
     detail.append(printedSource(edition,firstPage,node.url));
-    if (!context && read.with?.length) detail.append(" · Shared with " + read.with.map(n=>bookLabel(section.b)+" §"+n).join(", "));
+    if (!context && read.with?.length) detail.append(t("pollard_shared_with", {references: read.with.map(n=>bookLabel(section.b)+" §"+n).join(", ")}));
     piece.append(detail);
     for (const [start,end] of ranges) {
       const native = sourceIntervals(node,start,end);
@@ -205,13 +207,13 @@ export function translationView(edition, selection) {
   const text = element("div");
   const canExpand = info.readings.some(r => r.ranges.length!==1 ||
     r.ranges[0][0]!==0 || r.ranges[0][1]!==r.node.t.length);
-  const contextButton = element("button", "Show Ussani context", "pollard-context");
+  const contextButton = element("button", t("pollard_show_context"), "pollard-context");
   contextButton.type = "button";
   contextButton.setAttribute("aria-expanded","false");
   let context = false;
   contextButton.addEventListener("click", () => {
     context = !context;
-    contextButton.textContent = context ? "Show Pollard passage" : "Show Ussani context";
+    contextButton.textContent = context ? t("pollard_show_passage") : t("pollard_show_context");
     contextButton.setAttribute("aria-expanded",String(context));
     translationText(text,info,edition,section,context);
   });

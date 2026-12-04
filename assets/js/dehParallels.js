@@ -1,3 +1,5 @@
+const t = (key, values) => window.ljLocale.t(key, values);
+
 /* Isolated extension of reviewed DEH correspondences to both Josephus works. */
 import {
   sources, romanBooks, bjTargets, componentCitation, publicationRecords,
@@ -8,7 +10,7 @@ import {ajSources, ajTargets, loadAjLayer, createAjTextLoader, ajSection} from "
 import {dehReadingUrl, dehComparisonUrl, parallelReference, frobenSources} from "./dehParallelLinks.js?v=20261128-froben-parallels";
 import {loadFrobenIndex, frobenSection} from "./dehFrobenParallels.js?v=20261128-froben-parallels";
 const antiquitiesRomanBooks = [...romanBooks,"VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX"];
-const bellKinds = {alternative_account: "Alternative account. ", possible_allusion: "Possible allusion. "};
+const bellKinds = {alternative_account: t("parallel_alt_account"), possible_allusion: t("parallel_allusion")};
 
 function appendBellNote(component, ref) {
   if (!ref.bell) return;
@@ -29,7 +31,7 @@ const initialize = () => {
   const unitMenu = document.getElementById("parallel-unit");
   const dehMenu = document.getElementById("parallel-deh-source");
   const workMenu = document.getElementById("parallel-work");
-  const froben = {language: "Latin", lang: "la", identity: "Froben (Basel, 1524) — Latin transcription."};
+  const froben = {language: "Latin", lang: "la", identity: t("parallel_froben_identity")};
   const allSources = {...sources, ...ajSources, [frobenSources.BJ]: froben, [frobenSources.AJ]: froben};
   let concordance, ajPromise;
   const getAj = () => ajPromise ||= loadAjLayer(panel.dataset.ajAlignmentUrl,panel.dataset.ajAlignmentSha,concordance).then(layer => ({layer,load:createAjTextLoader(new URL(panel.dataset.xmlBase,window.location.href),layer)})).catch(e => {ajPromise=null;throw e;});
@@ -67,9 +69,9 @@ const initialize = () => {
   };
   const selectRecord = record => {
     fillMenu(bookMenu, [...new Set(records.map(entry => entry.deh.book))]
-      .map(book => [`Book ${romanBooks[book]}`, book]), record.deh.book);
+      .map(book => [t("reader_book_number",{number:romanBooks[book]}), book]), record.deh.book);
     fillMenu(chapterMenu, [...new Set(records.filter(entry => entry.deh.book === record.deh.book)
-      .map(entry => entry.deh.chapter))].map(chapter => [`Chapter ${chapter}`, chapter]), record.deh.chapter);
+      .map(entry => entry.deh.chapter))].map(chapter => [t("reader_chapter_number",{number:chapter}), chapter]), record.deh.chapter);
     fillMenu(unitMenu, records.filter(entry => entry.deh.book === record.deh.book && entry.deh.chapter === record.deh.chapter)
       .map(entry => [`DEH ${entry.deh.citation}`, entry.id]), record.id);
   };
@@ -83,7 +85,7 @@ const initialize = () => {
     bjText.replaceChildren();
     dehText.lang = sources[dehSource].lang;
     bjText.lang = allSources[bjSource].lang;
-    status.textContent = "Loading parallel passages…";
+    status.textContent = t("parallel_loading");
     document.getElementById("parallel-deh-title").textContent = `DEH ${record.deh.citation}`;
     document.getElementById("parallel-deh-identity").textContent = sources[dehSource].identity;
     document.getElementById("parallel-bj-identity").textContent = allSources[bjSource].identity;
@@ -94,7 +96,7 @@ const initialize = () => {
       if (reference) {
         const books = work === "AJ" ? antiquitiesRomanBooks : romanBooks;
         returnLink.href = josephusReadingUrl(work, bjSource, reference.book, reference.section);
-        returnLink.textContent = `Return to ${work === "AJ" ? "Antiquities" : "Bellum"} ${books[reference.book]}.${reference.section}`;
+        returnLink.textContent = t("parallel_return_reference",{work:t(work === "AJ" ? "parallel_aj" : "parallel_bj"),citation:`${books[reference.book]}.${reference.section}`});
       }
     }
     const markReference = (fragment, book, section) => {
@@ -133,7 +135,7 @@ const initialize = () => {
           }
           const link = document.createElement("a");
           link.href = josephusReadingUrl(work, bjSource, ref.book, ref.section_start);
-          link.textContent = `Open AJ ${antiquitiesRomanBooks[ref.book]}.${ref.section_start} in the Antiquities reader`;
+          link.textContent = t("parallel_open_aj",{citation:`${antiquitiesRomanBooks[ref.book]}.${ref.section_start}`});
           item.append(link);
           components.append(item);
         }
@@ -153,7 +155,7 @@ const initialize = () => {
         if (ref.relationship_role === "supplementary_parallel") {
           const note = document.createElement("p");
           note.className = "parallel-editorial-note";
-          note.textContent = "Supplementary parallel";
+          note.textContent = t("parallel_supplementary");
           component.appendChild(note);
         }
         for (let section = ref.section_start; section <= ref.section_end; section += 1) {
@@ -162,7 +164,7 @@ const initialize = () => {
         }
         const link = document.createElement("a");
         link.href = josephusReadingUrl(work, bjSource, ref.book, ref.section_start);
-        link.textContent = `Open BJ ${romanBooks[ref.book]}.${ref.section_start} in the Bellum reader`;
+        link.textContent = t("parallel_open_bj",{citation:`${romanBooks[ref.book]}.${ref.section_start}`});
         component.appendChild(link);
         components.appendChild(component);
       }
@@ -172,7 +174,7 @@ const initialize = () => {
       status.textContent = "";
     } catch (error) {
       if (generation !== currentGeneration) return;
-      status.textContent = `Comparison unavailable: ${error.message} Use “Return to DEH reading” to continue.`;
+      status.textContent = window.ljLocale.lang === "fr" ? t("parallel_failed_generic") : t("parallel_failed_read",{reason:error.message});
     }
   };
   const refresh = () => {
@@ -186,8 +188,8 @@ const initialize = () => {
       const link = document.createElement("a");
       link.className = "deh-parallel-link";
       link.href = comparisonUrl(record, paragraph.closest("#latin") ? "ussani" : "pollard");
-      link.textContent = ajTargets(record).length ? (bjTargets(record).length ? "Compare with Josephus" : "Compare with Antiquities") : "Compare with Bellum";
-      link.setAttribute("aria-label", `Compare DEH ${record.deh.citation} with ${ajTargets(record).length ? "Josephus" : "Bellum"}`);
+      link.textContent = ajTargets(record).length ? (bjTargets(record).length ? t("parallel_with_josephus") : t("parallel_with_aj")) : t("parallel_with_bj");
+      link.setAttribute("aria-label", t("parallel_comparison_label",{citation:record.deh.citation,work:t(ajTargets(record).length ? "parallel_josephus" : "parallel_bj")}));
       paragraph.after(link);
     });
     const params = new URLSearchParams(window.location.search);
@@ -216,11 +218,11 @@ const initialize = () => {
   const configureWitness = params => {
     const aj=workMenu.value==="AJ";
     document.getElementById("parallel-bj-title").textContent=aj?"Antiquitates Judaicae":"Bellum Judaicum";
-    document.getElementById("parallel-josephus-source-label").textContent=aj?"Antiquities language / source:":"Bellum language / source:";
-    const frobenOption = ["Latin — Froben (1524)", frobenSources[workMenu.value]];
+    document.getElementById("parallel-josephus-source-label").textContent=aj?t("parallel_aj_source"):t("parallel_bellum_source");
+    const frobenOption = [t("parallel_froben"), frobenSources[workMenu.value]];
     const options = aj
-      ? [["Greek — Niese", "aj_niese"], ["Latin — Antiquities (Bamberg 78)", "aj_latin"], frobenOption, ["English — Whiston", "aj_whiston"]]
-      : [["Greek — Niese", "niese"], ["Latin — Cardwell (1837)", "cardwell"], frobenOption, ["English — Whiston", "whiston"]];
+      ? [[t("parallel_niese"), "aj_niese"], [t("parallel_bamberg"), "aj_latin"], frobenOption, [t("parallel_whiston"), "aj_whiston"]]
+      : [[t("parallel_niese"), "niese"], [t("parallel_cardwell"), "cardwell"], frobenOption, [t("parallel_whiston"), "whiston"]];
     const selectedFroben = Object.values(frobenSources).includes(bjMenu.value);
     const value = params ? params.get(aj ? "aj-source" : "bj-source") : selectedFroben ? frobenOption[1] : null;
     fillMenu(bjMenu, options, options.some(option => option[1] === value) ? value : aj ? "aj_whiston" : "whiston");
@@ -253,7 +255,7 @@ const initialize = () => {
   }).catch(error => {
     if (new URLSearchParams(window.location.search).has("parallel")) {
       panel.hidden = false;
-      status.textContent = `Comparison unavailable: ${error.message}`;
+      status.textContent = window.ljLocale.lang === "fr" ? t("parallel_failed_generic") : t("parallel_failed",{reason:error.message});
       const url = new URL(window.location.href);
       ["parallel", "deh-source", "bj-source", "parallel-work", "aj-source", "parallel-ref"].forEach(key => url.searchParams.delete(key));
       document.getElementById("parallel-close").href = url;

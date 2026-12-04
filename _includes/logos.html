@@ -1,5 +1,7 @@
+{%- assign lj_lang = page.lang | default: 'en' -%}
+{%- assign lj = site.data.i18n[lj_lang] -%}
 <section class="lj-support" aria-labelledby="lj-support-heading">
-  <h2 id="lj-support-heading" class="lj-support__heading">Institutional affiliation and research support</h2>
+  <h2 id="lj-support-heading" class="lj-support__heading">{{ lj.site_support }}</h2>
 
   <div class="lj-support__institutions">
     <div class="lj-support__institution">
@@ -17,20 +19,20 @@
   </div>
 
   <div class="lj-support__federal">
-    <a class="lj-support__mark lj-support__mark--sshrc" href="https://sshrc-crsh.canada.ca/" aria-label="Social Sciences and Humanities Research Council of Canada">
+    <a class="lj-support__mark lj-support__mark--sshrc" href="https://sshrc-crsh.canada.ca/" aria-label="{{ lj.site_ssh }}">
       <img class="lj-support__light" src="{{ '/assets/img/support/sshrc-signature-colour.svg' | relative_url }}" width="3512" height="197" alt="" loading="lazy" decoding="async">
       <img class="lj-support__dark" src="{{ '/assets/img/support/sshrc-signature-reverse.svg' | relative_url }}" width="3512" height="197" alt="" loading="lazy" decoding="async">
     </a>
-    <a class="lj-support__mark lj-support__mark--canada" href="https://www.canada.ca/" aria-label="Government of Canada">
+    <a class="lj-support__mark lj-support__mark--canada" href="https://www.canada.ca/" aria-label="{{ lj.site_canada }}">
       <img class="lj-support__light" src="{{ '/assets/img/support/canada-wordmark-colour.svg' | relative_url }}" width="824" height="207" alt="" loading="lazy" decoding="async">
       <img class="lj-support__dark" src="{{ '/assets/img/support/canada-wordmark-reverse.svg' | relative_url }}" width="1273" height="318" alt="" loading="lazy" decoding="async">
     </a>
-    <p class="lj-support__credit">This project draws on research supported by the Social Sciences and Humanities Research Council of Canada.</p>
+    {% if lj_lang == "en" %}<p class="lj-support__credit">This project draws on research supported by the Social Sciences and Humanities Research Council of Canada.</p>{% endif %}
     <p class="lj-support__credit" lang="fr">Ce projet s’appuie sur des recherches financées par le Conseil de recherches en sciences humaines du Canada.</p>
   </div>
 
   <p class="lj-support__development">
-    Site development by
+    {{ lj.site_development }}
     <a href="https://www.performantsoftware.com/">
       <img src="{{ '/assets/img/logo-performant.png' | relative_url }}" width="280" height="280" alt="Performant Software Solutions LLC" loading="lazy" decoding="async">
     </a>

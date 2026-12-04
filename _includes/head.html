@@ -1,22 +1,27 @@
+{%- assign lj_lang = page.lang | default: 'en' -%}
+{%- assign lj = site.data.i18n[lj_lang] -%}
+{%- assign lj_path = page.translation_of | default: page.url -%}
+{%- assign french = site.pages | where: 'translation_of', lj_path | first -%}
+{%- assign description = page.seo_description | default: page.description | default: lj.site_description -%}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
 <title>
   {{ site.title }}
-  {% if page.title != "blank" and page.url != "/" %}
+  {% if page.title != "blank" and lj_path != "/" %}
   | {{ page.title }}
   {% endif %}
 </title>
-<meta name="description" content="{{ page.seo_description | default: page.description | default: site.description | normalize_whitespace | escape }}">
+<meta name="description" content="{{ description | normalize_whitespace | escape }}">
 
 <!-- Open Graph -->
 {% if site.serve_og_meta and page.release_date == nil %}
-<meta property="og:site_name" content="{{ site.description }}" />
+<meta property="og:site_name" content="{{ site.title | escape }}" />
 <meta property="og:type" content="object" />
-<meta property="og:title" content="{{ site.name }}" />
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}" />
 <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url }}" />
-<meta property="og:description" content="{{ page.title }}" />
+<meta property="og:description" content="{{ description | normalize_whitespace | escape }}" />
 <meta property="og:image"
   content="{%- if page.og_image -%}{{ page.og_image }}{%- else -%}{{ site.og_image }}{%- endif -%}" />
 {% endif %}
@@ -44,7 +49,17 @@
 <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)" href="{{ '/assets/img/brand/bamberg/bamberg-micro-icon-dark.svg' | relative_url }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/img/brand/bamberg/bamberg-favicon-light-180.png' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ page.main_css_version | default: '20261102-reader-steps' }}">
-<link rel="canonical" href="{% if page.release_date %}{{ page.url | absolute_url }}{% else %}{{ page.url | replace:'index.html','' | relative_url }}{% endif %}">{% if page.release_date %}
+<link rel="canonical" href="{{ page.url | remove: 'index.html' | absolute_url }}">
+{% if french -%}
+<link rel="alternate" hreflang="en" href="{{ lj_path | absolute_url }}">
+<link rel="alternate" hreflang="fr" href="{{ french.url | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ lj_path | absolute_url }}">
+{% endif -%}
+{% if site.serve_og_meta or page.release_date %}<meta property="og:locale" content="{% if lj_lang == 'fr' %}fr_CA{% else %}en_CA{% endif %}">{% endif %}
+<link rel="stylesheet" href="{{ '/assets/css/site-locale.css' | relative_url }}">
+<script src="{{ '/assets/js/site-messages.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/siteLocale.js' | relative_url }}"></script>
+{% if page.release_date %}
 <meta name="author" content="{{ page.author | escape }}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:site_name" content="{{ site.title | escape }}">
@@ -65,3 +80,5 @@
 <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/dark_mode.js' | relative_url }}"></script>
 {% endif %}
+
+{% if page.layout == 'book' %}{% include reader-head.html %}{% endif %}

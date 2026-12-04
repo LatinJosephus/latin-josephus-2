@@ -1,3 +1,5 @@
+const t = (key, values) => window.ljLocale.t(key, values);
+
 const dataUrl = new URL("../data/deh-combined-commentary-en.json", import.meta.url);
 const pane = document.getElementById("commentary");
 const toggle = document.getElementById("commentary-pane-select");
@@ -46,6 +48,7 @@ function noteFigure(note, bodyTag) {
 function sectionNotes(data, id, section) {
   const block = element("section", "deh-commentary-section");
   block.dataset.ussaniId = id;
+  block.lang = "en";
   block.append(element("h4", "", section.citation));
   for (const key of data.group_order) {
     const entries = section.notes.filter(note => data.sources[note.source].group === key);
@@ -78,10 +81,10 @@ async function refresh() {
   if (pane.hidden) return;
   const ids = [...latin.querySelectorAll('tei-p[id^="latin-deh"]')].map(paragraph => paragraph.id);
   if (!ids.length) {
-    showStatus(passageRendered ? "No commentary for this view." : "Loading commentary…");
+    showStatus(passageRendered ? t("commentary_empty_view") : t("commentary_loading"));
     return;
   }
-  showStatus("Loading commentary…");
+  showStatus(t("commentary_loading"));
   try {
     const data = await loadCatalogue();
     if (version !== renderVersion) return;
@@ -91,9 +94,9 @@ async function refresh() {
       if (section?.notes.length) visible.append(sectionNotes(data, id, section));
     }
     if (visible.childNodes.length) notes.replaceChildren(visible);
-    else showStatus("No commentary for this passage.");
+    else showStatus(t("commentary_empty_passage"));
   } catch {
-    if (version === renderVersion) showStatus("Commentary could not be loaded.");
+    if (version === renderVersion) showStatus(t("commentary_load_failed"));
   }
 }
 
@@ -133,6 +136,6 @@ window.addEventListener("popstate", () => {
   // Wait for the reader to finish restoring the passage before showing its notes.
   renderVersion++;
   updateVisibility();
-  if (!pane.hidden) showStatus("Loading commentary…");
+  if (!pane.hidden) showStatus(t("commentary_loading"));
 });
 refresh();

@@ -75,8 +75,8 @@ if (checkbox && pane) {
         marker.dataset.line = String(position.line);
         marker.dataset.page = String(position.page);
         marker.setAttribute('role','note');
-        marker.setAttribute('aria-label',`Ussani p. ${position.page}, line ${position.line}`);
-        marker.title = `Ussani p. ${position.page}, line ${position.line}`;
+        marker.setAttribute('aria-label',window.ljLocale.t("reader_ussani_line",{page:position.page,line:position.line}));
+        marker.title = window.ljLocale.t("reader_ussani_line",{page:position.page,line:position.line});
         entry.node.splitText(position.offset-entry.start).before(marker);
         visibleMarkers++;
       }

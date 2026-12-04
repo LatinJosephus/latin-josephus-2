@@ -1,3 +1,5 @@
+{%- assign lj_lang = page.lang | default: 'en' -%}
+{%- assign lj = site.data.i18n[lj_lang] -%}
 <div class="accordion card fixed-bottom" id="reader-annotations">
   <div class="accordion-item">
     <h3 class="accordion-header" id="annotations-header">
@@ -7,7 +9,7 @@
         aria-expanded="false"
         aria-controls="collapse-annotations"
       >
-        Manuscript annotations
+        {{ lj.ui_annotations }}
       </button>
     </h3>
     <div

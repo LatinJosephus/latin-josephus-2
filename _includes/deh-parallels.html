@@ -1,51 +1,51 @@
+{%- assign lj_lang = page.lang | default: 'en' -%}
+{%- assign lj = site.data.i18n[lj_lang] -%}
 <section id="deh-parallels" hidden aria-labelledby="parallel-title"
   data-alignment-url="{{ site.baseurl }}/assets/data/deh-josephus-concordance.json"
   data-xml-base="{{ site.baseurl }}/assets/xml/"
   data-aj-alignment-url="{{ site.baseurl }}/assets/data/deh-aj-display.v1.json"
   data-aj-alignment-sha="5e491b8f871737d74f36626d7ef8416c7b1a8383f5e8083b6857b91c49e58da2"
-  data-antiquities-url="{{ site.baseurl }}/antiquities/"
-  data-bellum-url="{{ site.baseurl }}/bellum-judaicum/">
+  data-antiquities-url="{% include local-url.html path='/antiquities/' %}"
+  data-bellum-url="{% include local-url.html path='/bellum-judaicum/' %}">
   <div class="parallel-toolbar">
-    <h2 id="parallel-title">DEH ↔ Josephus parallels</h2>
+    <h2 id="parallel-title">{{ lj.parallel_heading }}</h2>
     <div class="parallel-reading-links">
-      <a id="parallel-close">Return to DEH reading</a>
+      <a id="parallel-close">{{ lj.parallel_close }}</a>
       <a id="parallel-return-josephus" hidden></a>
     </div>
   </div>
-  <nav class="parallel-navigation" aria-label="DEH passages with Josephus parallels">
-    <label for="parallel-book">Book <select id="parallel-book"></select></label>
-    <label for="parallel-chapter">Chapter <select id="parallel-chapter"></select></label>
-    <label for="parallel-unit">Unit <select id="parallel-unit"></select></label>
+  <nav class="parallel-navigation" aria-label="{{ lj.parallel_navigation }}">
+    <label for="parallel-book">{{ lj.ui_book }} <select id="parallel-book"></select></label>
+    <label for="parallel-chapter">{{ lj.ui_chapter }} <select id="parallel-chapter"></select></label>
+    <label for="parallel-unit">{{ lj.ui_unit }} <select id="parallel-unit"></select></label>
   </nav>
-  <label for="parallel-work">Corresponding work:</label>
+  <label for="parallel-work">{{ lj.parallel_work_label }}</label>
   <select id="parallel-work"><option value="BJ">Bellum Judaicum</option><option value="AJ">Antiquitates Judaicae</option></select>
-  <p class="parallel-identity">The Greek Bellum underlies the DEH adaptation.
-    Cardwell is an independent Latin translation of the Bellum. Antiquities references identify related or corresponding accounts, sometimes alternative narrative material; they do not establish exact verbal equivalence or DEH’s textual dependence on Antiquities.</p>
-  <p class="parallel-evidence">Parallels from Ussani/Mras follow the order of the edition. The printed Ussani/Mras references await independent verification.
-    Additions from Bell (1977) cite the relevant pages. Comparisons may cover part of a passage or an alternative account.</p>
+  <p class="parallel-identity">{{ lj.parallel_identity }}</p>
+  <p class="parallel-evidence">{{ lj.parallel_evidence }}</p>
   <p id="parallel-status" role="status" aria-live="polite"></p>
   <div class="parallel-panes">
     <article class="pane" aria-labelledby="parallel-deh-title">
       <h3 id="parallel-deh-title">DEH</h3>
-      <label for="parallel-deh-source">DEH language / source:</label>
+      <label for="parallel-deh-source">{{ lj.parallel_deh_source }}</label>
       <select id="parallel-deh-source">
-        <option value="pollard">English — Pollard v1.2</option>
-        <option value="ussani">Latin — Ussani (1932)</option>
+        <option value="pollard">{{ lj.parallel_pollard }}</option>
+        <option value="ussani">{{ lj.parallel_ussani }}</option>
       </select>
       <p id="parallel-deh-identity" class="parallel-identity"></p>
       <div id="parallel-deh-text"></div>
     </article>
     <article class="pane" aria-labelledby="parallel-bj-title">
       <h3 id="parallel-bj-title">Bellum Judaicum</h3>
-      <label id="parallel-josephus-source-label" for="parallel-bj-source">Bellum language / source:</label>
+      <label id="parallel-josephus-source-label" for="parallel-bj-source">{{ lj.parallel_bellum_source }}</label>
       <select id="parallel-bj-source">
-        <option value="niese">Greek — Niese</option>
-        <option value="cardwell">Latin — Cardwell (1837)</option>
-        <option value="whiston" selected>English — Whiston</option>
+        <option value="niese">{{ lj.parallel_niese }}</option>
+        <option value="cardwell">{{ lj.parallel_cardwell }}</option>
+        <option value="whiston" selected>{{ lj.parallel_whiston }}</option>
       </select>
       <p id="parallel-bj-identity" class="parallel-identity"></p>
       <div id="parallel-bj-text"></div>
     </article>
   </div>
-  <p><a id="parallel-share">Link to this comparison</a></p>
+  <p><a id="parallel-share">{{ lj.parallel_permalink }}</a></p>
 </section>
