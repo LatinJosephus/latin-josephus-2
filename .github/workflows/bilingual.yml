@@ -38,18 +38,22 @@ jobs:
       - name: Check translation keys and routes
         env:
           LJ_BASELINE: f89d8e6edb6148cc8bfe4ce5f8c9db78c46ce108
-        run: node bin/check-localization.mjs
+        run: node bin/check-localization.mjs --complete
       - name: Run reader and search regressions
-        run: node --test bin/deh-parallels-links.test.mjs bin/millet1556-qa.test.mjs bin/annotations/deh-annotations.test.cjs bin/search/tests/engine.test.mjs bin/search/tests/concordance.test.mjs
+        run: node --test bin/deh-parallels-links.test.mjs bin/millet1556-qa.test.mjs bin/annotations/deh-annotations.test.cjs bin/search/tests/engine.test.mjs bin/search/tests/concordance.test.mjs bin/search/tests/browser-release.test.mjs
       - name: Build the site locally on the runner
         env:
           JEKYLL_ENV: production
         run: bundle exec jekyll build --destination _site --disable-disk-cache
       - name: Verify bilingual output
-        run: node bin/check-localization.mjs --site _site
+        run: node bin/check-localization.mjs --complete --site _site
+      - name: Verify the generated search publication
+        run: |
+          node bin/search/check-assets.mjs --site _site > "$RUNNER_TEMP/lj-search-check.json"
+          node -e 'const report = require(process.argv[1]); console.log(JSON.stringify({status: report.status, assets: report.assets, siteBytes: report.siteBytes, siteLimitBytes: report.siteLimitBytes}, null, 2))' "$RUNNER_TEMP/lj-search-check.json"
       - name: Install browser QA dependencies
         run: |
           npm install --prefix "$RUNNER_TEMP/lj-browser" --no-audit --no-fund playwright@1.55.0
           "$RUNNER_TEMP/lj-browser/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Exercise the bilingual pilot in Chromium
-        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/lj-browser/node_modules/playwright" node bin/bilingual-pilot-browser.cjs _site
+      - name: Exercise the bilingual site in Chromium
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/lj-browser/node_modules/playwright" node bin/check-bilingual-browser.cjs _site
