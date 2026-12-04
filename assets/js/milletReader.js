@@ -1,6 +1,6 @@
 import {createMilletLoader,indexBook,lineAtoms,codepoints,canonicalIds,locationFromUrl,updateMilletUrl,flowGroups,flowSeparator,folioLabels,readingParts,readingView,chapterMappings,isMilletSourceMode} from './milletCore.js?v=20261117-millet-aligned';
 import {createModernisedMilletLoader,modernisedMilletSelection,modernisedMilletAtoms} from './milletModernised.js?v=20261117-millet-aligned';
-import {translationView as pollardTranslation} from './dehPollard.js?v=20261203-pollard-starts';
+import {translationView as pollardTranslation} from './dehPollard.js?v=20261203-pollard-starts-bilingual';
 import {decorateSourceLine, decorateText} from './dehPollardMarkers.js?v=20261203-pollard-labels';
 
 const start=()=>{

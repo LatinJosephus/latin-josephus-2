@@ -24,6 +24,18 @@
     return element;
   }
 
+  function localized(value) {
+    const translations = window.ljDehFacsimileNotesFr;
+    return window.ljLocale.lang === "fr" && Object.hasOwn(translations, value) ? translations[value] : value;
+  }
+
+  function noteNode(text, className) {
+    const translation = localized(text);
+    const element = node("p", translation, className);
+    if (translation === text && window.ljLocale.lang === "fr") element.lang = "en";
+    return element;
+  }
+
   function link(href, label) {
     const element = node("a", label);
     element.href = href;
@@ -104,15 +116,15 @@
     const header = node("header");
     header.append(heading, close);
     dialog.append(header);
-    if (record.note) dialog.append(node("p", record.note, "deh-facsimile-note"));
+    if (record.note) dialog.append(noteNode(record.note, "deh-facsimile-note"));
 
     const omitted = record.status === "omitted";
     const lacuna = record.status === "lacuna";
     for (const part of passageParts(record)) {
       const folio = "f. " + part.folio;
       const item = node("section");
-      item.append(node("h3", part.label ? folio + " · " + part.label : folio));
-      if (part.note) item.append(node("p", part.note, "deh-facsimile-note"));
+      item.append(node("h3", part.label ? folio + " · " + localized(part.label) : folio));
+      if (part.note) item.append(noteNode(part.note, "deh-facsimile-note"));
       const url = new URL(part.file, witness.imageDirectory);
       const image = node("img");
       image.alt = omitted ? t("deh_facsimile_alt_omission",{folio}) :
@@ -134,11 +146,11 @@
       image.src = url.href;
       item.append(full, unavailable);
       const source = opening(witness, part);
-      if (source) item.append(link(source, witness.digitisation.openingLabel));
+      if (source) item.append(link(source, localized(witness.digitisation.openingLabel)));
       dialog.append(item);
     }
     const credit = node("p", t("facsimile_credit"), "facsimile-image-credit");
-    credit.append(link(witness.digitisation.url, witness.digitisation.credit));
+    credit.append(link(window.ljLocale.url(witness.digitisation.url), witness.digitisation.credit));
     dialog.append(credit);
     dialog.addEventListener("close", () => {
       if (passageDialog === dialog) passageDialog = null;
@@ -156,16 +168,16 @@
     manuscript.href = new URL("#" + witness.id, manuscriptsURL).href;
     label.append(manuscript);
     entry.append(label);
-    if (witness.note) entry.append(node("p", witness.note, "deh-facsimile-note"));
+    if (witness.note) entry.append(noteNode(witness.note, "deh-facsimile-note"));
     if (loadFailed) {
       entry.append(node("p", t("facsimile_load_error_witness"), "facsimiles-status"));
     } else if (record?.status === "missing-scan") {
-      entry.append(node("p", record.note, "facsimiles-status"));
+      entry.append(noteNode(record.note, "facsimiles-status"));
     } else if (!record) {
       const end = witness.extent.end;
       const beyond = selection.b > end.book ||
         (selection.b === end.book && selection.n > end.section);
-      const message = beyond && witness.extent.trailing || t("facsimile_no_crop_section");
+      const message = beyond && localized(witness.extent.trailing) || t("facsimile_no_crop_section");
       entry.append(node("p", message,
         "facsimiles-status"));
     } else {

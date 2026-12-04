@@ -30,9 +30,41 @@
     return result;
   }
 
+  // These existing controls are local to the view and have no URL parameter.
+  const viewControls = ["english-pane-select", "greek-pane-select", "highlight-annotations"];
+  const stateKey = "lj-language-view";
+
+  function rememberControls(target) {
+    try {
+      const settings = {};
+      for (const id of viewControls) {
+        const control = document.getElementById(id);
+        if (control && !control.disabled) settings[id] = control.checked;
+      }
+      sessionStorage.setItem(stateKey, JSON.stringify({target, settings}));
+    } catch {
+      // The link and its URL still work with storage disabled.
+    }
+  }
+
+  function restoreControls() {
+    try {
+      const state = JSON.parse(sessionStorage.getItem(stateKey));
+      if (state?.target !== window.location.href) return;
+      sessionStorage.removeItem(stateKey);
+      for (const id of viewControls) {
+        const control = document.getElementById(id);
+        if (control && typeof state.settings[id] === "boolean") control.checked = state.settings[id];
+      }
+    } catch {
+      // The selected reading view can be reconstructed from its URL.
+    }
+  }
+
   window.ljLocale = Object.freeze({lang, t, url});
 
   document.addEventListener("DOMContentLoaded", () => {
+    restoreControls();
     const link = document.querySelector("[data-language-switch]");
     if (!link) return;
 
@@ -45,9 +77,13 @@
     };
 
     update();
-    for (const event of ["pointerenter", "pointerdown", "focus", "click", "contextmenu"]) {
+    for (const event of ["pointerenter", "pointerdown", "focus", "contextmenu"]) {
       link.addEventListener(event, update);
     }
+    link.addEventListener("click", () => {
+      update();
+      rememberControls(link.href);
+    });
     window.addEventListener("pageshow", update);
     window.addEventListener("popstate", update);
     window.addEventListener("hashchange", update);

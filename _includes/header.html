@@ -5,7 +5,7 @@
 <header>
 
     <!-- Nav Bar -->
-    <nav id="navbar" class="navbar navbar-light navbar-expand-md {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %} lj-navbar">
+    <nav id="navbar" class="navbar navbar-light {% if lj_lang == "fr" %}navbar-expand-lg{% else %}navbar-expand-md{% endif %} {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %} lj-navbar">
     <div class="container">
       <a class="navbar-brand lj-brand" href="{% include local-url.html path='/' %}" aria-label="{{ lj.nav_home }}"><img class="lj-brand__light" src="{{ '/assets/img/brand/bamberg/bamberg-logo-header-light.svg' | relative_url }}" width="624" height="170" alt="" aria-hidden="true"><img class="lj-brand__dark" src="{{ '/assets/img/brand/bamberg/bamberg-logo-header-dark.svg' | relative_url }}" width="624" height="170" alt="" aria-hidden="true"></a>
 
@@ -46,7 +46,7 @@
               {% if child.title == 'divider' %}
                 <div class="dropdown-divider"></div>
               {% else %}
-                <a class="dropdown-item" href="{% include local-url.html path=child.permalink %}"{% if lj_path == child.permalink %} aria-current="page"{% elsif page.nav_parent and page.nav_parent == child.permalink %} aria-current="location"{% endif %}>{{ child.title }}</a>
+                <a class="dropdown-item" href="{% include local-url.html path=child.permalink %}"{% if lj_path == child.permalink %} aria-current="page"{% elsif page.nav_parent and page.nav_parent == child.permalink %} aria-current="location"{% endif %}>{% case child.permalink %}{% when '/about/' %}{{ lj.nav_about_project }}{% when '/texts/' %}{{ lj.nav_editions }}{% when '/antiquities/' %}{{ lj.nav_antiquities }}{% else %}{{ child.title }}{% endcase %}</a>
               {% endif %}
               {% endfor %}
               </div>
@@ -81,11 +81,11 @@
             {% if french %}
               <span class="lj-language" role="group" aria-label="{{ lj.nav_language }}">
                 {% if lj_lang == 'fr' %}
-                  <a href="{{ lj_path | relative_url }}" data-language-switch="en" lang="en" hreflang="en" aria-label="{{ lj.nav_english }}">EN</a>
+                  <a href="{{ lj_path | relative_url }}" data-language-switch="en" hreflang="en" aria-label="{{ lj.nav_english }}"><span lang="en">EN</span></a>
                   <span aria-current="page" lang="fr">FR</span>
                 {% else %}
                   <span aria-current="page" lang="en">EN</span>
-                  <a href="{{ french.url | relative_url }}" data-language-switch="fr" lang="fr" hreflang="fr" aria-label="{{ lj.nav_french }}">FR</a>
+                  <a href="{{ french.url | relative_url }}" data-language-switch="fr" hreflang="fr" aria-label="{{ lj.nav_french }}"><span lang="fr">FR</span></a>
                 {% endif %}
               </span>
             {% endif %}

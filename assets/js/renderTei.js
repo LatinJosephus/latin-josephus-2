@@ -420,7 +420,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const loadPollardIndex = (book) => {
     if (!pollardRequests.has(book)) {
       pollardRequests.set(book, (async () => {
-      pollardModule ??= await import(`${siteBase}/assets/js/dehPollard.js?v=20261203-pollard-starts`);
+      pollardModule ??= await import(`${siteBase}/assets/js/dehPollard.js?v=20261203-pollard-starts-bilingual`);
         return pollardModule.loadBook(book);
       })().catch(error => {
         pollardRequests.delete(book);
@@ -4668,20 +4668,20 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const citationCredits = {
-    bamberg78: ["Latin — Bamberg 78", "eds. R.M. Pollard, J. Timmermann, J. di Gregorio, M. Laprade, and J.-F. Aubé-Pronce, 2013–2019, revised 2026"],
-    cardwell: ["Latin — Cardwell (1837)", "ed. E. Cardwell (1837), electronic edition by R.M. Pollard, 2017, revised 2026"],
-    boysen: ["Latin — Boysen (1898)", "ed. K. Boysen (1898), electronic edition by R.M. Pollard, 2026"],
-    ussani: ["Latin — Ussani (1932)", "ed. V. Ussani (1932), electronic edition by R.M. Pollard, 2026"],
-    froben: ["Latin — Froben (1524)", "Basel: Johann Froben, 1524"],
-    whiston: ["English — Whiston (1737)", "trans. William Whiston (1737)"],
-    lodge1602: ["English — Lodge (1602)", "trans. Thomas Lodge (1602)"],
-    pollard: ["English — Pollard v1.2", "trans. R.M. Pollard, v1.2 (2026)"],
-    millet1556: ["French — Millet (1556)", "trans. Jean Millet (1556)"],
-    lauro1544: ["Italian — Lauro (1544)", "trans. Pietro Lauro (1544)"],
-    niese: ["Greek — Niese", "ed. B. Niese"]
+    bamberg78: [t("citation_bamberg"), t("citation_bamberg_credit")],
+    cardwell: [t("parallel_cardwell"), t("citation_cardwell_credit")],
+    boysen: [t("citation_boysen"), t("citation_boysen_credit")],
+    ussani: [t("parallel_ussani"), t("citation_ussani_credit")],
+    froben: [t("parallel_froben"), t("citation_froben_credit")],
+    whiston: [t("citation_whiston"), t("citation_whiston_credit")],
+    lodge1602: [t("citation_lodge"), t("citation_lodge_credit")],
+    pollard: [t("parallel_pollard"), t("citation_pollard_credit")],
+    millet1556: [t("citation_millet"), t("citation_millet_credit")],
+    lauro1544: [t("citation_lauro"), t("citation_lauro_credit")],
+    niese: [t("parallel_niese"), t("citation_niese_credit")]
   };
   const citationCredit = source => source === "millet1556" && frenchPane?.dataset.milletEdition === "modernised"
-    ? ["French — Millet (modernised)", "trans. Jean Millet (1556), modernised French, Latin Josephus Project (2026)"]
+    ? [t("citation_millet_modern"), t("citation_millet_modern_credit")]
     : citationCredits[source];
 
   // These editions can display a printed division or folio independently of
@@ -4700,7 +4700,7 @@ document.addEventListener("DOMContentLoaded", () => {
       case "chapter":
       case "division":
         return [book, option(mode)].filter(Boolean).join(", ");
-      case "preliminary": return "Preliminary matter";
+      case "preliminary": return t("citation_prelim");
       case "book":
       case "source": return book;
       case "running": {
@@ -4726,7 +4726,7 @@ document.addEventListener("DOMContentLoaded", () => {
       title.textContent = activeWork.slug === "deh" ? "De excidio Hierosolymitano" : activeWork.title;
       const author = activeWork.slug === "deh" ? "" :
         (["bamberg78", "cardwell", "boysen", "froben"].includes(source)
-          ? "Flavius Josephus (Latin trans.), " : "Flavius Josephus, ");
+          ? t("citation_author_latin") : t("citation_author"));
       const usesPollard = pollardSection() &&
         (!["millet1556", "lauro1544"].includes(source) || document.querySelector(`.pollard-translation[data-source="${source}"]`));
       const reference = usesPollard ? citationReference() : nativeCitationReference(source) || citationReference();

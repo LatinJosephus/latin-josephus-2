@@ -1,5 +1,5 @@
 import {createLauroLoader,indexBook,lineAtoms,canonicalIds,locationFromUrl,updateLauroUrl,flowGroups,flowSeparator,folioLabels,readingParts,readingView,chapterMappings,readerText,editorialLabel} from './lauroCore.js';
-import {translationView as pollardTranslation} from './dehPollard.js?v=20261203-pollard-starts';
+import {translationView as pollardTranslation} from './dehPollard.js?v=20261203-pollard-starts-bilingual';
 import {decorateSourceLine} from './dehPollardMarkers.js?v=20261203-pollard-labels';
 
 const start=()=>{

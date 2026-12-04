@@ -3,11 +3,11 @@
 <!-- CETEIcean and TEI display JS -->
 <script src="{{ site.baseurl }}/assets/js/CETEI.js"></script>
 {% if lj_path == '/deh/' %}
-<script type="module" src="{{ site.baseurl }}/assets/js/dehParallels.js?v=20261128-froben-parallels"></script>
-<script type="module" src="{{ site.baseurl }}/assets/js/milletReader.js?v=20261203-pollard-labels"></script>
-<script type="module" src="{{ site.baseurl }}/assets/js/lauroReader.js?v=20261203-pollard-labels"></script>
-<script type="module" src="{{ site.baseurl }}/assets/js/dehCommentary.js"></script>
-<script type="module" src="{{ site.baseurl }}/assets/js/ussaniLines.js?v=20261122-full"></script>
+<script type="module" src="{{ site.baseurl }}/assets/js/dehParallels.js?v=20261128-froben-parallels-bilingual"></script>
+<script type="module" src="{{ site.baseurl }}/assets/js/milletReader.js?v=20261203-pollard-labels-bilingual"></script>
+<script type="module" src="{{ site.baseurl }}/assets/js/lauroReader.js?v=20261203-pollard-labels-bilingual"></script>
+<script type="module" src="{{ site.baseurl }}/assets/js/dehCommentary.js?v=bilingual-1"></script>
+<script type="module" src="{{ site.baseurl }}/assets/js/ussaniLines.js?v=20261122-full-bilingual"></script>
 <script src="{{ site.baseurl }}/assets/js/dehManuscriptAnnotations.js?v={{ site.time | date: '%s' }}"></script>
 {% endif %}
 {% if lj_path == '/antiquities/' %}
@@ -25,7 +25,7 @@
 {% if lj_path == '/bellum-judaicum/' or lj_path == '/antiquities/' %}
 <script src="{{ '/assets/js/bellumFacsimiles.js' | relative_url }}?v=20261203-bamberg78-context"></script>
 {% endif %}
-<script src="{{ site.baseurl }}/assets/js/renderTei.js?v={% if lj_path == '/deh/' %}20261203-pollard-labels{% elsif lj_path == '/bellum-judaicum/' or lj_path == '/antiquities/' %}20261127-inline-deh-parallels{% else %}20261110-antiquities-lacunae{% endif %}"></script>
+<script src="{{ site.baseurl }}/assets/js/renderTei.js?v={% if lj_path == '/deh/' %}20261203-pollard-labels{% elsif lj_path == '/bellum-judaicum/' or lj_path == '/antiquities/' %}20261127-inline-deh-parallels{% else %}20261110-antiquities-lacunae{% endif %}-bilingual"></script>
 
 {% if site.enable_tooltips %}
 <!-- Enable Tooltips -->

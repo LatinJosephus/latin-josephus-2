@@ -49,6 +49,11 @@ async function main() {
     await page.locator("#italian .pollard-translation-text").first().waitFor();
     await page.locator("#deh-facsimiles .facsimile-show-passage").first().waitFor();
     const source = await page.locator("#latin .pollard-text").first().textContent();
+    await page.evaluate(() => {
+      const control = document.getElementById("english-pane-select");
+      control.checked = false;
+      control.dispatchEvent(new Event("change"));
+    });
     const before = new URL(page.url());
     const toFrench = page.locator('[data-language-switch="fr"]');
     await toFrench.focus();
@@ -61,6 +66,7 @@ async function main() {
     assert.equal(await page.locator("html").getAttribute("lang"),"fr");
     assert.equal(await page.locator("#latin .pollard-text").first().textContent(), source);
     assert.equal(await page.locator("#commentary-heading").textContent(), "Commentaire (en anglais)");
+    assert.equal(await page.locator("#english-pane-select").isChecked(), false);
     await page.locator("#cite-view:enabled").click();
     assert.equal(await page.locator("#reader-citation-heading").textContent(), "Citer ce passage");
     await page.keyboard.press("Escape");
@@ -98,4 +104,3 @@ async function main() {
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });
-

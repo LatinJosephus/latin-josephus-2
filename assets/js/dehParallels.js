@@ -17,7 +17,11 @@ function appendBellNote(component, ref) {
   const {kind, pages, note} = ref.bell;
   const evidence = document.createElement("p");
   evidence.className = "parallel-editorial-note";
-  evidence.textContent = `${bellKinds[kind] || ""}Bell (1977), ${pages}. ${note}`;
+  evidence.textContent = (bellKinds[kind] || "") + "Bell (1977), " + pages + ". ";
+  const commentary = document.createElement("span");
+  commentary.lang = "en";
+  commentary.textContent = note;
+  evidence.append(commentary);
   component.append(evidence);
 }
 
@@ -31,7 +35,7 @@ const initialize = () => {
   const unitMenu = document.getElementById("parallel-unit");
   const dehMenu = document.getElementById("parallel-deh-source");
   const workMenu = document.getElementById("parallel-work");
-  const froben = {language: "Latin", lang: "la", identity: t("parallel_froben_identity")};
+  const froben = {language: "Latin", lang: "la"};
   const allSources = {...sources, ...ajSources, [frobenSources.BJ]: froben, [frobenSources.AJ]: froben};
   let concordance, ajPromise;
   const getAj = () => ajPromise ||= loadAjLayer(panel.dataset.ajAlignmentUrl,panel.dataset.ajAlignmentSha,concordance).then(layer => ({layer,load:createAjTextLoader(new URL(panel.dataset.xmlBase,window.location.href),layer)})).catch(e => {ajPromise=null;throw e;});
@@ -87,8 +91,8 @@ const initialize = () => {
     bjText.lang = allSources[bjSource].lang;
     status.textContent = t("parallel_loading");
     document.getElementById("parallel-deh-title").textContent = `DEH ${record.deh.citation}`;
-    document.getElementById("parallel-deh-identity").textContent = sources[dehSource].identity;
-    document.getElementById("parallel-bj-identity").textContent = allSources[bjSource].identity;
+    document.getElementById("parallel-deh-identity").textContent = t("parallel_identity_" + dehSource);
+    document.getElementById("parallel-bj-identity").textContent = t(isFroben ? "parallel_froben_identity" : "parallel_identity_" + bjSource);
     document.getElementById("parallel-close").href = dehReadingUrl(window.location.href, record);
     document.getElementById("parallel-share").href = shareUrl;
     if (returnLink) {
@@ -126,8 +130,8 @@ const initialize = () => {
           item.dataset.componentId = c.component_id;
           const heading=document.createElement("h4");heading.textContent=`AJ ${antiquitiesRomanBooks[ref.book]}.${ref.section_start}${ref.section_end!==ref.section_start?`–${ref.section_end}`:""}`;item.append(heading);
           appendBellNote(item, ref);
-          if (c.display_note) {const note=document.createElement("p");note.className="parallel-editorial-note";note.textContent=c.display_note;item.append(note);}
-          for (const a of c.annotations) {const note=document.createElement("p");note.className="parallel-editorial-note";note.textContent=`${a.raw_token} — ${a.interpretation} (${a.editorial_decision})`;item.append(note);}
+          if (c.display_note) {const note=document.createElement("p");note.className="parallel-editorial-note";note.textContent=c.display_note;note.lang="en";item.append(note);}
+          for (const a of c.annotations) {const note=document.createElement("p");note.className="parallel-editorial-note";note.lang="en";note.textContent=`${a.raw_token} — ${a.interpretation} (${a.editorial_decision})`;item.append(note);}
           const data = isFroben ? await loadFrobenIndex(work, ref.book) : await aj.load(bjSource, ref.book);
           for (const section of c.sections[allSources[bjSource].language]) {
             const excerpt = isFroben ? frobenSection(data, work, ref.book, section.number) : ajSection(data, section);

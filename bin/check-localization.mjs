@@ -31,6 +31,29 @@ const pageMetadata = file => {
 };
 
 const pages = files("_pages").map(pageMetadata).filter(page => page.route);
+const captions = JSON.parse(read("_data/deh-facsimile-notes-fr.json"));
+const catalogue = JSON.parse(read("assets/data/deh-facsimiles.v2.json"));
+function checkCaption(caption, file) {
+  if (caption) assert(Object.hasOwn(captions, caption), file + ": missing French caption " + caption);
+}
+for (const witness of catalogue.witnesses) {
+  checkCaption(witness.note, witness.id);
+  checkCaption(witness.extent.trailing, witness.id);
+  checkCaption(witness.digitisation.openingLabel, witness.id);
+  for (const entry of Object.values(witness.sectionMaps)) {
+    const file = "assets/data/" + entry.split("?")[0];
+    const {sections} = JSON.parse(read(file));
+    for (const record of Object.values(sections).filter(Boolean)) {
+      checkCaption(record.note, file);
+      const parts = record.parts || record.context || [];
+      for (const part of Array.isArray(parts) ? parts : [parts]) {
+        checkCaption(part.note, file);
+        checkCaption(part.label, file);
+      }
+    }
+  }
+}
+
 const french = pages.filter(page => page.language === "fr");
 const englishRoutes = new Set(pages.filter(page => !page.language || page.language === "en").map(page => page.route));
 const translations = new Set();
@@ -68,7 +91,15 @@ const document = {
   querySelector() { return switchLink; },
   addEventListener(name, listener) { assert.equal(name,"DOMContentLoaded"); listener(); }
 };
-const context = vm.createContext({ window, document, console, URL });
+const state = new Map();
+const sessionStorage = {
+  getItem: key => state.get(key) || null,
+  setItem: (key, value) => state.set(key, value),
+  removeItem: key => state.delete(key)
+};
+let englishVisible = {disabled:false, checked:false};
+document.getElementById = id => id === "english-pane-select" ? englishVisible : null;
+const context = vm.createContext({ window, document, console, URL, sessionStorage });
 vm.runInContext(read("assets/js/siteLocale.js"), context);
 assert.equal(switchLink.href, "https://www.latinjosephus.org/fr/deh/" + location.search + location.hash);
 const before = "?book=3&chapter=15&unit=4&parallel=deh-3-15-4&bj-source=froben";
@@ -79,6 +110,15 @@ assert.equal(window.ljLocale.url(switchLink.href, "en").pathname, "/deh/");
 assert.equal(window.ljLocale.url("https://example.org/deh/", "fr").href, "https://example.org/deh/");
 assert.equal(window.ljLocale.url("/assets/xml/deh/Latin/book-03.xml", "fr").pathname, "/assets/xml/deh/Latin/book-03.xml");
 assert.equal(window.ljLocale.t("reader_book_number",{number:"III"}), "Book III");
+const frenchUrl = new URL(switchLink.href);
+englishVisible = {disabled:false, checked:true};
+window.location = frenchUrl;
+document.documentElement.lang = "fr";
+switchLink.href = frenchUrl.origin + "/deh/";
+vm.runInContext(read("assets/js/siteLocale.js"), context);
+assert.equal(englishVisible.checked, false);
+assert.equal(window.ljLocale.t("reader_book_number",{number:"III"}), "Livre III");
+assert.equal(state.size, 0);
 
 if (process.env.LJ_BASELINE) {
   const changed = spawnSync("git", ["diff","--name-only",process.env.LJ_BASELINE,"HEAD","--",
