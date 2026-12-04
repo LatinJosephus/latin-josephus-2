@@ -24,6 +24,103 @@ function serverForDirectory(directory) {
   });
 }
 
+
+async function assertReaderLanguageSwitch(page, origin, route, query, beforeSwitch, afterSwitch) {
+  const response = await page.goto(origin + route + query);
+  assert(response.ok(), route);
+  await beforeSwitch();
+  const before = new URL(page.url());
+  await page.locator('[data-language-switch="fr"]').click();
+  await page.waitForURL(url => url.pathname === "/fr" + route);
+  const after = new URL(page.url());
+  assert.equal(after.search, before.search);
+  assert.equal(after.hash, before.hash);
+  assert.equal(await page.locator("html").getAttribute("lang"), "fr");
+  await afterSwitch();
+}
+
+async function otherReaders(page, origin) {
+  const latin = page.locator("#latin tei-p").first();
+  const passage = node => {
+    const copy = node.cloneNode(true);
+    copy.querySelectorAll(".text-annotations, .tei-omission-notice").forEach(element => element.remove());
+    return copy.textContent.trim();
+  };
+  let source;
+  await assertReaderLanguageSwitch(page, origin, "/bellum-judaicum/",
+    "?book=3&niese=344&english=lodge1602&froben=1&froben-pages=1&facsimiles=1#reader-frame",
+    async () => {
+      await latin.waitFor();
+      await page.locator("#froben[data-froben-ready]").waitFor();
+      source = await latin.evaluate(passage);
+    },
+    async () => {
+      await latin.waitFor();
+      assert.equal(await latin.evaluate(passage), source);
+      await page.locator("#froben[data-froben-ready]").waitFor();
+      assert.equal(await page.locator("#froben-settings > summary").textContent(), "Réglages");
+      const parallel = page.locator("#latin .josephus-parallel-link").first();
+      await parallel.waitFor();
+      assert.equal(new URL(await parallel.getAttribute("href"), origin).pathname, "/fr/deh/");
+      assert.match(await parallel.textContent(), /^Comparer/);
+    });
+
+  await assertReaderLanguageSwitch(page, origin, "/antiquities/",
+    "?book=13&niese=69&facsimiles=1#reader-frame",
+    async () => {
+      await latin.waitFor();
+      source = await latin.evaluate(passage);
+    },
+    async () => {
+      await latin.waitFor();
+      assert.equal(await latin.evaluate(passage), source);
+      const context = page.locator("#antiquities-facsimiles .facsimile-show-passage").first();
+      await context.waitFor();
+      assert.match(await context.textContent(), /^(Voir|Afficher)/);
+      await context.click();
+      const dialog = page.locator("dialog.facsimile-passage[open]");
+      await dialog.waitFor();
+      assert.equal(await dialog.getByRole("button", {name: "Fermer"}).count(), 1);
+      await page.keyboard.press("Escape");
+    });
+
+  await page.goto(origin + "/fr/antiquities/?book=1&niese=27&weiss=1&froben=1");
+  await page.locator("#weiss-reader .weiss-text").first().waitFor();
+  await page.locator("#froben[data-froben-ready]").waitFor();
+  const weiss = page.locator("#weiss-full-reader");
+  assert.equal(new URL(await weiss.getAttribute("href"), origin).pathname, "/fr/antiquities/weiss-22/");
+  assert.equal(await weiss.textContent(), "Lecteur intégral de Weiss 22");
+  await assertReaderLanguageSwitch(page, origin, "/antiquities/weiss-22/",
+    "?folio=3v&weiss-punctuation=reading#l022",
+    async () => {
+      const line = page.locator("#l022 .weiss-text");
+      await line.waitFor();
+      source = await line.textContent();
+    },
+    async () => {
+      const line = page.locator("#l022 .weiss-text");
+      await line.waitFor();
+      assert.equal(await line.textContent(), source);
+      assert.equal(await page.locator(".weiss-punctuation-status").textContent(), "Ponctuation de lecture.");
+      assert.equal(await page.locator(".weiss-register label").textContent(), "Tables des chapitres");
+      assert.equal(new URL(await page.locator(".weiss-back a").getAttribute("href"), origin).pathname, "/fr/antiquities/");
+    });
+
+  await assertReaderLanguageSwitch(page, origin, "/contra-apionem/",
+    "?book=2&niese=51&english=lodge1602#reader-frame",
+    async () => {
+      await latin.waitFor();
+      source = await latin.evaluate(passage);
+    },
+    async () => {
+      await latin.waitFor();
+      assert.equal(await latin.evaluate(passage), source);
+      const lacuna = page.locator(".contra-apionem-lacuna-notice");
+      await lacuna.waitFor();
+      assert.match(await lacuna.textContent(), /^Lacune du texte grec/);
+    });
+}
+
 async function main() {
   assert(fs.existsSync(path.join(root, "fr", "deh", "index.html")), "Build the bilingual site before running browser QA.");
   const server = serverForDirectory(root);
@@ -89,6 +186,8 @@ async function main() {
     await page.locator("#parallel-bj-text p, #parallel-bj-text tei-p").first().waitFor();
     assert((await page.locator("#parallel-return-josephus").getAttribute("href")).includes("niese=344"));
 
+    await otherReaders(page, origin);
+
     for (const width of [1280, 820, 390]) {
       await page.setViewportSize({width,height:900});
       for (const prefix of ["", "/fr"]) {
@@ -104,7 +203,7 @@ async function main() {
       }
     }
     assert.deepEqual(resourceErrors,[]);
-    console.log("Bilingual DEH navigation, passages, citations, facsimiles, parallels and homepage layouts passed.");
+    console.log("Bilingual homepage, all readers, Weiss 22, Froben, citations, facsimiles and parallels passed.");
   } finally {
     if (browser) await browser.close();
     server.close();
