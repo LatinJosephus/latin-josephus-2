@@ -8,6 +8,10 @@ Use matching message keys and placeholders in `_data/i18n/en.json` and `_data/i1
 
 The switch next to the theme control copies the query string and fragment. It transfers existing pane and catalogue filter values through a one-time session-storage entry. The current URL determines the interface language. The theme keeps its existing storage key. The analytics script retains its existing configuration.
 
+## Editorial updates
+
+Update the corresponding French page when the English prose changes. The localization check flags changes to the 17 English editorial source files recorded in `_docs/bilingual-editorial-review.json`. After reviewing or updating the French counterpart, record the new English Git blob. For example, `git hash-object --path=_pages/about.md _pages/about.md` prints the value for the About page.
+
 ## Texts and catalogues
 
 The reader controls use the existing assets and stable IDs. DEH facsimile captions and the Antiquities and Bellum reader notes have French presentation files in `_data/`. Keep the corresponding source note and French wording in sync. Punctuation, spatial qualifiers, numbers, quoted readings and uncertainties may be evidence. The check compares those note inventories with the source files.
@@ -22,8 +26,8 @@ Edit `bin/search/app.mjs` for the browser interface, the search help includes fo
 
 ## Validation and publication
 
-Run `node bin/check-localization.mjs --complete`, build with `bundle exec jekyll build --disable-disk-cache`, then run `node bin/check-localization.mjs --complete --site _site` and `node bin/check-bilingual-browser.cjs _site` with Chromium installed. The feature-branch workflow runs the checks on Linux. It verifies each built route's language, canonical, alternate links, sitemap and analytics tag. It checks the data baseline and exercises representative deep links, reader state and exports.
+Run `node bin/check-localization.mjs --complete`, build with `bundle exec jekyll build --disable-disk-cache`, then run `node bin/check-localization.mjs --complete --site _site` and `node bin/check-bilingual-browser.cjs _site` with Chromium installed. The feature-branch workflow runs the checks on Linux. It verifies each built route's language, canonical, alternate links, sitemap and analytics tag. It checks the data baseline, verifies French navigation links, and exercises representative deep links, reader state and exports. The generated search gate uses the public review archive matched to the Pages baseline. Development review files remain available in the source repository.
 
-The working branch is `feature/bilingual-fr`. Review French editorial wording and source notes before a public release. The historical Pecia reference supplies the expected year 2027 and still has placeholder pagination in the English source. The French page gives the year and omits the placeholder page range.
+The working branch is `feature/bilingual-fr`. See the [QA and publication handoff](bilingual-qa.md) for the checked build and the review procedure. The historical Pecia reference supplies the expected year 2027 and still has placeholder pagination in the English source. The French page gives the year and omits the placeholder page range.
 
 Deployment to `LatinJosephus/LatinJosephus.github.io` and release tagging require Richard's explicit approval. Record the candidate commit and checks before any release.

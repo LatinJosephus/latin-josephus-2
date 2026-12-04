@@ -104,7 +104,7 @@ L’archive conserve les données indépendamment du site. Elle les rend disponi
 
 [**Télécharger le corpus scientifique de Latin Josephus (Zenodo, v3.0)**](https://doi.org/10.5281/zenodo.24120761)
 
-Pollard, R. M. (2026). *The Latin Josephus Scholarly Corpus. XML Texts, Historical Transcriptions and Scholarly Data* \[jeu de données\]. Zenodo. [https://doi.org/10.5281/ZENODO.24120761](https://doi.org/10.5281/ZENODO.24120761)
+Pollard, R. M. (2026). *The Latin Josephus Scholarly Corpus. XML Texts, Historical Transcriptions and Scholarly Data* \[jeu de données\]. Zenodo. [https://doi.org/10.5281/ZENODO.24120761](https://doi.org/10.5281/zenodo.24120761)
 
 La mention **v1** dans la notice Zenodo désigne le premier dépôt du corpus de la version 3.0.
 

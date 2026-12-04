@@ -125,6 +125,15 @@ for (const name of [searchRelease.descriptor.entry, "browser-release.json"]) {
 }
 assert.equal(read("assets/search/app.mjs"), read("bin/search/app.mjs"), "Search runtime differs from its source");
 
+const editorialReview = JSON.parse(read("_docs/bilingual-editorial-review.json"));
+for (const [file, reviewedBlob] of Object.entries(editorialReview)) {
+  const current = spawnSync("git", ["hash-object", "--path=" + file, "--", file], {encoding: "utf8", cwd: root});
+  assert.equal(current.status, 0, current.stderr);
+  if (current.stdout.trim() !== reviewedBlob) {
+    console.warn(file + ": English editorial copy changed. Review the corresponding French page.");
+  }
+}
+
 const french = pages.filter(page => page.language === "fr");
 const englishRoutes = new Set(pages.filter(page => !page.language || page.language === "en").map(page => page.route));
 const translations = new Set();
@@ -227,6 +236,12 @@ if (siteIndex !== -1) {
       assert(html.includes('hreflang="fr" href="https://www.latinjosephus.org' + page.route + '"'), route + ": French alternate");
       assert(html.includes('hreflang="en" href="https://www.latinjosephus.org' + page.translationOf + '"'), route + ": English alternate");
       assert(html.includes("data-language-switch"), route + ": language selector");
+      const origin = "https://www.latinjosephus.org";
+      for (const [, href] of html.matchAll(/\shref="([^"]+)"/g)) {
+        const url = new URL(href.replaceAll("&amp;", "&"), origin + route);
+        if (url.origin !== origin || !url.pathname.startsWith("/fr/")) continue;
+        assert(translations.has(url.pathname), route + ": missing localized link target " + url.pathname);
+      }
       assert.equal((html.match(/static\.cloudflareinsights\.com\/beacon\.min\.js/g) || []).length,1,route + ": analytics count");
       assert(sitemap.includes("https://www.latinjosephus.org" + route + "</loc>"), route + ": sitemap entry");
     }

@@ -265,6 +265,7 @@ async function main() {
     browser = await chromium.launch(process.env.BROWSER_EXECUTABLE ?
       {executablePath: process.env.BROWSER_EXECUTABLE} : {});
     const page = await browser.newPage({viewport: {width: 1280, height: 900}});
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"], {origin});
     const resourceErrors = [];
     page.on("response", result => {
       const url = new URL(result.url());
@@ -307,17 +308,35 @@ async function main() {
     assert.equal(await page.locator("#english-pane-select").isChecked(), false);
     await page.locator("#cite-view:enabled").click();
     assert.equal(await page.locator("#reader-citation-heading").textContent(), "Citer ce passage");
+    const citation = page.locator("#reader-citation-text");
+    const citationUrl = new URL(await citation.locator("a").getAttribute("href"), origin);
+    assert.equal(citationUrl.href, page.url());
+    await page.locator("#reader-citation-copy").click();
+    await page.waitForFunction(() => document.getElementById("reader-citation-status").textContent === "Référence copiée.");
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await citation.textContent());
     await page.keyboard.press("Escape");
     await page.locator('[data-language-switch="en"]').click();
     await page.waitForURL(url => url.pathname === "/deh/");
     assert.equal(new URL(page.url()).search, before.search);
     await page.goBack();
     await page.waitForURL("**/fr/deh/**");
+    await page.goForward();
+    await page.waitForURL(url => url.pathname === "/deh/");
+    await page.goBack();
+    await page.waitForURL("**/fr/deh/**");
     await page.reload();
     await page.locator("#latin .pollard-text").first().waitFor();
-    await page.goto(origin + "/fr/deh/?book=3&chapter=15&unit=4&parallel=deh-3-15-4&deh-source=ussani&bj-source=cardwell&parallel-ref=3.344");
-    await page.locator("#parallel-bj-text p, #parallel-bj-text tei-p").first().waitFor();
-    assert((await page.locator("#parallel-return-josephus").getAttribute("href")).includes("niese=344"));
+    const parallel = page.locator("#parallel-bj-text p, #parallel-bj-text tei-p").first();
+    const parallelQuery = "?book=3&chapter=15&unit=4&parallel=deh-3-15-4&deh-source=ussani&bj-source=cardwell&parallel-ref=3.344";
+    await assertReaderLanguageSwitch(page, origin, "/deh/", parallelQuery,
+      async () => parallel.waitFor(),
+      async () => {
+        await parallel.waitFor();
+        const href = await page.locator("#parallel-return-josephus").getAttribute("href");
+        const destination = new URL(href, origin);
+        assert.equal(destination.pathname, "/fr/bellum-judaicum/");
+        assert.equal(destination.searchParams.get("niese"), "344");
+      });
 
     await otherReaders(page, origin);
     await searchChecks(page, origin);
@@ -328,7 +347,7 @@ async function main() {
     const layouts = [
       {path: "/"},
       {path: "/deh/?book=1&pollard=112&facsimiles=1&french=millet1556", ready: "#latin .pollard-text"},
-      {path: "/search/?work=bellum-latin-cardwell&book=bellum-latin-cardwell%3A1", ready: "#results article"},
+      {path: "/search/?q=%22sacerdos+ex+Hierosolymis%22&work=bellum-latin-cardwell&book=bellum-latin-cardwell%3A1", ready: "#results article"},
       {path: "/manuscripts/", ready: "#ljm-manuscripts tbody"},
       {path: "/texts/latin-bellum-judaicum/comparison/", ready: "#comparison .section"},
     ];
