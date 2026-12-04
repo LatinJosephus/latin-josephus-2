@@ -18,7 +18,7 @@
   }
 
   function editorial(collection, value) {
-    const translations = window.ljReaderNotesFr?.[collection];
+    const translations = collection === "search" ? window.ljSearchUiFr : window.ljReaderNotesFr?.[collection];
     return lang === "fr" && translations && Object.hasOwn(translations, value) ? translations[value] : value;
   }
 

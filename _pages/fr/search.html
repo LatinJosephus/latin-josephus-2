@@ -1,0 +1,15 @@
+---
+layout: default
+title: Recherche
+description: >-
+  Rechercher des mots ou des expressions dans les éditions latines, les traductions
+  et les annotations manuscrites. Interroger le corpus et télécharger des concordances.
+permalink: /fr/search/
+translation_of: /search/
+lang: fr
+nav: false
+---
+<link id="search-styles" rel="stylesheet" href="{{ '/assets/search/styles.css' | relative_url }}">
+{% assign search_reader_base = '/' | relative_url %}
+{% include search-interface.html reader_base=search_reader_base %}
+<script type="module" src="{{ '/assets/search/launch-v1.mjs' | relative_url }}"></script>

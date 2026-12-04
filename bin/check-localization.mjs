@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { spawnSync } from "node:child_process";
+import { planBrowserRelease } from "./search/browser-release.mjs";
 
 const root = process.cwd();
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
@@ -109,6 +110,13 @@ for (const file of files("assets/xml/antiquities/niese")) {
   }
 }
 
+const searchRelease = planBrowserRelease(root, {catalogBytes: fs.readFileSync(path.join(root, "assets/search/catalog.json"))});
+for (const name of [searchRelease.descriptor.entry, "browser-release.json"]) {
+  assert.deepEqual(fs.readFileSync(path.join(root, "assets/search", name)), searchRelease.contents.get(name),
+    "The search interface browser release is stale: " + name);
+}
+assert.equal(read("assets/search/app.mjs"), read("bin/search/app.mjs"), "Search runtime differs from its source");
+
 const french = pages.filter(page => page.language === "fr");
 const englishRoutes = new Set(pages.filter(page => !page.language || page.language === "en").map(page => page.route));
 const translations = new Set();
@@ -118,7 +126,7 @@ for (const page of french) {
   assert(!translations.has(page.translationOf), "Duplicate translation: " + page.translationOf);
   translations.add(page.translationOf);
 }
-for (const route of ["/", "/deh/", "/antiquities/", "/bellum-judaicum/", "/contra-apionem/", "/antiquities/weiss-22/"]) {
+for (const route of ["/", "/deh/", "/antiquities/", "/bellum-judaicum/", "/contra-apionem/", "/antiquities/weiss-22/", "/search/"]) {
   assert(translations.has(route), "Missing bilingual reader route: " + route);
 }
 

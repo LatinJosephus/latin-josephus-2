@@ -7,6 +7,11 @@
   "catalog": "catalog.json",
   "inputs": [
     {
+      "path": "_data/search-ui-fr.json",
+      "sha256": "670522f4dd1979517523cd425a36f32e05381e4507e99c8b6b7084a611db3d9e",
+      "bytes": 36744
+    },
+    {
       "path": "_docs/annotation-source-inventory.json",
       "sha256": "ceadd9caab6f8fa89e76d30e18ec992d5c5454f7c8d1be92b7ee3cb03bccac21",
       "bytes": 1501740
@@ -17,9 +22,19 @@
       "bytes": 157866
     },
     {
+      "path": "_includes/search-coverage-fr.html",
+      "sha256": "2973059a7a7199f792039c3a4cc67b6ffd83940a2338bb9ad1c5ea9647bde014",
+      "bytes": 11437
+    },
+    {
       "path": "_includes/search-interface.html",
-      "sha256": "1a64597d60c5df4e6b1f8f76bd25f90d1453e94cea621b46f9abead2e3015e49",
-      "bytes": 18647
+      "sha256": "0b05fd6b0f3271d819635b71f553b8ee68596308df4c178a1c16c9ceea975ab1",
+      "bytes": 18513
+    },
+    {
+      "path": "_pages/fr/search.html",
+      "sha256": "56f3cc020565dbfcee42624fdf0aa81eeb768b85f2e806794366514e8ec0c7ba",
+      "bytes": 609
     },
     {
       "path": "_pages/search.html",
@@ -960,8 +975,8 @@
     },
     {
       "path": "bin/search/app.mjs",
-      "sha256": "d780708080ed8e2027ff1aa778697617fd8698211d28d6cadd26286986424c69",
-      "bytes": 51567
+      "sha256": "54c8dad8a02e19fe0f5e2265779bd66a3ab8c48431d4daa083c9ca40656ba072",
+      "bytes": 56106
     },
     {
       "path": "bin/search/browser-release.mjs",
@@ -1085,8 +1100,8 @@
     },
     {
       "path": "bin/search/config/publication.json",
-      "sha256": "161dfd41c25315ea9096f138227bbb40a44d092739e8718c041b7519ed452865",
-      "bytes": 13056
+      "sha256": "eb13b115ae7fd182d07dd98ee370fac47d43b6cfe0ebd6ef7c50209766c8423a",
+      "bytes": 13157
     },
     {
       "path": "bin/search/deh-english-publication.mjs",
@@ -2093,7 +2108,7 @@
     "schemaVersion": 1,
     "generatedBy": "bin/search/browser-release.mjs",
     "launcher": "launch-v1.mjs",
-    "entry": "app.a77dc0352405a83a98c375560385796ac67920967c1b26ce124690fa91a6b454.mjs",
+    "entry": "app.2ee7a9ac9bcaf8c3b9d665e022057f106360a7988f503d1b6b0310b3320197fa.mjs",
     "modules": {
       "engine.mjs": {
         "path": "engine.902b3125565860767e1481f808c6db95dc71122a615f7d6ac5050bdc4d187603.mjs",
@@ -2116,9 +2131,9 @@
         "bytes": 36371
       },
       "app.mjs": {
-        "path": "app.a77dc0352405a83a98c375560385796ac67920967c1b26ce124690fa91a6b454.mjs",
-        "sha256": "a77dc0352405a83a98c375560385796ac67920967c1b26ce124690fa91a6b454",
-        "bytes": 51957
+        "path": "app.2ee7a9ac9bcaf8c3b9d665e022057f106360a7988f503d1b6b0310b3320197fa.mjs",
+        "sha256": "2ee7a9ac9bcaf8c3b9d665e022057f106360a7988f503d1b6b0310b3320197fa",
+        "bytes": 56496
       }
     },
     "catalog": {
@@ -2148,26 +2163,26 @@
       "generated": true
     },
     {
-      "path": "app.a77dc0352405a83a98c375560385796ac67920967c1b26ce124690fa91a6b454.mjs",
+      "path": "app.2ee7a9ac9bcaf8c3b9d665e022057f106360a7988f503d1b6b0310b3320197fa.mjs",
       "source": "bin/search/app.mjs",
-      "sourceSHA256": "d780708080ed8e2027ff1aa778697617fd8698211d28d6cadd26286986424c69",
-      "sha256": "a77dc0352405a83a98c375560385796ac67920967c1b26ce124690fa91a6b454",
-      "bytes": 51957,
+      "sourceSHA256": "54c8dad8a02e19fe0f5e2265779bd66a3ab8c48431d4daa083c9ca40656ba072",
+      "sha256": "2ee7a9ac9bcaf8c3b9d665e022057f106360a7988f503d1b6b0310b3320197fa",
+      "bytes": 56496,
       "role": "browser-module",
       "generated": true
     },
     {
       "path": "app.mjs",
       "source": "bin/search/app.mjs",
-      "sha256": "d780708080ed8e2027ff1aa778697617fd8698211d28d6cadd26286986424c69",
-      "bytes": 51567,
+      "sha256": "54c8dad8a02e19fe0f5e2265779bd66a3ab8c48431d4daa083c9ca40656ba072",
+      "bytes": 56106,
       "role": "runtime"
     },
     {
       "path": "browser-release.json",
       "source": "bin/search/browser-release.mjs",
       "sourceSHA256": "86491012a1f69126a6081167b55443521f7b430ac8a3f5a81af95de2c36b73b9",
-      "sha256": "00913d065f9ac90b404854d53ad78871f9240698e7c333994d45622d8e3e1238",
+      "sha256": "e8bc0d1469ee5540a90b23b196b4d4aa270efbf1e47b8c4df5803160f392af27",
       "bytes": 1994,
       "role": "browser-release",
       "generated": true

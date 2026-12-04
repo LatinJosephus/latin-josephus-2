@@ -1,77 +1,82 @@
-<main id="lj-search" lang="en" data-reader-base="{{ include.reader_base }}">
+{%- assign lj_lang = page.lang | default: 'en' -%}
+{%- assign lj = site.data.i18n[lj_lang] -%}
+<main id="lj-search" lang="{{ lj_lang }}" data-reader-base="{{ include.reader_base }}">
   <section class="intro" aria-labelledby="search-title">
-    <p class="eyebrow">Texts and manuscript annotations</p>
-    <h1 id="search-title">Search the Latin Josephus</h1>
+    <p class="eyebrow">{{ lj.search_eyebrow }}</p>
+    <h1 id="search-title">{{ lj.search_heading }}</h1>
     <p class="subtitle" id="collection-description" hidden></p>
-    <p class="coverage" id="coverage">Loading the text catalogue…</p>
+    <p class="coverage" id="coverage">{{ lj.search_loading_catalog }}</p>
   </section>
-  <section class="search-panel" aria-label="Search controls">
+  <section class="search-panel" aria-label="{{ lj.search_controls }}">
     <form id="search-form" role="search" novalidate>
       <div class="content-option">
-        <label for="content">Search in</label>
-        <select id="content" name="content"><option value="texts">Main texts</option><option value="annotations">Manuscript annotations</option></select>
+        <label for="content">{{ lj.search_in }}</label>
+        <select id="content" name="content"><option value="texts">{{ lj.search_main_texts }}</option><option value="annotations">{{ lj.ui_annotations }}</option></select>
       </div>
-      <label class="query-label" for="query">Words, exact phrases, or a Boolean expression</label>
+      <label class="query-label" for="query">{{ lj.search_query_label }}</label>
       <div class="search-row">
         <input type="search" id="query" name="q" autocomplete="off" spellcheck="false" maxlength="2000" placeholder='"sacerdos ex Hierosolymis"' aria-describedby="query-hint" required>
-        <button class="primary" id="search-button" type="submit" disabled>Search</button>
+        <button class="primary" id="search-button" type="submit" disabled>{{ lj.search_button }}</button>
       </div>
-      <p class="hint" id="query-hint">Put exact phrases in quotation marks. Use <code>AND</code>, <code>OR</code>, <code>NOT</code>, parentheses, and <code>*</code>.</p>
+      <p class="hint" id="query-hint">{{ lj.search_hint }}</p>
       <div class="options-row">
         <div class="work-option">
-          <label for="work">Work and edition</label>
-          <select id="work" name="work" disabled><option value="bellum-latin-cardwell">Bellum · Cardwell Latin</option></select>
+          <label for="work">{{ lj.search_work_and_edition }}</label>
+          <select id="work" name="work" disabled><option value="bellum-latin-cardwell">{{ lj.search_default_edition }}</option></select>
         </div>
         <div class="book-option">
-          <label for="book">Books to search</label>
-          <select id="book" name="book" disabled><option value="all">All books in this work</option></select>
+          <label for="book">{{ lj.search_books }}</label>
+          <select id="book" name="book" disabled><option value="all">{{ lj.search_all_work_books }}</option></select>
         </div>
         <div class="scope-option">
-          <label for="scope">Search scope</label>
+          <label for="scope">{{ lj.search_scope }}</label>
           <select id="scope" name="scope" aria-describedby="scope-hint">
-            <option value="section">Within each Niese section</option>
-            <option value="book">Within each whole book</option>
+            <option value="section">{{ lj.search_niese_scope }}</option>
+            <option value="book">{{ lj.search_whole_book }}</option>
           </select>
         </div>
         <div id="manuscript-control" class="work-option" hidden>
-          <label for="manuscript">Manuscript</label>
-          <select id="manuscript" name="manuscript" disabled><option value="all">All manuscripts</option></select>
+          <label for="manuscript">{{ lj.search_manuscript }}</label>
+          <select id="manuscript" name="manuscript" disabled><option value="all">{{ lj.search_all_manuscripts }}</option></select>
         </div>
-        <label class="checkbox-option" for="fold"><input type="checkbox" id="fold" name="fold"><span>Treat <b>u/v</b> and <b>i/j</b> as equivalent (Latin only)</span></label>
+        <label class="checkbox-option" for="fold"><input type="checkbox" id="fold" name="fold"><span>{{ lj.search_fold }}</span></label>
       </div>
-      <p class="scope-hint" id="scope-hint">All parts of the expression must match within the same Niese section. Choose whole-book scope to include phrases that cross section boundaries.</p>
+      <p class="scope-hint" id="scope-hint">{{ lj.search_initial_scope }}</p>
     </form>
-    <div class="examples" aria-label="Example searches">
-      <span>Try:</span>
-      <button type="button" class="example" data-query='"sacerdos ex Hierosolymis"' data-work="bellum-latin-cardwell" data-scope="section">An exact phrase</button>
-      <button type="button" class="example" data-query="(Theodor* OR Zenon*) AND (Alexander OR Herod*)" data-work="bellum-latin-cardwell" data-scope="section">Boolean + wildcards</button>
-      <button type="button" class="example" data-query='"habebantur At Theodorus"' data-work="bellum-latin-cardwell" data-book="bellum-latin-cardwell:1" data-scope="book">A phrase across I.86–87</button>
-      <button type="button" class="example" data-query='"neque cuiquam alii servire nisi Deo"' data-work="bellum-latin-cardwell" data-scope="section">A phrase in Book VII</button>
-      <button type="button" class="example" data-query="Cenedaei" data-work="deh-latin-ussani" data-scope="section">Cenedaei in De excidio</button>
-      <button type="button" class="example" data-query='"In principio creauit deus"' data-work="antiquities-latin-bamberg78" data-scope="section">An Antiquities phrase</button>
-      <button type="button" class="example" data-query='"In the beginning God created"' data-work="antiquities-english-whiston" data-scope="section">A Whiston English phrase</button>
-      <button type="button" class="example" data-query='"the brother of Jesus"' data-work="antiquities-english-whiston" data-book="antiquities-english-whiston:20" data-scope="section">Whiston Book XX</button>
-      <button type="button" class="example" data-query='"a voice from the east"' data-work="bellum-english-whiston" data-book="bellum-english-whiston:6" data-scope="section">Whiston Bellum VI</button>
-      <button type="button" class="example" data-query='"only twenty two books"' data-work="contra-apionem-english-whiston" data-book="contra-apionem-english-whiston:1" data-scope="section">Whiston Contra Apionem</button>
-      <button type="button" class="example" data-query='"a rose among thorns"' data-work="deh-english-pollard" data-book="deh-english-pollard:1" data-scope="section">De excidio in English</button>
+    <div class="examples" aria-label="{{ lj.search_examples }}">
+      <span>{{ lj.search_try }}</span>
+      <button type="button" class="example" data-query='"sacerdos ex Hierosolymis"' data-work="bellum-latin-cardwell" data-scope="section">{{ lj.search_example_exact }}</button>
+      <button type="button" class="example" data-query="(Theodor* OR Zenon*) AND (Alexander OR Herod*)" data-work="bellum-latin-cardwell" data-scope="section">{{ lj.search_example_boolean }}</button>
+      <button type="button" class="example" data-query='"habebantur At Theodorus"' data-work="bellum-latin-cardwell" data-book="bellum-latin-cardwell:1" data-scope="book">{{ lj.search_example_across }}</button>
+      <button type="button" class="example" data-query='"neque cuiquam alii servire nisi Deo"' data-work="bellum-latin-cardwell" data-scope="section">{{ lj.search_example_book_seven }}</button>
+      <button type="button" class="example" data-query="Cenedaei" data-work="deh-latin-ussani" data-scope="section">{{ lj.search_example_deh }}</button>
+      <button type="button" class="example" data-query='"In principio creauit deus"' data-work="antiquities-latin-bamberg78" data-scope="section">{{ lj.search_example_aj }}</button>
+      <button type="button" class="example" data-query='"In the beginning God created"' data-work="antiquities-english-whiston" data-scope="section">{{ lj.search_example_whiston_phrase }}</button>
+      <button type="button" class="example" data-query='"the brother of Jesus"' data-work="antiquities-english-whiston" data-book="antiquities-english-whiston:20" data-scope="section">{{ lj.search_example_whiston_xx }}</button>
+      <button type="button" class="example" data-query='"a voice from the east"' data-work="bellum-english-whiston" data-book="bellum-english-whiston:6" data-scope="section">{{ lj.search_example_whiston_bj }}</button>
+      <button type="button" class="example" data-query='"only twenty two books"' data-work="contra-apionem-english-whiston" data-book="contra-apionem-english-whiston:1" data-scope="section">{{ lj.search_example_whiston_ca }}</button>
+      <button type="button" class="example" data-query='"a rose among thorns"' data-work="deh-english-pollard" data-book="deh-english-pollard:1" data-scope="section">{{ lj.search_example_pollard }}</button>
     </div>
     <div class="search-help">
-      <a class="editions-link" href="{{ '/texts/' | relative_url }}">Editions and translations</a>
+      <a class="editions-link" href="{% include local-url.html path='/texts/' %}">{{ lj.search_editions }}</a>
       <details class="syntax-guide">
-        <summary>Search syntax and what is included</summary>
+        <summary>{{ lj.search_guide_title }}</summary>
         <div class="guide-grid">
           <div>
-            <h2>Search syntax</h2>
+            <h2>{{ lj.search_syntax }}</h2>
             <dl>
-              <dt><code>bellum</code></dt><dd>A complete word, ignoring capitalization. <code>æ</code> and <code>ae</code> match either spelling.</dd>
-              <dt><code>bell*</code>, <code>*que</code>, <code>*bell*</code></dt><dd>Zero or more characters within a word, at any position.</dd>
-              <dt><code>"sacerdos ex Hierosolymis"</code></dt><dd>Consecutive words in that order. Punctuation, capitalization and ordinary whitespace are ignored.</dd>
-              <dt><code>"sacerd* ex Hierosolym*"</code></dt><dd>Wildcards can also appear within a quoted phrase.</dd>
-              <dt><code>A AND B</code> · <code>A OR B</code> · <code>A AND NOT B</code></dt><dd>Combine or exclude matches. Spaces between unquoted terms mean <code>AND</code>.</dd>
-              <dt><code>(A OR B) AND C</code></dt><dd>Parentheses control grouping. Otherwise the order is <code>NOT</code>, then <code>AND</code>, then <code>OR</code>. Use uppercase operators.</dd>
+              <dt><code>bellum</code></dt><dd>{{ lj.search_syntax_word }}</dd>
+              <dt><code>bell*</code>, <code>*que</code>, <code>*bell*</code></dt><dd>{{ lj.search_syntax_wildcard }}</dd>
+              <dt><code>"sacerdos ex Hierosolymis"</code></dt><dd>{{ lj.search_syntax_phrase }}</dd>
+              <dt><code>"sacerd* ex Hierosolym*"</code></dt><dd>{{ lj.search_syntax_phrase_wildcard }}</dd>
+              <dt><code>A AND B</code> · <code>A OR B</code> · <code>A AND NOT B</code></dt><dd>{{ lj.search_syntax_boolean }}</dd>
+              <dt><code>(A OR B) AND C</code></dt><dd>{{ lj.search_syntax_group }}</dd>
             </dl>
           </div>
           <div>
+          {% if lj_lang == 'fr' %}
+            {% include search-coverage-fr.html %}
+          {% else %}
             <h2>Text and scope</h2>
           <p><b>Froben (1524), Latin <i>Bellum Judaicum</i>:</b> the Prologue and all seven reader books are searchable by the accepted Niese sections. Book filters follow Cardwell/Niese; Froben’s printed books and divisions are recorded separately. Explicit broken words join across lines and pages. Source spelling is retained, and the Latin spelling-equivalence option applies. Links open the Froben witness. Headings and printed marginalia are outside main-text search.</p>
             <p><b>Lauro 1544 Italian <i>De excidio</i>:</b> all five books and the translated Prologue use the accepted corrected-199 diplomatic display and provisional DEH correspondence. Each physical Italian span counts once in source order. Italian folios and canonical correspondences have distinct CSV metadata. Long <b>ſ</b> matches <b>s</b>; only explicit <b>¬</b> continuations join. Accents, <b>ß</b>, u/v and i/j remain literal. Apostrophes and genuine hyphens separate words. The accepted <b>appreſtoſ[ſi]</b> can match <code>apprestossi</code>; brackets and the editorial-supply qualification remain in results and exports. Supplies are not certified as printed letters. Headings, running headers, marginalia, notes, signatures and other non-running matter remain separate. Exact phrases stop at Prologue and book boundaries; they never concatenate separate canonical targets or witnesses.</p>
@@ -91,6 +96,7 @@
             <p><b>Pollard English <i>De excidio</i>, version 1.1:</b> the Prologue and all five books retain their accepted English wording, spelling and punctuation. Citations follow the reader’s book, chapter and paragraph divisions, with <b>Prol.</b> for the Prologue. Headings, printed citation labels, release notes and translation-comparison annotations are excluded. Whole-book phrases may cross adjacent paragraphs and chapters, but never pass from the Prologue into the Book I narrative or between books. Citations open the corresponding English passage with Pollard v1.1 selected. English and Latin are searched as separate editions.</p>
             <p><b>Counts:</b> a single word, wildcard or quoted phrase has an occurrence count as well as a count of matching citation units or books. Boolean queries count matching units or books; concordance rows show their positive matches and are not word frequencies. A citation unit or book can satisfy a negative condition without a word to highlight.</p>
             <p><b>Download all results:</b> the CSV includes every concordance row and the citations of any matching sections or books without positive matches, regardless of which view or page is displayed. It records the completed query, its settings, the edition and links to the reader. Changes typed into the search box take effect after you press Search.</p>
+          {% endif %}
           </div>
         </div>
       </details>
@@ -99,24 +105,24 @@
   <div id="error" class="error" role="alert" hidden></div>
   <section id="results-region" aria-labelledby="results-heading" aria-busy="true">
     <div class="results-heading-row">
-      <div><h2 id="results-heading">Search results</h2><p id="status" role="status" aria-live="polite">Preparing the search…</p></div>
-      <button type="button" class="secondary" id="copy-link" disabled>Copy search link</button>
+      <div><h2 id="results-heading">{{ lj.search_results }}</h2><p id="status" role="status" aria-live="polite">{{ lj.search_preparing }}</p></div>
+      <button type="button" class="secondary" id="copy-link" disabled>{{ lj.search_copy }}</button>
     </div>
     <div class="results-toolbar">
-      <div class="view-switch" role="group" aria-label="Result view">
-        <button type="button" class="view-button" id="view-passages" aria-controls="results" aria-pressed="true" disabled>Passages</button>
-        <button type="button" class="view-button" id="view-concordance" aria-controls="results" aria-pressed="false" disabled>Concordance</button>
+      <div class="view-switch" role="group" aria-label="{{ lj.search_view }}">
+        <button type="button" class="view-button" id="view-passages" aria-controls="results" aria-pressed="true" disabled>{{ lj.search_passages }}</button>
+        <button type="button" class="view-button" id="view-concordance" aria-controls="results" aria-pressed="false" disabled>{{ lj.search_concordance }}</button>
       </div>
-      <button type="button" class="secondary" id="download-results" disabled>Download all results (CSV)</button>
+      <button type="button" class="secondary" id="download-results" disabled>{{ lj.search_download }}</button>
     </div>
     <p class="result-query" id="result-query" hidden></p>
     <p class="download-status" id="download-status" role="status" aria-live="polite"></p>
     <p class="result-context" id="result-context" hidden></p>
     <div id="results"></div>
-    <button type="button" id="load-more" class="secondary load-more" hidden>Show more results</button>
-    <noscript><p class="error">JavaScript is needed to search. You can still <a href="{{ include.reader_base }}bellum-judaicum/?book=1">read the seven books on Latin Josephus</a>.</p></noscript>
+    <button type="button" id="load-more" class="secondary load-more" hidden>{{ lj.search_more }}</button>
+    <noscript><p class="error">{{ lj.search_no_js }} {{ lj.search_no_js_link }} <a href="{% include local-url.html path='/bellum-judaicum/?book=1' %}">{{ lj.search_read_bellum }}</a>.</p></noscript>
   </section>
   <footer class="search-footer">
-    <p>Searches run in your browser. Quotations and highlights use the selected edition’s main text, with links back to the reader.</p>
+    <p>{{ lj.search_footer }}</p>
   </footer>
 </main>
