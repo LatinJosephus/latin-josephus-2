@@ -18,6 +18,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+      - name: Install the Jekyll image library dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick libmagickwand-dev pkg-config
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
@@ -31,6 +35,8 @@ jobs:
         env:
           LJ_BASELINE: f89d8e6edb6148cc8bfe4ce5f8c9db78c46ce108
         run: node bin/check-localization.mjs
+      - name: Run reader and search regressions
+        run: node --test bin/deh-parallels-links.test.mjs bin/millet1556-qa.test.mjs bin/annotations/deh-annotations.test.cjs bin/search/tests/engine.test.mjs bin/search/tests/concordance.test.mjs
       - name: Build the site locally on the runner
         env:
           JEKYLL_ENV: production
