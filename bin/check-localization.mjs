@@ -110,6 +110,13 @@ for (const file of files("assets/xml/antiquities/niese")) {
   }
 }
 
+const searchMessages = JSON.parse(read("_data/search-ui-fr.json"));
+assert.equal(new Map(searchMessages).size, searchMessages.length, "Duplicate search translations");
+for (const [english, french] of searchMessages) {
+  const names = text => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
+  assert(french.trim(), "Missing French search message: " + english);
+  assert.deepEqual(names(english), names(french), "Different search placeholders: " + english);
+}
 const searchRelease = planBrowserRelease(root, {catalogBytes: fs.readFileSync(path.join(root, "assets/search/catalog.json"))});
 for (const name of [searchRelease.descriptor.entry, "browser-release.json"]) {
   assert.deepEqual(fs.readFileSync(path.join(root, "assets/search", name)), searchRelease.contents.get(name),

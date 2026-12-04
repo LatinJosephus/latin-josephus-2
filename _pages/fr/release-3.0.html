@@ -1,0 +1,162 @@
+---
+layout: default
+permalink: /fr/releases/3.0/
+translation_of: /releases/3.0/
+lang: fr
+nav: false
+title: "Le projet Latin Josephus 3.0"
+description: "Des textes, des traductions et de nouveaux outils pour étudier Josèphe et sa réception dans l’Occident latin médiéval."
+release_date: "2026-11-09"
+author: "Richard Matthew Pollard"
+og_image: "/assets/img/releases/3.0/LatinJosephus_v3_01_Parallel_Texts.png"
+og_image_alt: "Le latin de Cardwell, l’anglais de Lodge et le grec de Niese présentent en trois colonnes l’avancée romaine sur Massada dans la Guerre des Juifs VII.252."
+---
+
+<main class="lj-release" id="release-content" tabindex="-1">
+  <article aria-labelledby="release-title">
+    <header class="lj-release__header lj-release__copy">
+      <h1 id="release-title">Le projet Latin Josephus 3.0</h1>
+      <p class="lj-release__subtitle">Textes, traductions et nouveaux outils pour étudier Josèphe et sa réception dans l’Occident latin médiéval</p>
+      <p class="lj-release__date"><time datetime="{{ page.release_date }}">9 novembre 2026</time></p>
+    </header>
+
+    <div class="lj-release__copy lj-release__introduction">
+      <p>Le <strong>projet Latin Josephus</strong> présente la version 3.0 de sa plateforme de recherche, accessible librement sur <a href="{% include local-url.html path='/' %}">latinjosephus.org</a>.</p>
+      <p>Pendant plus de mille ans, les écrits de l’historien juif Flavius Josèphe, qui vécut au Ier siècle, comptèrent parmi les ouvrages historiques les plus lus dans l’Occident latin. Les lecteurs médiévaux découvraient son récit de l’histoire juive et de la destruction de Jérusalem dans des traductions et adaptations latines de l’Antiquité tardive. Ils les ont copiées, annotées et citées, et leur ont parfois attribué des auteurs différents de ceux que nous leur reconnaissons aujourd’hui.</p>
+      <p>Le projet Latin Josephus rend ces textes accessibles et donne les moyens d’étudier leur transmission, leur interprétation et leurs rapports avec les originaux grecs.</p>
+      <p><strong>La version 3.0 élargit et refond le projet</strong>, lancé en 2013. Elle réunit quatre œuvres majeures, plusieurs traditions textuelles, des traductions anciennes et modernes et une nouvelle interface de recherche dans l’ensemble du corpus.</p>
+    </div>
+
+    {% include release-video.html %}
+
+    <section class="lj-release__section" aria-labelledby="four-works-multiple-traditions">
+      <div class="lj-release__copy">
+        <h2 id="four-works-multiple-traditions">Quatre œuvres, plusieurs traditions</h2>
+        <p>Le projet donne accès aux principales œuvres par lesquelles Josèphe a été connu dans le Moyen Âge latin.</p>
+        <ul>
+          <li><strong><em lang="la">Antiquitates Judaicae</em> (Antiquités judaïques)</strong>, en vingt livres, traduites en latin au VIe siècle dans l’entourage savant de Cassiodore.</li>
+          <li><strong><em lang="la">Bellum Judaicum</em> (Guerre des Juifs)</strong>, en sept livres, dans une traduction latine de l’Antiquité tardive du récit de la révolte des Juifs contre Rome.</li>
+          <li><strong><em lang="la">Contra Apionem</em> (Contre Apion)</strong>, en deux livres, un témoin important de l’historiographie et de l’apologétique juives antiques.</li>
+          <li><strong><em lang="la">De excidio Hierosolymitano</em></strong>, en cinq livres, un remaniement chrétien de la <em>Guerre des Juifs</em> composé dans l’Antiquité tardive et transmis sous les noms de Josèphe, puis d’Hégésippe.</li>
+        </ul>
+        <p>Le texte grec et les traductions anglaises, lorsqu’ils sont disponibles, accompagnent le latin et permettent de passer d’une version à l’autre des mêmes récits historiques.</p>
+        <p>Les versions anglaises comprennent les traductions de William Whiston, la <em>Guerre des Juifs</em> de Thomas Lodge (1602) et une nouvelle traduction du <em lang="la">De excidio Hierosolymitano</em>, produite à l’aide de l’intelligence artificielle sous la direction de Richard Matthew Pollard. Le <em lang="la">De excidio</em> se lit aussi dans les traductions italienne de Pietro Lauro (1544) et française de Jean Millet (1556).</p>
+      </div>
+      <figure class="lj-release__figure" id="parallel-texts" aria-labelledby="parallel-texts-caption">
+        <img src="{{ '/assets/img/releases/3.0/LatinJosephus_v3_01_Parallel_Texts-1600.webp' | relative_url }}"
+          srcset="{{ '/assets/img/releases/3.0/LatinJosephus_v3_01_Parallel_Texts-800.webp' | relative_url }} 800w, {{ '/assets/img/releases/3.0/LatinJosephus_v3_01_Parallel_Texts-1600.webp' | relative_url }} 1600w"
+          sizes="(min-width: 66rem) 62rem, calc(100vw - 2rem)"
+          width="1600" height="900" loading="lazy" decoding="async"
+          data-zoomable data-zoom-src="{{ '/assets/img/releases/3.0/LatinJosephus_v3_01_Parallel_Texts.png' | relative_url }}"
+          alt="{{ page.og_image_alt | escape }}">
+        <figcaption class="lj-release__caption">
+          <p id="parallel-texts-caption">Le récit de l’avancée sur Massada dans le texte grec de Niese, l’édition Cardwell de la traduction latine de l’Antiquité tardive et la traduction anglaise de Lodge.</p>
+          <div class="lj-release__figure-links">
+            <a href="{% include local-url.html path='/bellum-judaicum/' %}?book=7&amp;niese=252&amp;english=lodge1602">Lire le récit de Massada</a>
+            <a href="{{ '/assets/img/releases/3.0/LatinJosephus_v3_01_Parallel_Texts.png' | relative_url }}">Image des textes en regard, pleine taille</a>
+          </div>
+          <details class="lj-release__description">
+            <summary>Description de l’image</summary>
+            <p>L’en-tête du lecteur indique le livre 07 et la section 252 de Niese. Chaque colonne commence par le même numéro entre crochets. Le passage présente l’expédition de Flavius Silva, successeur de Bassus. Une note de datation de l’édition de Lodge (1602) apparaît entre parenthèses et en italiques. Un lien sous le latin indique sept annotations manuscrites.</p>
+          </details>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="lj-release__section" aria-labelledby="reading-and-comparing-the-texts">
+      <div class="lj-release__copy">
+        <h2 id="reading-and-comparing-the-texts">Lire et comparer les textes</h2>
+        <p>Le projet vise notamment à mettre les textes latins de Josèphe à la disposition des chercheurs pour des études comparatives.</p>
+        <p>Le lecteur permet de naviguer par division traditionnelle, de comparer les versions et de suivre les correspondances entre passages.</p>
+        <p>Le projet s’attache particulièrement aux rapports entre le <em lang="la">Bellum Judaicum</em> et le <em lang="la">De excidio Hierosolymitano</em>. Ce dernier puise largement chez Josèphe et remanie la langue, la structure et l’interprétation de son récit.</p>
+        <p>La plateforme propose aussi un commentaire du <em lang="la">De excidio</em> qui s’appuie sur plus de quatre siècles de travaux.</p>
+      </div>
+      <figure class="lj-release__figure" id="de-excidio-parallels" aria-labelledby="de-excidio-parallels-caption">
+        <img src="{{ '/assets/img/releases/3.0/LatinJosephus_v3_03_De_Excidio_Parallels-1600.webp' | relative_url }}"
+          srcset="{{ '/assets/img/releases/3.0/LatinJosephus_v3_03_De_Excidio_Parallels-800.webp' | relative_url }} 800w, {{ '/assets/img/releases/3.0/LatinJosephus_v3_03_De_Excidio_Parallels-1600.webp' | relative_url }} 1600w"
+          sizes="(min-width: 66rem) 62rem, calc(100vw - 2rem)"
+          width="1600" height="900" loading="lazy" decoding="async"
+          data-zoomable data-zoom-src="{{ '/assets/img/releases/3.0/LatinJosephus_v3_03_De_Excidio_Parallels.png' | relative_url }}"
+          alt="Le De excidio V.42.3 traduit par Pollard en regard de la Guerre des Juifs VI.239 traduite par Whiston, avec un lien vers Josèphe.">
+        <figcaption class="lj-release__caption">
+          <p id="de-excidio-parallels-caption">Le <em lang="la">De excidio</em> remanie les arguments des commandants romains en faveur de la destruction du Temple de Jérusalem. On les lit ici en regard du passage correspondant de la <em>Guerre des Juifs</em>.</p>
+          <div class="lj-release__figure-links">
+            <a href="{% include local-url.html path='/deh/' %}?book=5&amp;chapter=42&amp;unit=3&amp;parallel=deh-5-42-3&amp;deh-source=pollard&amp;bj-source=whiston">Comparer les récits de la destruction du Temple</a>
+            <a href="{{ '/assets/img/releases/3.0/LatinJosephus_v3_03_De_Excidio_Parallels.png' | relative_url }}">Image du parallèle du Temple, pleine taille</a>
+          </div>
+          <details class="lj-release__description">
+            <summary>Description de l’image</summary>
+            <p>Les sélecteurs indiquent la traduction anglaise du <em lang="la">De excidio</em> par Pollard (v1.2) à gauche et celle du <em lang="la">Bellum Judaicum</em> par Whiston à droite. Josèphe rapporte l’argument selon lequel épargner le Temple favoriserait la révolte. L’adaptation tardo-antique accentue la présentation des défenseurs par les commandants et emploie l’image du déracinement de la révolte. Le volet de droite renvoie à la section VI.239 de Niese.</p>
+          </details>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="lj-release__section" aria-labelledby="a-new-cross-corpus-search">
+      <div class="lj-release__copy">
+        <h2 id="a-new-cross-corpus-search">Une nouvelle recherche dans l’ensemble du corpus</h2>
+        <p>La version 3.0 élargit la recherche. Le vocabulaire, les passages et les thèmes récurrents peuvent être étudiés dans les textes latins, anglais, français et italiens ainsi que dans les annotations médiévales.</p>
+        <p>L’interface accepte les opérateurs booléens (<code>AND</code>, <code>OR</code>, <code>NOT</code>), les expressions exactes et les caractères génériques. Elle peut aussi traiter comme équivalentes certaines graphies latines, dont <em>u/v</em> et <em>i/j</em>.</p>
+        <p>On peut limiter les résultats à une œuvre ou à un livre, examiner leur contexte et partager la recherche par un lien permanent.</p>
+        <p>Ces outils permettent d’étudier la réception latine de Josèphe, de suivre le vocabulaire et les rapports entre les récits, et de comparer la langue des traductions et des adaptations.</p>
+      </div>
+      <figure class="lj-release__figure" id="cross-corpus-search" aria-labelledby="cross-corpus-search-caption">
+        <img src="{{ '/assets/img/releases/3.0/LatinJosephus_v3_02_Cross_Corpus_Search-1600.webp' | relative_url }}"
+          srcset="{{ '/assets/img/releases/3.0/LatinJosephus_v3_02_Cross_Corpus_Search-800.webp' | relative_url }} 800w, {{ '/assets/img/releases/3.0/LatinJosephus_v3_02_Cross_Corpus_Search-1600.webp' | relative_url }} 1600w"
+          sizes="(min-width: 66rem) 62rem, calc(100vw - 2rem)"
+          width="1600" height="900" loading="lazy" decoding="async"
+          data-zoomable data-zoom-src="{{ '/assets/img/releases/3.0/LatinJosephus_v3_02_Cross_Corpus_Search.png' | relative_url }}"
+          alt="Cinq lignes de concordance pour « holy of holies » dans les Antiquités, la Guerre des Juifs et le De excidio, avec les références et les éditions.">
+        <figcaption class="lj-release__caption">
+          <p id="cross-corpus-search-caption">La recherche de l’expression exacte <span lang="en">« holy of holies »</span> donne cinq lignes de concordance dans les <em>Antiquités</em>, la <em>Guerre des Juifs</em> et le <em lang="la">De excidio Hierosolymitano</em>.</p>
+          <div class="lj-release__figure-links">
+            <a href="{% include local-url.html path='/search/' %}?q=%22holy+of+holies%22&amp;work=all&amp;book=all&amp;view=concordance">Ouvrir la recherche « holy of holies »</a>
+            <a href="{{ '/assets/img/releases/3.0/LatinJosephus_v3_02_Cross_Corpus_Search.png' | relative_url }}">Image des résultats, pleine taille</a>
+          </div>
+          <details class="lj-release__description">
+            <summary>Description de l’image</summary>
+            <p>La concordance place l’expression recherchée entre de courts extraits. Chaque ligne indique la traduction et la référence, qui ouvre le passage. De haut en bas figurent les <em>Antiquités</em> III.125 chez Whiston, la <em>Guerre des Juifs</em> V.219 chez Whiston et chez Lodge, puis le <em lang="la">De excidio</em> I.31.3 et V.9.4 chez Pollard. Les deux lignes de la <em>Guerre des Juifs</em> permettent de comparer les traductions de la même section.</p>
+          </details>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="lj-release__section" aria-labelledby="medieval-readers-and-their-annotations">
+      <div class="lj-release__copy">
+        <h2 id="medieval-readers-and-their-annotations">Les lecteurs médiévaux et leurs annotations</h2>
+        <p>Le projet Latin Josephus étudie aussi la manière dont ces œuvres ont été lues au Moyen Âge.</p>
+        <p>Le travail sur les manuscrits, notamment ceux des <em>Antiquités</em> latines, comprend la transcription d’annotations du haut Moyen Âge. Elles montrent comment les lecteurs ont choisi, interprété, corrigé et parfois contesté les informations historiques et religieuses qu’ils lisaient.</p>
+        <p>À terme, le projet entend réunir les traditions textuelles et les traces de leur lecture au Moyen Âge dans un même environnement de recherche.</p>
+      </div>
+    </section>
+
+    <section class="lj-release__section" aria-labelledby="an-evolving-scholarly-resource">
+      <div class="lj-release__copy">
+        <h2 id="an-evolving-scholarly-resource">Une ressource scientifique en évolution</h2>
+        <p>Le projet s’est développé pendant plus de dix ans grâce à des chercheurs et collaborateurs de l’Université de la Colombie-Britannique et de l’Université du Québec à Montréal.</p>
+        <p>La version 3.0 poursuit ce travail et donne une nouvelle assise technique à la préparation d’éditions, de transcriptions, de traductions et d’outils de recherche. La prochaine étape sera l’ajout de témoins manuscrits au-delà de Bamberg SB Msc. Class. 78.</p>
+        <p>Le site expose l’histoire éditoriale de chaque tradition, indique les éditions et sources utilisées et distingue les transcriptions de manuscrits des textes établis d’après des éditions imprimées.</p>
+        <p>Les corrections, suggestions et propositions de collaboration sont les bienvenues.</p>
+      </div>
+    </section>
+
+    <section class="lj-release__section" aria-labelledby="scholarly-data-archive">
+      <div class="lj-release__copy">
+        <h2 id="scholarly-data-archive">Dépôt des données scientifiques sur Zenodo</h2>
+        <p>Le jeu de données du <time datetime="2026-11-10">10 novembre 2026</time> contient l’intégralité du corpus XML de la version 3.0 et les données de recherche qui l’accompagnent.</p>
+        <p><a href="https://doi.org/10.5281/zenodo.24120761">https://doi.org/10.5281/zenodo.24120761</a> · <a href="https://github.com/LatinJosephus/latin-josephus-2/tree/v2-development">Code source du site sur GitHub</a></p>
+      </div>
+    </section>
+
+    <section class="lj-release__section" aria-labelledby="explore-the-project">
+      <div class="lj-release__copy">
+        <h2 id="explore-the-project">Découvrir le projet</h2>
+        <p><a href="{% include local-url.html path='/' %}"><strong>Visiter le projet Latin Josephus</strong></a></p>
+        <p>Consultez les textes, comparez les versions et interrogez le corpus pour étudier Josèphe en latin et ses lecteurs médiévaux.</p>
+        <footer class="lj-release__director">
+          <p><em>Direction du projet : Richard Matthew Pollard, Université du Québec à Montréal.</em></p>
+        </footer>
+      </div>
+    </section>
+  </article>
+</main>

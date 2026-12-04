@@ -1,245 +1,974 @@
-{
-  "Texts and manuscript annotations": "Textes et annotations manuscrites",
-  "Search the Latin Josephus": "Rechercher dans Latin Josephus",
-  "Loading the text catalogue…": "Chargement du catalogue des textes…",
-  "Search controls": "Options de recherche",
-  "Search in": "Rechercher dans",
-  "Main texts": "Textes principaux",
-  "Words, exact phrases, or a Boolean expression": "Mots, expressions exactes ou requête booléenne",
-  "Search": "Rechercher",
-  "Put exact phrases in quotation marks. Use <code>AND</code>, <code>OR</code>, <code>NOT</code>, parentheses, and <code>*</code>.": "Placez les expressions exactes entre guillemets droits. Utilisez <code>AND</code>, <code>OR</code>, <code>NOT</code>, les parenthèses et <code>*</code>.",
-  "Work and edition": "Œuvre et édition",
-  "Bellum · Cardwell Latin": "Guerre des Juifs · latin de Cardwell",
-  "Books to search": "Livres à interroger",
-  "All books in this work": "Tous les livres de cette œuvre",
-  "Search scope": "Portée de la recherche",
-  "Within each {unit}": "Dans chaque {unit}",
-  "Within each Niese section": "Dans chaque section de Niese",
-  "Within each whole book": "Dans chaque livre entier",
-  "Manuscript": "Manuscrit",
-  "All manuscripts": "Tous les manuscrits",
-  "Treat <b>u/v</b> and <b>i/j</b> as equivalent (Latin only)": "Traiter <b>u/v</b> et <b>i/j</b> comme équivalents (latin seulement)",
-  "All parts of the expression must match within the same Niese section. Choose whole-book scope to include phrases that cross section boundaries.": "Tous les éléments de la requête doivent correspondre dans une même section de Niese. La recherche par livre entier inclut les expressions qui chevauchent deux sections.",
-  "Example searches": "Exemples de recherche",
-  "Try:": "Exemples",
-  "An exact phrase": "Une expression exacte",
-  "Boolean + wildcards": "Opérateurs booléens et caractères génériques",
-  "A phrase across I.86–87": "Une expression à cheval sur I.86–87",
-  "A phrase in Book VII": "Une expression dans le livre VII",
-  "Cenedaei in De excidio": "Cenedaei dans le De excidio",
-  "An Antiquities phrase": "Une expression des Antiquités",
-  "A Whiston English phrase": "Une expression anglaise chez Whiston",
-  "Whiston Book XX": "Whiston, livre XX",
-  "Whiston Bellum VI": "Whiston, Guerre des Juifs VI",
-  "Whiston Contra Apionem": "Whiston, Contre Apion",
-  "De excidio in English": "De excidio en anglais",
-  "Editions and translations": "Éditions et traductions",
-  "Search syntax and what is included": "Syntaxe et contenu de la recherche",
-  "Search syntax": "Syntaxe de recherche",
-  "Search results": "Résultats de la recherche",
-  "Preparing the search…": "Préparation de la recherche…",
-  "Copy search link": "Copier le lien vers la recherche",
-  "Result view": "Affichage des résultats",
-  "Passages": "Passages",
-  "Concordance": "Concordance",
-  "Download all results (CSV)": "Télécharger tous les résultats (CSV)",
-  "Show more results": "Afficher plus de résultats",
-  "JavaScript is needed to search.": "Activez JavaScript pour effectuer une recherche.",
-  "read the seven books on Latin Josephus": "lire les sept livres sur Latin Josephus",
-  "You can still": "Vous pouvez aussi",
-  "Searches run in your browser. Quotations and highlights use the selected edition’s main text, with links back to the reader.": "La recherche s’effectue dans votre navigateur. Les citations et les surlignages proviennent du texte principal de l’édition sélectionnée. Les liens renvoient au lecteur.",
-  "A complete word, ignoring capitalization. <code>æ</code> and <code>ae</code> match either spelling.": "Un mot entier, sans distinction de casse. <code>æ</code> et <code>ae</code> trouvent les deux graphies.",
-  "Zero or more characters within a word, at any position.": "Zéro caractère ou davantage, à n’importe quel endroit du mot.",
-  "Consecutive words in that order. Punctuation, capitalization and ordinary whitespace are ignored.": "Les mots doivent se suivre dans cet ordre. La ponctuation, la casse et les espaces ordinaires sont ignorés.",
-  "Wildcards can also appear within a quoted phrase.": "Le caractère générique peut aussi figurer dans une expression entre guillemets.",
-  "Combine or exclude matches. Spaces between unquoted terms mean <code>AND</code>.": "Combinez ou excluez des résultats. Hors guillemets, une espace entre deux termes équivaut à <code>AND</code>.",
-  "Parentheses control grouping. Otherwise the order is <code>NOT</code>, then <code>AND</code>, then <code>OR</code>. Use uppercase operators.": "Les parenthèses regroupent les termes. Sans parenthèses, la priorité revient à <code>NOT</code>, puis à <code>AND</code> et à <code>OR</code>. Écrivez les opérateurs en majuscules.",
-  "All available works and editions": "Toutes les œuvres et éditions disponibles",
-  "All available books": "Tous les livres disponibles",
-  "All books": "Tous les livres",
-  "All annotated works": "Toutes les œuvres annotées",
-  "All annotation types": "Tous les types d’annotation",
-  "Unidentified manuscript": "Manuscrit non identifié",
-  "Textual annotation": "Annotation textuelle",
-  "Symbolic annotation": "Annotation symbolique",
-  "Cannot be transcribed": "Transcription impossible",
-  "Unresolved notation": "Notation non résolue",
-  "Manuscript annotations to Antiquities, Bellum Judaicum and De excidio": "Annotations manuscrites des Antiquités, de la Guerre des Juifs et du De excidio",
-  "Loading the manuscript annotations…": "Chargement des annotations manuscrites…",
-  "Annotation coverage": "Étendue de la recherche dans les annotations",
-  "Annotation searches run in your browser. Each result links to the existing annotation in the reader.": "La recherche dans les annotations s’effectue dans votre navigateur. Chaque résultat renvoie à l’annotation dans le lecteur.",
-  "All parts of the expression must match within one annotation. Phrases do not cross uncertain or untranscribed text.": "Tous les termes doivent correspondre dans une même annotation. Une expression ne peut franchir un passage incertain ou non transcrit.",
-  "Work": "Œuvre",
-  "Annotation type": "Type d’annotation",
-  "Transcription abbreviated": "Transcription abrégée",
-  "The source association has no verified textual location.": "Le rattachement de cette annotation à un passage précis reste à vérifier.",
-  "View annotation in reader": "Voir l’annotation dans le lecteur",
-  "View source book": "Ouvrir le livre",
-  "No annotations match this query and these filters.": "Aucune annotation ne correspond à la requête et aux filtres sélectionnés.",
-  "The annotation search could not be completed.": "La recherche dans les annotations n’a pas pu aboutir.",
-  "Annotation search could not be completed. Check the query and try again.": "La recherche dans les annotations n’a pas pu aboutir. Vérifiez la requête et réessayez.",
-  "Link copied": "Lien copié",
-  "Copy the address bar URL": "Copiez l’adresse affichée dans le navigateur",
-  "Preparing all results…": "Préparation de tous les résultats…",
-  "No matches": "Aucun résultat",
-  "Please check the search expression.": "Vérifiez la requête.",
-  "The search could not be completed for all selected books. Check the selections and try Search again.": "La recherche n’a pas abouti pour tous les livres sélectionnés. Vérifiez la sélection et relancez la recherche.",
-  "The search could not be completed. Please try again.": "La recherche n’a pas pu aboutir. Réessayez.",
-  "The search library did not load. Please reload this page.": "Le logiciel de recherche n’a pas pu être chargé. Rechargez la page.",
-  "The CSV could not be prepared. Please try the download again.": "Impossible de préparer le CSV. Relancez le téléchargement.",
-  "CSV prepared: no matches; search settings and source coverage are included.": "CSV préparé. Aucun résultat. Le fichier contient les réglages de recherche et l’étendue des sources.",
-  "Enter a search expression.": "Saisissez une requête.",
-  "Searching…": "Recherche en cours…",
-  "Searching": "Recherche dans",
-  "Loading": "Chargement de",
-  "Deleted text in the edition; retained in the searchable source": "Texte supprimé dans l’édition et conservé dans l’index de recherche",
-  "Text supplied by the editor": "Texte restitué par l’éditeur",
-  "Unresolved or unclear text": "Texte incertain ou de lecture non résolue",
-  "Text encoded as an addition in the source; retained in search": "Ajout encodé dans la source et conservé dans l’index",
-  "Query: ": "Requête : ",
-  " (including Proem)": " (y compris le proème)",
-  " (including Prologue)": " (y compris le prologue)",
-  " in the main texts": " dans les textes principaux",
-  "Text marked as omitted in the source.": "Texte signalé comme omis dans la source.",
-  "No separate Lodge text occurs between these Niese markers.": "La traduction de Lodge ne présente aucun passage distinct entre ces repères de Niese.",
-  "No Latin text occurs between this citation label and the next Niese marker.": "Aucun texte latin ne figure entre ce repère de citation et le repère suivant de Niese.",
-  "Choose Main texts or Manuscript annotations in the search controls. Annotation searches cover the recorded words and English editorial descriptions shown in the reader. Each note is evaluated separately: Boolean conditions and phrases never combine different annotations. Phrases stop at untranscribed or uncertain text and between the transcription and an editorial description. Manuscript, folio and hand information accompany each result; use the manuscript filter to choose a witness. The original notation remains available under Scholarly details in the reader. Textual locations retain the reader’s verified alignment-unit ranges for Antiquities and Bellum, and whole chapters or the Prologue for De excidio.": "Choisissez « Textes principaux » ou « Annotations manuscrites » dans les options. La recherche dans les annotations porte sur les mots transcrits et les descriptions éditoriales en anglais affichées dans le lecteur. Chaque annotation est interrogée séparément. Les expressions s’arrêtent aux passages non transcrits ou incertains ainsi qu’à la limite entre transcription et description éditoriale. Le résultat indique le manuscrit, le folio et la main. Le filtre par manuscrit permet de choisir un témoin. La notation d’origine reste accessible sous « Détails scientifiques » dans le lecteur. Les renvois vont aux unités d’alignement vérifiées des Antiquités et de la Guerre des Juifs, ou à un chapitre entier ou au prologue du De excidio.",
-  "Results retain the recorded manuscript spelling, folio and witness-local hand numbers. CSV downloads include every matching note, its original notation and reader link, including results beyond the visible page. Untranscribed text and explanatory gap labels add no searchable words. Category labels can be selected with the Annotation type filter.": "Les résultats gardent la graphie transcrite, le folio et les numéros de main propres à chaque témoin. Le CSV inclut toutes les annotations trouvées, au-delà de la page visible, ainsi que leur notation d’origine et leur lien vers le lecteur. Le texte non transcrit et les libellés des lacunes n’ajoutent aucun mot à l’index. Le filtre « Type d’annotation » permet de choisir une catégorie.",
-  "Latin": "Latin",
-  "English": "Anglais",
-  "French": "Français",
-  "Italian": "Italien",
-  "Greek": "Grec",
-  "Antiquities": "Antiquités",
-  "Antiquitates Judaicae": "Antiquités judaïques",
-  "Bellum Judaicum": "Guerre des Juifs",
-  "Contra Apionem": "Contre Apion",
-  "Niese section": "section de Niese",
-  "Niese sections": "sections de Niese",
-  "chapter-and-paragraph unit": "unité (chapitre et paragraphe)",
-  "chapter-and-paragraph units": "unités (chapitre et paragraphe)",
-  "printed page": "page de l’imprimé",
-  "printed pages": "pages de l’imprimé",
-  "source folio": "folio de la source",
-  "source folios": "folios de la source",
-  "citation unit": "unité de citation",
-  "citation units": "unités de citation",
-  "page": "page",
-  "pages": "pages",
-  "section": "section",
-  "sections": "sections",
-  "book": "livre",
-  "books": "livres",
-  "source spelling": "graphie de la source",
-  "Latin: u/v and i/j equivalent; other languages: original spelling": "latin avec équivalence u/v et i/j, graphie originale pour les autres langues",
-  "u/v and i/j equivalent": "équivalence u/v et i/j",
-  "case-insensitive": "sans distinction de casse",
-  "concordance view": "concordance",
-  "passage view": "passages",
-  "Across chapters": "Plusieurs chapitres",
-  "Proem": "Proème",
-  "Prologue": "Prologue",
-  "All {language} books": "Tous les livres en {language}",
-  "All {language}": "Tout en {language}",
-  "Book {number}": "Livre {number}",
-  "{count} words": "{count} mots",
-  "Read the complete {unit}": "Lire en entier · {unit}",
-  "Chapter {chapter}": "Chapitre {chapter}",
-  "Manuscript: {name}": "Manuscrit : {name}",
-  "Hand {number}": "Main {number}",
-  " In Boysen Latin Contra Apionem, phrases do not cross the source’s asterisk-marked interruptions; Boolean conditions can relate words on either side.": " Dans le Contre Apion latin de Boysen, les expressions s’arrêtent aux interruptions signalées par un astérisque. Les conditions booléennes peuvent porter sur des mots de part et d’autre.",
-  " The Bamberg Latin Antiquities includes the Proem with Book I. Phrases stop at marked gaps, empty source intervals, the documented Book IX lacuna, the delimited interruptions in XVI and XX, and the Proem’s end. Split portions of the same Niese section share Boolean scope; exact phrases follow physical source order. The two labelled Bellum insertions in Book XI are separate citation units.": " Dans les Antiquités latines de Bamberg, le livre I comprend le proème. Les expressions s’arrêtent aux interruptions signalées, aux intervalles sans texte, à la lacune du livre IX, aux interruptions délimitées dans les livres XVI et XX et à la fin du proème. Les parties disjointes d’une même section de Niese sont évaluées ensemble pour les requêtes booléennes. Les expressions exactes suivent l’ordre matériel. Les deux insertions signalées du Bellum au livre XI ont des références distinctes.",
-  " Froben results use printed pages. Whole-book phrases may cross pages, but stop at the end of the Proem.": " Les résultats de Froben sont repérés par page imprimée. En recherche par livre entier, une expression peut chevaucher deux pages, jusqu’à la fin du proème.",
-  " Lodge uses Niese sections. Exact phrases stop at marked gaps, empty sections and the end of the Antiquities Proem.": " Lodge est repéré par section de Niese. Les expressions exactes s’arrêtent aux lacunes signalées, aux sections sans texte et à la fin du proème des Antiquités.",
-  " Whiston English Antiquities phrases follow physical source order, including Book XI’s displaced sequence. They may cross physically adjacent Niese sections in whole-book scope, but stay within one book and stop at the Proem’s end. Headings, printed citation labels and footnotes are excluded.": " Les expressions dans les Antiquités anglaises de Whiston suivent l’ordre matériel, y compris la séquence déplacée du livre XI. En recherche par livre entier, elles peuvent chevaucher des sections de Niese contiguës, jusqu’à la fin du livre ou du proème. Les titres, repères imprimés et notes de bas de page sont exclus.",
-  " Whiston English Bellum includes all seven books. Its Book I preface is part of the continuous book. Supplied text in VII.208–209 remains searchable and is shown in brackets; it does not interrupt exact phrases.": " La Guerre des Juifs anglaise de Whiston comprend les sept livres. La préface du livre I fait partie du texte continu. Le texte restitué en VII.208–209 est interrogeable et affiché entre crochets. Il n’interrompt pas les expressions exactes.",
-  " Whiston English Contra Apionem includes both books. Whiston’s internal division markers do not interrupt phrases. Whole-book phrases may cross adjacent Niese sections, but remain within one book and edition.": " Le Contre Apion anglais de Whiston comprend les deux livres. Les divisions propres à Whiston n’interrompent pas les expressions. En recherche par livre entier, les expressions peuvent chevaucher des sections contiguës de Niese dans le même livre et la même édition.",
-  " Pollard v1.2 English De excidio includes the Prologue and all five books. Original English spelling and punctuation are preserved; Latin spelling equivalence does not affect English matches.": " Le De excidio anglais de Pollard v1.2 comprend le prologue et les cinq livres. La graphie et la ponctuation de la traduction sont conservées. L’équivalence des graphies latines ne s’applique pas à l’anglais.",
-  "Froben 1524 Bellum: the Prologue and all seven books use the accepted reader transcription and Niese correspondence. Search book numbers follow Cardwell/Niese; Froben’s printed books and divisions are identified separately. Explicit word continuations are rejoined, and Latin spelling options apply. Links open the Froben witness.": "Froben (1524), Guerre des Juifs. Le prologue et les sept livres sont couverts par la transcription et l’alignement sur Niese retenus pour le lecteur. Le filtre par livre suit Cardwell et Niese. Les livres et divisions de l’imprimé de Froben sont identifiés séparément. Les coupures de mot signalées sont réunies et les options de graphie latine s’appliquent. Les liens ouvrent le texte de Froben.",
-  "Lauro 1544 Italian: accepted corrected-199 diplomatic display and provisional correspondence. Each physical Italian passage is indexed once in source order. Long ſ matches s; ß, accents and historical spelling remain literal. Explicit ¬ word divisions join for matching. Accepted bracketed supplied letters join their word for matching; brackets remain visible and identify editorial supply, not certified print. Italian folios and DEH correspondences are recorded separately. Reader links open the Italian witness.": "Lauro (1544), italien. Transcription diplomatique corrigée (« corrected-199 ») et alignement provisoire. Chaque passage italien est indexé une seule fois dans l’ordre de la source. Le ſ long équivaut au s. Les accents, ß et les graphies anciennes sont conservés. Les coupures signalées par ¬ sont réunies. Les restitutions entre crochets font partie du mot pour la recherche et restent signalées dans les résultats. Les folios italiens et les correspondances avec le De excidio sont relevés séparément. Les liens ouvrent le texte italien.",
-  "Millet 1556 French: semi-final r1 transcription and provisional accepted correspondence. Each physical French passage is indexed once in source order. References distinguish French folios from DEH correspondences. Long ſ matches s; explicit ¬ continuations join for matching. Apostrophes and hyphens separate words; accents remain significant. French spelling is unaffected by the Latin equivalence setting. Reader links open the French source leaf.": "Millet (1556), français. Transcription semi-finale r1 et alignement provisoire. Chaque passage français est indexé une seule fois dans l’ordre de la source. Les références distinguent les folios français des correspondances avec le De excidio. Le ſ long équivaut au s et les coupures signalées par ¬ sont réunies. Les apostrophes et les traits d’union séparent les mots. Les accents restent distinctifs. L’équivalence des graphies latines ne s’applique pas au français. Les liens ouvrent le folio de la source française.",
-  "The number of positive matches is not a word frequency.": "Le nombre d’occurrences positives ne constitue pas une fréquence lexicale.",
-  "Whole-book search: each selected book, work and edition is evaluated separately. These excerpts locate positive matches; separate Boolean terms need not occur together in each excerpt. Exact phrases always stay within one book.": "Dans une recherche par livre entier, chaque livre et chaque édition sont interrogés séparément. Les extraits situent les occurrences positives. Les termes d’une requête booléenne peuvent figurer dans des extraits différents. Les expressions exactes restent dans un même livre.",
-  "Ussani Latin De excidio citations give book, chapter and paragraph (or Prol.). [Brackets] mark supplied text; struck text marks editorial deletion; † marks unresolved text. These markings are retained in the CSV’s editorial columns.": "De excidio latin, Ussani. Les références indiquent le livre, le chapitre et le paragraphe, ou le prologue (Prol.). Les crochets marquent les restitutions, les caractères barrés les suppressions éditoriales, et † les passages incertains. Le CSV conserve ces signes dans ses colonnes éditoriales.",
-  "Boysen Latin Contra Apionem uses Niese sections. Asterisks retain the source’s marked interruptions, which exact phrases cannot cross. Bold green text marks an addition in the source; the CSV’s editorial columns show it as ⟨added text⟩.": "Contre Apion latin, Boysen. Les références suivent Niese. Les astérisques marquent les interruptions de la source, que les expressions exactes ne franchissent pas. Le gras vert indique un ajout. Les colonnes éditoriales du CSV le rendent sous la forme ⟨texte ajouté⟩.",
-  "Antiquities includes the Proem and Books I–XX of Bamberg Msc. Class. 78. Added, deleted and uncertain letters remain searchable: bold green text marks additions, struck text marks deletions and dotted underlining marks uncertain readings. Exact phrases stop at source gaps, empty intervals, the documented Book IX lacuna and the end of the Proem. III.240 and VII.69–99 retain their citations and encoded omissions. X.108 has a citation label but no Latin before the next Niese marker. IX.51–109 are absent from the accepted source; no records have been generated for them. The accepted maps also mark Latin unavailable at XII.248, XIII.213 and 216, XIV.238–239, XV.338 and 347, XVI.77, 123, 189–199, 359 and 395–404, XVIII.216–217, and XX.27–36 and 238; those identities have no generated records. Actual source interruptions also block phrases between XVI.188 and 200 and between XX.26 and 37. Skipped section numbers alone do not create a physical gap. Books XI and XVI retain physical source order: their split sections share Boolean scope, while exact phrases cannot jump between displaced portions. The two Bellum insertions in XI have separate, explicitly labelled citations.": "Les Antiquités couvrent le proème et les livres I–XX de Bamberg Msc. Class. 78. Les lettres ajoutées, biffées ou incertaines restent interrogeables et apparaissent respectivement en gras vert, barrées ou soulignées en pointillé. Les expressions s’arrêtent aux interruptions, aux intervalles vides, à la lacune du livre IX et à la fin du proème. III.240 et VII.69–99 gardent leurs références et leurs marques d’omission. X.108 a un repère de citation sans texte latin avant le repère suivant de Niese. IX.51–109 sont absents de la source retenue. Les tables signalent aussi l’absence de latin en XII.248, XIII.213 et 216, XIV.238–239, XV.338 et 347, XVI.77, 123, 189–199, 359 et 395–404, XVIII.216–217 et XX.27–36 et 238. Ces sections n’ont pas d’entrée dans l’index. Les interruptions matérielles entre XVI.188 et 200 et entre XX.26 et 37 arrêtent également les expressions. Un saut de numérotation ne suffit pas à établir une interruption matérielle. Les livres XI et XVI gardent l’ordre de la source. Les parties disjointes sont évaluées ensemble en recherche booléenne, mais les expressions exactes suivent le texte continu. Les deux insertions signalées du Bellum au livre XI ont des références distinctes.",
-  "Whiston English Antiquities: exact phrases follow physical source order, including Book XI’s displaced sequence. They may cross physically adjacent sections in whole-book scope, but stay within one book and never cross the Proem’s end. Headings, printed citation labels and footnotes are excluded. Original English spelling is retained; Latin u/v and i/j equivalence does not affect English matches.": "Antiquités anglaises, Whiston. Les expressions suivent l’ordre matériel, y compris la séquence déplacée du livre XI. En recherche par livre entier, elles peuvent chevaucher deux sections contiguës, jusqu’à la fin du livre ou du proème. Les titres, repères imprimés et notes de bas de page sont exclus. La graphie anglaise d’origine est conservée, sans équivalence u/v ou i/j.",
-  "Whiston English Bellum: all seven books and 4,001 Niese sections are included. Exact phrases may cross physically adjacent sections in whole-book scope, including the embedded Book I preface, but stay within one book and edition. The accepted supplied passage in VII.208–209 remains searchable and is shown in brackets. Original English spelling and source annotations are retained; Latin u/v and i/j equivalence does not affect English matches.": "Guerre des Juifs anglaise, Whiston. Les sept livres et leurs 4 001 sections de Niese sont interrogeables. En recherche par livre entier, les expressions peuvent chevaucher des sections matériellement contiguës, y compris dans la préface du livre I, au sein d’un même livre et d’une même édition. Le passage restitué en VII.208–209 est interrogeable et affiché entre crochets. La graphie anglaise et les annotations de la source sont conservées, sans équivalence u/v ou i/j.",
-  "Whiston English Contra Apionem: both books and 616 Niese sections are included. Original English spelling, punctuation and literal brackets are preserved. Whiston’s division markers, including those inside II.109 and II.112, do not interrupt exact phrases. Whole-book phrases may cross adjacent Niese sections, but stay within one book and edition. Latin u/v and i/j equivalence does not affect English matches.": "Contre Apion anglais, Whiston. Les deux livres et leurs 616 sections de Niese sont interrogeables. La graphie, la ponctuation et les crochets de l’anglais sont conservés. Les divisions propres à Whiston, y compris en II.109 et II.112, n’interrompent pas les expressions. En recherche par livre entier, celles-ci peuvent chevaucher des sections contiguës à l’intérieur d’un même livre et d’une même édition. L’équivalence latine u/v et i/j ne s’applique pas.",
-  "Pollard English De excidio (v1.2): all five books and the Prologue are included, with 558 chapter-and-paragraph citation units. Original English spelling and punctuation are preserved. Whole-book phrases may cross adjacent paragraphs and chapters, but stop at the Prologue’s end and remain within one book and edition. Citations open the corresponding English passage with Pollard v1.2 selected. Latin u/v and i/j equivalence does not affect English matches.": "De excidio anglais, Pollard v1.2. Les cinq livres et le prologue sont interrogeables, soit 558 unités de citation par chapitre et paragraphe. La graphie et la ponctuation de la traduction sont conservées. En recherche par livre entier, les expressions peuvent chevaucher des chapitres et paragraphes contigus, jusqu’à la fin du prologue ou du livre. Les citations ouvrent le passage anglais dans le lecteur. L’équivalence latine u/v et i/j ne s’applique pas.",
-  "Each selected book, work and edition is evaluated separately. Boolean conditions may match anywhere in that book. Exact phrases remain consecutive and can cross citation and chapter boundaries within it.": "Chaque livre, œuvre et édition sont interrogés séparément. Les conditions booléennes peuvent être satisfaites n’importe où dans le livre. Les mots d’une expression exacte restent consécutifs et peuvent franchir une limite de citation ou de chapitre.",
-  " The De excidio Prologue is separated from the Book I narrative; phrases do not cross that boundary.": " Une expression ne peut chevaucher le prologue et le récit du livre I du De excidio.",
-  "All parts of the expression must match within the same {unit}. Choose whole-book scope to include phrases that cross citation-unit boundaries.": "Tous les termes doivent correspondre dans une même unité ({unit}). Pour les expressions à cheval sur deux unités, choisissez la recherche par livre entier.",
-  " De excidio uses the reader’s chapter and paragraph citations.": " Le De excidio suit les divisions en chapitres et paragraphes du lecteur.",
-  "The source marks an interruption ({reason}). Search words and exact phrases cannot join across it.": "La source signale une interruption ({reason}). Les mots et expressions recherchés s’arrêtent à cet endroit.",
-  "This {unit} satisfies the full query without a positive word or phrase to highlight.": "La requête est satisfaite dans ce passage ({unit}) sans occurrence positive à surligner.",
-  "Show {next} more results ({shown} of {total} shown)": "Afficher {next} résultats de plus ({shown} sur {total} affichés)",
-  "Try a wildcard{latin}, or choose whole-book scope if a phrase may cross a section boundary.": "Essayez un caractère générique{latin}, ou recherchez dans le livre entier si l’expression peut chevaucher deux sections.",
-  ", enable Latin spelling equivalence": ", activez l’équivalence des graphies latines",
-  "Try a wildcard{latin}. Exact phrases require consecutive words within the same book.": "Essayez un caractère générique{latin}. Les mots d’une expression exacte doivent se suivre dans un même livre.",
-  " or enable Latin u/v and i/j equivalence": " ou activez l’équivalence u/v et i/j",
-  "{count} phrase occurrence": "{count} occurrence de l’expression",
-  "{count} phrase occurrences": "{count} occurrences de l’expression",
-  "{count} word occurrence": "{count} occurrence du mot",
-  "{count} word occurrences": "{count} occurrences du mot",
-  "{count} matching {unit}": "{count} · {unit}",
-  " in {count} book": " dans {count} livre",
-  " in {count} books": " dans {count} livres",
-  "{count} of {total} book matches": "{count} livre trouvé sur {total}",
-  "{count} of {total} books match": "{count} livres trouvés sur {total}",
-  "{count} positive match": "{count} occurrence positive",
-  "{count} positive matches": "{count} occurrences positives",
-  "Concordance rows show positive words and phrases in books that satisfy the full query. Separate Boolean terms may occur in different {units}; a row need not satisfy the full query by itself.": "La concordance montre les occurrences positives dans les livres qui satisfont à la requête. Les termes booléens peuvent figurer dans plusieurs unités ({units}), et une ligne peut correspondre à une partie seulement de la requête.",
-  "Concordance rows show positive words and phrases in {units} that satisfy the full query. Different rows may show different parts of that query.": "La concordance montre les occurrences positives dans les unités qui satisfont à la requête ({units}). Les lignes peuvent correspondre à différentes parties de cette requête.",
-  "Each row shows one {kind} occurrence, with up to ten words of context on each side.": "Chaque ligne montre une occurrence ({kind}), avec jusqu’à dix mots de contexte de part et d’autre.",
-  "phrase": "expression",
-  "word": "mot",
-  "A phrase spanning adjacent {units} appears once.": "Une expression à cheval sur plusieurs unités ({units}) figure une seule fois.",
-  "{count} matching {unit} has no positive word or phrase to highlight. Its citation is included in the results and CSV.": "{count} unité trouvée ({unit}) ne comporte aucune occurrence positive à surligner. Sa référence figure dans les résultats et le CSV.",
-  "{count} matching {unit} have no positive word or phrase to highlight. Their citations are included in the results and CSV.": "{count} unités trouvées ({unit}) ne comportent aucune occurrence positive à surligner. Leurs références figurent dans les résultats et le CSV.",
-  "The text catalogue could not be loaded (HTTP {status}). Please try Search again.": "Le catalogue des textes n’a pas pu être chargé (HTTP {status}). Relancez la recherche.",
-  "{action} {book} ({current} of {total})…": "{action} {book} ({current} sur {total})…",
-  "The annotation index could not be loaded (HTTP {status}). Try Search again.": "L’index des annotations n’a pas pu être chargé (HTTP {status}). Relancez la recherche.",
-  "{count} annotations · Antiquities, Bellum and De excidio · Original source order retained within each work": "{count} annotations · Antiquités, Guerre des Juifs et De excidio · Ordre de la source dans chaque œuvre",
-  "{count} matching annotation": "{count} annotation trouvée",
-  "{count} matching annotations": "{count} annotations trouvées",
-  "CSV prepared: {count} annotations from all results for the displayed query.": "CSV préparé. Le fichier contient les {count} annotations trouvées pour la requête affichée.",
-  "CSV prepared: {count} row from all results for the displayed query.": "CSV préparé. Le fichier contient la ligne de résultats de la requête affichée ({count}).",
-  "CSV prepared: {count} rows from all results for the displayed query.": "CSV préparé. Le fichier contient les {count} lignes de résultats de la requête affichée.",
-  "Antiquities I–XX, including Proem": "Antiquités I–XX, proème compris",
-  "Antiquities Proem and Books I–XX": "Antiquités, proème et livres I–XX",
-  "De excidio Hierosolymitano — Millet French": "De excidio Hierosolymitano — Millet en français",
-  "De excidio Hierosolymitano — Lauro Italian": "De excidio Hierosolymitano — Lauro en italien",
-  "chapter and paragraph": "chapitre et paragraphe",
-  "chapters and paragraphs": "chapitres et paragraphes",
-  "chapter-and-paragraph citation unit": "unité de citation (chapitre et paragraphe)",
-  "chapter-and-paragraph citation units": "unités de citation (chapitre et paragraphe)",
-  "French source passage": "passage de la source française",
-  "French source passages": "passages de la source française",
-  "Italian source passage": "passage de la source italienne",
-  "Italian source passages": "passages de la source italienne",
-  "source passage": "passage de la source",
-  "source passages": "passages de la source",
-  "gap": "lacune",
-  "omitted": "omis",
-  "illegible": "illisible",
-  "lost": "perdu",
-  "expected_operand": "Indiquez un mot, une expression entre guillemets ou un groupe entre parenthèses.",
-  "unexpected_token": "Vérifiez l’ordre des mots, des opérateurs et des parenthèses.",
-  "empty_query": "Saisissez au moins un mot, une expression ou une requête booléenne.",
-  "unclosed_phrase": "Fermez l’expression par un guillemet droit.",
-  "empty_phrase": "Une expression entre guillemets doit contenir au moins un mot.",
-  "unexpected_character": "Vérifiez les caractères de la requête, notamment les guillemets droits.",
-  "too_many_terms": "La requête contient trop de termes. Réduisez le nombre de mots, y compris dans les expressions.",
-  "too_deeply_nested": "Réduisez le nombre de parenthèses ou d’opérateurs NOT imbriqués.",
-  "empty_group": "Placez un mot ou une expression à l’intérieur des parenthèses.",
-  "unclosed_group": "Fermez la parenthèse ouvrante.",
-  "Query position {number}": "Position dans la requête {number}",
-  "Bamberg chapter": "chapitre du manuscrit de Bamberg",
-  "chapter/paragraph": "chapitre ou paragraphe",
-  "complete": "complet",
-  "uncertain": "incertain",
-  "abbreviated": "abrégé",
-  "unresolved": "non résolu",
-  "Currently indexed: {included}. Explicitly marked titles, citation labels and annotation notes are excluded from main-text matching. Choose Manuscript annotations in the Search in menu to search the notes separately. Source additions and untagged letters within the accepted Latin passages remain searchable, including inline Roman chapter letters.": "Sont indexés les textes suivants : {included}. Les titres explicitement marqués, les repères de citation et les notes sont exclus de la recherche dans le texte principal. Choisissez « Annotations manuscrites » dans le menu pour interroger les notes séparément. Les ajouts et les lettres sans balisage dans les passages latins retenus restent interrogeables, y compris les lettres romaines marquant les chapitres dans le texte."
-}
+[
+  [
+    "Texts and manuscript annotations",
+    "Textes et annotations manuscrites"
+  ],
+  [
+    "Search the Latin Josephus",
+    "Rechercher dans Latin Josephus"
+  ],
+  [
+    "Loading the text catalogue…",
+    "Chargement du catalogue des textes…"
+  ],
+  [
+    "Search controls",
+    "Options de recherche"
+  ],
+  [
+    "Search in",
+    "Rechercher dans"
+  ],
+  [
+    "Main texts",
+    "Textes principaux"
+  ],
+  [
+    "Words, exact phrases, or a Boolean expression",
+    "Mots, expressions exactes ou requête booléenne"
+  ],
+  [
+    "Search",
+    "Rechercher"
+  ],
+  [
+    "Put exact phrases in quotation marks. Use <code>AND</code>, <code>OR</code>, <code>NOT</code>, parentheses, and <code>*</code>.",
+    "Placez les expressions exactes entre guillemets droits. Utilisez <code>AND</code>, <code>OR</code>, <code>NOT</code>, les parenthèses et <code>*</code>."
+  ],
+  [
+    "Work and edition",
+    "Œuvre et édition"
+  ],
+  [
+    "Bellum · Cardwell Latin",
+    "Guerre des Juifs · latin de Cardwell"
+  ],
+  [
+    "Books to search",
+    "Livres à interroger"
+  ],
+  [
+    "All books in this work",
+    "Tous les livres de cette œuvre"
+  ],
+  [
+    "Search scope",
+    "Portée de la recherche"
+  ],
+  [
+    "Within each {unit}",
+    "Dans chaque {unit}"
+  ],
+  [
+    "Within each Niese section",
+    "Dans chaque section de Niese"
+  ],
+  [
+    "Within each whole book",
+    "Dans chaque livre entier"
+  ],
+  [
+    "Manuscript",
+    "Manuscrit"
+  ],
+  [
+    "All manuscripts",
+    "Tous les manuscrits"
+  ],
+  [
+    "Treat <b>u/v</b> and <b>i/j</b> as equivalent (Latin only)",
+    "Traiter <b>u/v</b> et <b>i/j</b> comme équivalents (latin seulement)"
+  ],
+  [
+    "All parts of the expression must match within the same Niese section. Choose whole-book scope to include phrases that cross section boundaries.",
+    "Tous les éléments de la requête doivent correspondre dans une même section de Niese. La recherche par livre entier inclut les expressions qui chevauchent deux sections."
+  ],
+  [
+    "Example searches",
+    "Exemples de recherche"
+  ],
+  [
+    "Try:",
+    "Exemples"
+  ],
+  [
+    "An exact phrase",
+    "Une expression exacte"
+  ],
+  [
+    "Boolean + wildcards",
+    "Opérateurs booléens et caractères génériques"
+  ],
+  [
+    "A phrase across I.86–87",
+    "Une expression à cheval sur I.86–87"
+  ],
+  [
+    "A phrase in Book VII",
+    "Une expression dans le livre VII"
+  ],
+  [
+    "Cenedaei in De excidio",
+    "Cenedaei dans le De excidio"
+  ],
+  [
+    "An Antiquities phrase",
+    "Une expression des Antiquités"
+  ],
+  [
+    "A Whiston English phrase",
+    "Une expression anglaise chez Whiston"
+  ],
+  [
+    "Whiston Book XX",
+    "Whiston, livre XX"
+  ],
+  [
+    "Whiston Bellum VI",
+    "Whiston, Guerre des Juifs VI"
+  ],
+  [
+    "Whiston Contra Apionem",
+    "Whiston, Contre Apion"
+  ],
+  [
+    "De excidio in English",
+    "De excidio en anglais"
+  ],
+  [
+    "Editions and translations",
+    "Éditions et traductions"
+  ],
+  [
+    "Search syntax and what is included",
+    "Syntaxe et contenu de la recherche"
+  ],
+  [
+    "Search syntax",
+    "Syntaxe de recherche"
+  ],
+  [
+    "Search results",
+    "Résultats de la recherche"
+  ],
+  [
+    "Preparing the search…",
+    "Préparation de la recherche…"
+  ],
+  [
+    "Copy search link",
+    "Copier le lien vers la recherche"
+  ],
+  [
+    "Result view",
+    "Affichage des résultats"
+  ],
+  [
+    "Passages",
+    "Passages"
+  ],
+  [
+    "Concordance",
+    "Concordance"
+  ],
+  [
+    "Download all results (CSV)",
+    "Télécharger tous les résultats (CSV)"
+  ],
+  [
+    "Show more results",
+    "Afficher plus de résultats"
+  ],
+  [
+    "JavaScript is needed to search.",
+    "Activez JavaScript pour effectuer une recherche."
+  ],
+  [
+    "read the seven books on Latin Josephus",
+    "lire les sept livres sur Latin Josephus"
+  ],
+  [
+    "You can still",
+    "Vous pouvez aussi"
+  ],
+  [
+    "Searches run in your browser. Quotations and highlights use the selected edition’s main text, with links back to the reader.",
+    "La recherche s’effectue dans votre navigateur. Les citations et les surlignages proviennent du texte principal de l’édition sélectionnée. Les liens renvoient au lecteur."
+  ],
+  [
+    "A complete word, ignoring capitalization. <code>æ</code> and <code>ae</code> match either spelling.",
+    "Un mot entier, sans distinction de casse. <code>æ</code> et <code>ae</code> trouvent les deux graphies."
+  ],
+  [
+    "Zero or more characters within a word, at any position.",
+    "Zéro caractère ou davantage, à n’importe quel endroit du mot."
+  ],
+  [
+    "Consecutive words in that order. Punctuation, capitalization and ordinary whitespace are ignored.",
+    "Les mots doivent se suivre dans cet ordre. La ponctuation, la casse et les espaces ordinaires sont ignorés."
+  ],
+  [
+    "Wildcards can also appear within a quoted phrase.",
+    "Le caractère générique peut aussi figurer dans une expression entre guillemets."
+  ],
+  [
+    "Combine or exclude matches. Spaces between unquoted terms mean <code>AND</code>.",
+    "Combinez ou excluez des résultats. Hors guillemets, une espace entre deux termes équivaut à <code>AND</code>."
+  ],
+  [
+    "Parentheses control grouping. Otherwise the order is <code>NOT</code>, then <code>AND</code>, then <code>OR</code>. Use uppercase operators.",
+    "Les parenthèses regroupent les termes. Sans parenthèses, la priorité revient à <code>NOT</code>, puis à <code>AND</code> et à <code>OR</code>. Écrivez les opérateurs en majuscules."
+  ],
+  [
+    "All available works and editions",
+    "Toutes les œuvres et éditions disponibles"
+  ],
+  [
+    "All available books",
+    "Tous les livres disponibles"
+  ],
+  [
+    "All books",
+    "Tous les livres"
+  ],
+  [
+    "All annotated works",
+    "Toutes les œuvres annotées"
+  ],
+  [
+    "All annotation types",
+    "Tous les types d’annotation"
+  ],
+  [
+    "Unidentified manuscript",
+    "Manuscrit non identifié"
+  ],
+  [
+    "Textual annotation",
+    "Annotation textuelle"
+  ],
+  [
+    "Symbolic annotation",
+    "Annotation symbolique"
+  ],
+  [
+    "Cannot be transcribed",
+    "Transcription impossible"
+  ],
+  [
+    "Unresolved notation",
+    "Notation non résolue"
+  ],
+  [
+    "Manuscript annotations to Antiquities, Bellum Judaicum and De excidio",
+    "Annotations manuscrites des Antiquités, de la Guerre des Juifs et du De excidio"
+  ],
+  [
+    "Loading the manuscript annotations…",
+    "Chargement des annotations manuscrites…"
+  ],
+  [
+    "Annotation coverage",
+    "Étendue de la recherche dans les annotations"
+  ],
+  [
+    "Annotation searches run in your browser. Each result links to the existing annotation in the reader.",
+    "La recherche dans les annotations s’effectue dans votre navigateur. Chaque résultat renvoie à l’annotation dans le lecteur."
+  ],
+  [
+    "All parts of the expression must match within one annotation. Phrases do not cross uncertain or untranscribed text.",
+    "Tous les termes doivent correspondre dans une même annotation. Une expression ne peut franchir un passage incertain ou non transcrit."
+  ],
+  [
+    "Work",
+    "Œuvre"
+  ],
+  [
+    "Annotation type",
+    "Type d’annotation"
+  ],
+  [
+    "Transcription abbreviated",
+    "Transcription abrégée"
+  ],
+  [
+    "The source association has no verified textual location.",
+    "Le rattachement de cette annotation à un passage précis reste à vérifier."
+  ],
+  [
+    "View annotation in reader",
+    "Voir l’annotation dans le lecteur"
+  ],
+  [
+    "View source book",
+    "Ouvrir le livre"
+  ],
+  [
+    "No annotations match this query and these filters.",
+    "Aucune annotation ne correspond à la requête et aux filtres sélectionnés."
+  ],
+  [
+    "The annotation search could not be completed.",
+    "La recherche dans les annotations n’a pas pu aboutir."
+  ],
+  [
+    "Annotation search could not be completed. Check the query and try again.",
+    "La recherche dans les annotations n’a pas pu aboutir. Vérifiez la requête et réessayez."
+  ],
+  [
+    "Link copied",
+    "Lien copié"
+  ],
+  [
+    "Copy the address bar URL",
+    "Copiez l’adresse affichée dans le navigateur"
+  ],
+  [
+    "Preparing all results…",
+    "Préparation de tous les résultats…"
+  ],
+  [
+    "No matches",
+    "Aucun résultat"
+  ],
+  [
+    "Please check the search expression.",
+    "Vérifiez la requête."
+  ],
+  [
+    "The search could not be completed for all selected books. Check the selections and try Search again.",
+    "La recherche n’a pas abouti pour tous les livres sélectionnés. Vérifiez la sélection et relancez la recherche."
+  ],
+  [
+    "The search could not be completed. Please try again.",
+    "La recherche n’a pas pu aboutir. Réessayez."
+  ],
+  [
+    "The search library did not load. Please reload this page.",
+    "Le logiciel de recherche n’a pas pu être chargé. Rechargez la page."
+  ],
+  [
+    "The CSV could not be prepared. Please try the download again.",
+    "Impossible de préparer le CSV. Relancez le téléchargement."
+  ],
+  [
+    "CSV prepared: no matches; search settings and source coverage are included.",
+    "CSV préparé. Aucun résultat. Le fichier contient les réglages de recherche et l’étendue des sources."
+  ],
+  [
+    "Enter a search expression.",
+    "Saisissez une requête."
+  ],
+  [
+    "Searching…",
+    "Recherche en cours…"
+  ],
+  [
+    "Searching",
+    "Recherche dans"
+  ],
+  [
+    "Loading",
+    "Chargement de"
+  ],
+  [
+    "Deleted text in the edition; retained in the searchable source",
+    "Texte supprimé dans l’édition et conservé dans l’index de recherche"
+  ],
+  [
+    "Text supplied by the editor",
+    "Texte restitué par l’éditeur"
+  ],
+  [
+    "Unresolved or unclear text",
+    "Texte incertain ou de lecture non résolue"
+  ],
+  [
+    "Text encoded as an addition in the source; retained in search",
+    "Ajout encodé dans la source et conservé dans l’index"
+  ],
+  [
+    "Query: ",
+    "Requête : "
+  ],
+  [
+    " (including Proem)",
+    " (y compris le proème)"
+  ],
+  [
+    " (including Prologue)",
+    " (y compris le prologue)"
+  ],
+  [
+    " in the main texts",
+    " dans les textes principaux"
+  ],
+  [
+    "Text marked as omitted in the source.",
+    "Texte signalé comme omis dans la source."
+  ],
+  [
+    "No separate Lodge text occurs between these Niese markers.",
+    "La traduction de Lodge ne présente aucun passage distinct entre ces repères de Niese."
+  ],
+  [
+    "No Latin text occurs between this citation label and the next Niese marker.",
+    "Aucun texte latin ne figure entre ce repère de citation et le repère suivant de Niese."
+  ],
+  [
+    "Choose Main texts or Manuscript annotations in the search controls. Annotation searches cover the recorded words and English editorial descriptions shown in the reader. Each note is evaluated separately: Boolean conditions and phrases never combine different annotations. Phrases stop at untranscribed or uncertain text and between the transcription and an editorial description. Manuscript, folio and hand information accompany each result; use the manuscript filter to choose a witness. The original notation remains available under Scholarly details in the reader. Textual locations retain the reader’s verified alignment-unit ranges for Antiquities and Bellum, and whole chapters or the Prologue for De excidio.",
+    "Choisissez « Textes principaux » ou « Annotations manuscrites » dans les options. La recherche dans les annotations porte sur les mots transcrits et les descriptions éditoriales en anglais affichées dans le lecteur. Chaque annotation est interrogée séparément. Les expressions s’arrêtent aux passages non transcrits ou incertains ainsi qu’à la limite entre transcription et description éditoriale. Le résultat indique le manuscrit, le folio et la main. Le filtre par manuscrit permet de choisir un témoin. La notation d’origine reste accessible sous « Détails scientifiques » dans le lecteur. Les renvois vont aux unités d’alignement vérifiées des Antiquités et de la Guerre des Juifs, ou à un chapitre entier ou au prologue du De excidio."
+  ],
+  [
+    "Results retain the recorded manuscript spelling, folio and witness-local hand numbers. CSV downloads include every matching note, its original notation and reader link, including results beyond the visible page. Untranscribed text and explanatory gap labels add no searchable words. Category labels can be selected with the Annotation type filter.",
+    "Les résultats gardent la graphie transcrite, le folio et les numéros de main propres à chaque témoin. Le CSV inclut toutes les annotations trouvées, au-delà de la page visible, ainsi que leur notation d’origine et leur lien vers le lecteur. Le texte non transcrit et les libellés des lacunes n’ajoutent aucun mot à l’index. Le filtre « Type d’annotation » permet de choisir une catégorie."
+  ],
+  [
+    "Latin",
+    "Latin"
+  ],
+  [
+    "English",
+    "Anglais"
+  ],
+  [
+    "French",
+    "Français"
+  ],
+  [
+    "Italian",
+    "Italien"
+  ],
+  [
+    "Greek",
+    "Grec"
+  ],
+  [
+    "Antiquities",
+    "Antiquités"
+  ],
+  [
+    "Antiquitates Judaicae",
+    "Antiquités judaïques"
+  ],
+  [
+    "Bellum Judaicum",
+    "Guerre des Juifs"
+  ],
+  [
+    "Contra Apionem",
+    "Contre Apion"
+  ],
+  [
+    "Niese section",
+    "section de Niese"
+  ],
+  [
+    "Niese sections",
+    "sections de Niese"
+  ],
+  [
+    "chapter-and-paragraph unit",
+    "unité (chapitre et paragraphe)"
+  ],
+  [
+    "chapter-and-paragraph units",
+    "unités (chapitre et paragraphe)"
+  ],
+  [
+    "printed page",
+    "page de l’imprimé"
+  ],
+  [
+    "printed pages",
+    "pages de l’imprimé"
+  ],
+  [
+    "source folio",
+    "folio de la source"
+  ],
+  [
+    "source folios",
+    "folios de la source"
+  ],
+  [
+    "citation unit",
+    "unité de citation"
+  ],
+  [
+    "citation units",
+    "unités de citation"
+  ],
+  [
+    "page",
+    "page"
+  ],
+  [
+    "pages",
+    "pages"
+  ],
+  [
+    "section",
+    "section"
+  ],
+  [
+    "sections",
+    "sections"
+  ],
+  [
+    "book",
+    "livre"
+  ],
+  [
+    "books",
+    "livres"
+  ],
+  [
+    "source spelling",
+    "graphie de la source"
+  ],
+  [
+    "Latin: u/v and i/j equivalent; other languages: original spelling",
+    "latin avec équivalence u/v et i/j, graphie originale pour les autres langues"
+  ],
+  [
+    "u/v and i/j equivalent",
+    "équivalence u/v et i/j"
+  ],
+  [
+    "case-insensitive",
+    "sans distinction de casse"
+  ],
+  [
+    "concordance view",
+    "concordance"
+  ],
+  [
+    "passage view",
+    "passages"
+  ],
+  [
+    "Across chapters",
+    "Plusieurs chapitres"
+  ],
+  [
+    "Proem",
+    "Proème"
+  ],
+  [
+    "Prologue",
+    "Prologue"
+  ],
+  [
+    "All {language} books",
+    "Tous les livres en {language}"
+  ],
+  [
+    "All {language}",
+    "Tout en {language}"
+  ],
+  [
+    "Book {number}",
+    "Livre {number}"
+  ],
+  [
+    "{count} words",
+    "{count} mots"
+  ],
+  [
+    "Read the complete {unit}",
+    "Lire en entier · {unit}"
+  ],
+  [
+    "Chapter {chapter}",
+    "Chapitre {chapter}"
+  ],
+  [
+    "Manuscript: {name}",
+    "Manuscrit : {name}"
+  ],
+  [
+    "Hand {number}",
+    "Main {number}"
+  ],
+  [
+    " In Boysen Latin Contra Apionem, phrases do not cross the source’s asterisk-marked interruptions; Boolean conditions can relate words on either side.",
+    " Dans le Contre Apion latin de Boysen, les expressions s’arrêtent aux interruptions signalées par un astérisque. Les conditions booléennes peuvent porter sur des mots de part et d’autre."
+  ],
+  [
+    " The Bamberg Latin Antiquities includes the Proem with Book I. Phrases stop at marked gaps, empty source intervals, the documented Book IX lacuna, the delimited interruptions in XVI and XX, and the Proem’s end. Split portions of the same Niese section share Boolean scope; exact phrases follow physical source order. The two labelled Bellum insertions in Book XI are separate citation units.",
+    " Dans les Antiquités latines de Bamberg, le livre I comprend le proème. Les expressions s’arrêtent aux interruptions signalées, aux intervalles sans texte, à la lacune du livre IX, aux interruptions délimitées dans les livres XVI et XX et à la fin du proème. Les parties disjointes d’une même section de Niese sont évaluées ensemble pour les requêtes booléennes. Les expressions exactes suivent l’ordre matériel. Les deux insertions signalées du Bellum au livre XI ont des références distinctes."
+  ],
+  [
+    " Froben results use printed pages. Whole-book phrases may cross pages, but stop at the end of the Proem.",
+    " Les résultats de Froben sont repérés par page imprimée. En recherche par livre entier, une expression peut chevaucher deux pages, jusqu’à la fin du proème."
+  ],
+  [
+    " Lodge uses Niese sections. Exact phrases stop at marked gaps, empty sections and the end of the Antiquities Proem.",
+    " Lodge est repéré par section de Niese. Les expressions exactes s’arrêtent aux lacunes signalées, aux sections sans texte et à la fin du proème des Antiquités."
+  ],
+  [
+    " Whiston English Antiquities phrases follow physical source order, including Book XI’s displaced sequence. They may cross physically adjacent Niese sections in whole-book scope, but stay within one book and stop at the Proem’s end. Headings, printed citation labels and footnotes are excluded.",
+    " Les expressions dans les Antiquités anglaises de Whiston suivent l’ordre matériel, y compris la séquence déplacée du livre XI. En recherche par livre entier, elles peuvent chevaucher des sections de Niese contiguës, jusqu’à la fin du livre ou du proème. Les titres, repères imprimés et notes de bas de page sont exclus."
+  ],
+  [
+    " Whiston English Bellum includes all seven books. Its Book I preface is part of the continuous book. Supplied text in VII.208–209 remains searchable and is shown in brackets; it does not interrupt exact phrases.",
+    " La Guerre des Juifs anglaise de Whiston comprend les sept livres. La préface du livre I fait partie du texte continu. Le texte restitué en VII.208–209 est interrogeable et affiché entre crochets. Il n’interrompt pas les expressions exactes."
+  ],
+  [
+    " Whiston English Contra Apionem includes both books. Whiston’s internal division markers do not interrupt phrases. Whole-book phrases may cross adjacent Niese sections, but remain within one book and edition.",
+    " Le Contre Apion anglais de Whiston comprend les deux livres. Les divisions propres à Whiston n’interrompent pas les expressions. En recherche par livre entier, les expressions peuvent chevaucher des sections contiguës de Niese dans le même livre et la même édition."
+  ],
+  [
+    " Pollard v1.2 English De excidio includes the Prologue and all five books. Original English spelling and punctuation are preserved; Latin spelling equivalence does not affect English matches.",
+    " Le De excidio anglais de Pollard v1.2 comprend le prologue et les cinq livres. La graphie et la ponctuation de la traduction sont conservées. L’équivalence des graphies latines ne s’applique pas à l’anglais."
+  ],
+  [
+    "Froben 1524 Bellum: the Prologue and all seven books use the accepted reader transcription and Niese correspondence. Search book numbers follow Cardwell/Niese; Froben’s printed books and divisions are identified separately. Explicit word continuations are rejoined, and Latin spelling options apply. Links open the Froben witness.",
+    "Froben (1524), Guerre des Juifs. Le prologue et les sept livres sont couverts par la transcription et l’alignement sur Niese retenus pour le lecteur. Le filtre par livre suit Cardwell et Niese. Les livres et divisions de l’imprimé de Froben sont identifiés séparément. Les coupures de mot signalées sont réunies et les options de graphie latine s’appliquent. Les liens ouvrent le texte de Froben."
+  ],
+  [
+    "Lauro 1544 Italian: accepted corrected-199 diplomatic display and provisional correspondence. Each physical Italian passage is indexed once in source order. Long ſ matches s; ß, accents and historical spelling remain literal. Explicit ¬ word divisions join for matching. Accepted bracketed supplied letters join their word for matching; brackets remain visible and identify editorial supply, not certified print. Italian folios and DEH correspondences are recorded separately. Reader links open the Italian witness.",
+    "Lauro (1544), italien. Transcription diplomatique corrigée (« corrected-199 ») et alignement provisoire. Chaque passage italien est indexé une seule fois dans l’ordre de la source. Le ſ long équivaut au s. Les accents, ß et les graphies anciennes sont conservés. Les coupures signalées par ¬ sont réunies. Les restitutions entre crochets font partie du mot pour la recherche et restent signalées dans les résultats. Les folios italiens et les correspondances avec le De excidio sont relevés séparément. Les liens ouvrent le texte italien."
+  ],
+  [
+    "Millet 1556 French: semi-final r1 transcription and provisional accepted correspondence. Each physical French passage is indexed once in source order. References distinguish French folios from DEH correspondences. Long ſ matches s; explicit ¬ continuations join for matching. Apostrophes and hyphens separate words; accents remain significant. French spelling is unaffected by the Latin equivalence setting. Reader links open the French source leaf.",
+    "Millet (1556), français. Transcription semi-finale r1 et alignement provisoire. Chaque passage français est indexé une seule fois dans l’ordre de la source. Les références distinguent les folios français des correspondances avec le De excidio. Le ſ long équivaut au s et les coupures signalées par ¬ sont réunies. Les apostrophes et les traits d’union séparent les mots. Les accents restent distinctifs. L’équivalence des graphies latines ne s’applique pas au français. Les liens ouvrent le folio de la source française."
+  ],
+  [
+    "The number of positive matches is not a word frequency.",
+    "Le nombre d’occurrences positives ne constitue pas une fréquence lexicale."
+  ],
+  [
+    "Whole-book search: each selected book, work and edition is evaluated separately. These excerpts locate positive matches; separate Boolean terms need not occur together in each excerpt. Exact phrases always stay within one book.",
+    "Dans une recherche par livre entier, chaque livre et chaque édition sont interrogés séparément. Les extraits situent les occurrences positives. Les termes d’une requête booléenne peuvent figurer dans des extraits différents. Les expressions exactes restent dans un même livre."
+  ],
+  [
+    "Ussani Latin De excidio citations give book, chapter and paragraph (or Prol.). [Brackets] mark supplied text; struck text marks editorial deletion; † marks unresolved text. These markings are retained in the CSV’s editorial columns.",
+    "De excidio latin, Ussani. Les références indiquent le livre, le chapitre et le paragraphe, ou le prologue (Prol.). Les crochets marquent les restitutions, les caractères barrés les suppressions éditoriales, et † les passages incertains. Le CSV conserve ces signes dans ses colonnes éditoriales."
+  ],
+  [
+    "Boysen Latin Contra Apionem uses Niese sections. Asterisks retain the source’s marked interruptions, which exact phrases cannot cross. Bold green text marks an addition in the source; the CSV’s editorial columns show it as ⟨added text⟩.",
+    "Contre Apion latin, Boysen. Les références suivent Niese. Les astérisques marquent les interruptions de la source, que les expressions exactes ne franchissent pas. Le gras vert indique un ajout. Les colonnes éditoriales du CSV le rendent sous la forme ⟨texte ajouté⟩."
+  ],
+  [
+    "Antiquities includes the Proem and Books I–XX of Bamberg Msc. Class. 78. Added, deleted and uncertain letters remain searchable: bold green text marks additions, struck text marks deletions and dotted underlining marks uncertain readings. Exact phrases stop at source gaps, empty intervals, the documented Book IX lacuna and the end of the Proem. III.240 and VII.69–99 retain their citations and encoded omissions. X.108 has a citation label but no Latin before the next Niese marker. IX.51–109 are absent from the accepted source; no records have been generated for them. The accepted maps also mark Latin unavailable at XII.248, XIII.213 and 216, XIV.238–239, XV.338 and 347, XVI.77, 123, 189–199, 359 and 395–404, XVIII.216–217, and XX.27–36 and 238; those identities have no generated records. Actual source interruptions also block phrases between XVI.188 and 200 and between XX.26 and 37. Skipped section numbers alone do not create a physical gap. Books XI and XVI retain physical source order: their split sections share Boolean scope, while exact phrases cannot jump between displaced portions. The two Bellum insertions in XI have separate, explicitly labelled citations.",
+    "Les Antiquités couvrent le proème et les livres I–XX de Bamberg Msc. Class. 78. Les lettres ajoutées, biffées ou incertaines restent interrogeables et apparaissent respectivement en gras vert, barrées ou soulignées en pointillé. Les expressions s’arrêtent aux interruptions, aux intervalles vides, à la lacune du livre IX et à la fin du proème. III.240 et VII.69–99 gardent leurs références et leurs marques d’omission. X.108 a un repère de citation sans texte latin avant le repère suivant de Niese. IX.51–109 sont absents de la source retenue. Les tables signalent aussi l’absence de latin en XII.248, XIII.213 et 216, XIV.238–239, XV.338 et 347, XVI.77, 123, 189–199, 359 et 395–404, XVIII.216–217 et XX.27–36 et 238. Ces sections n’ont pas d’entrée dans l’index. Les interruptions matérielles entre XVI.188 et 200 et entre XX.26 et 37 arrêtent également les expressions. Un saut de numérotation ne suffit pas à établir une interruption matérielle. Les livres XI et XVI gardent l’ordre de la source. Les parties disjointes sont évaluées ensemble en recherche booléenne, mais les expressions exactes suivent le texte continu. Les deux insertions signalées du Bellum au livre XI ont des références distinctes."
+  ],
+  [
+    "Whiston English Antiquities: exact phrases follow physical source order, including Book XI’s displaced sequence. They may cross physically adjacent sections in whole-book scope, but stay within one book and never cross the Proem’s end. Headings, printed citation labels and footnotes are excluded. Original English spelling is retained; Latin u/v and i/j equivalence does not affect English matches.",
+    "Antiquités anglaises, Whiston. Les expressions suivent l’ordre matériel, y compris la séquence déplacée du livre XI. En recherche par livre entier, elles peuvent chevaucher deux sections contiguës, jusqu’à la fin du livre ou du proème. Les titres, repères imprimés et notes de bas de page sont exclus. La graphie anglaise d’origine est conservée, sans équivalence u/v ou i/j."
+  ],
+  [
+    "Whiston English Bellum: all seven books and 4,001 Niese sections are included. Exact phrases may cross physically adjacent sections in whole-book scope, including the embedded Book I preface, but stay within one book and edition. The accepted supplied passage in VII.208–209 remains searchable and is shown in brackets. Original English spelling and source annotations are retained; Latin u/v and i/j equivalence does not affect English matches.",
+    "Guerre des Juifs anglaise, Whiston. Les sept livres et leurs 4 001 sections de Niese sont interrogeables. En recherche par livre entier, les expressions peuvent chevaucher des sections matériellement contiguës, y compris dans la préface du livre I, au sein d’un même livre et d’une même édition. Le passage restitué en VII.208–209 est interrogeable et affiché entre crochets. La graphie anglaise et les annotations de la source sont conservées, sans équivalence u/v ou i/j."
+  ],
+  [
+    "Whiston English Contra Apionem: both books and 616 Niese sections are included. Original English spelling, punctuation and literal brackets are preserved. Whiston’s division markers, including those inside II.109 and II.112, do not interrupt exact phrases. Whole-book phrases may cross adjacent Niese sections, but stay within one book and edition. Latin u/v and i/j equivalence does not affect English matches.",
+    "Contre Apion anglais, Whiston. Les deux livres et leurs 616 sections de Niese sont interrogeables. La graphie, la ponctuation et les crochets de l’anglais sont conservés. Les divisions propres à Whiston, y compris en II.109 et II.112, n’interrompent pas les expressions. En recherche par livre entier, celles-ci peuvent chevaucher des sections contiguës à l’intérieur d’un même livre et d’une même édition. L’équivalence latine u/v et i/j ne s’applique pas."
+  ],
+  [
+    "Pollard English De excidio (v1.2): all five books and the Prologue are included, with 558 chapter-and-paragraph citation units. Original English spelling and punctuation are preserved. Whole-book phrases may cross adjacent paragraphs and chapters, but stop at the Prologue’s end and remain within one book and edition. Citations open the corresponding English passage with Pollard v1.2 selected. Latin u/v and i/j equivalence does not affect English matches.",
+    "De excidio anglais, Pollard v1.2. Les cinq livres et le prologue sont interrogeables, soit 558 unités de citation par chapitre et paragraphe. La graphie et la ponctuation de la traduction sont conservées. En recherche par livre entier, les expressions peuvent chevaucher des chapitres et paragraphes contigus, jusqu’à la fin du prologue ou du livre. Les citations ouvrent le passage anglais dans le lecteur. L’équivalence latine u/v et i/j ne s’applique pas."
+  ],
+  [
+    "Each selected book, work and edition is evaluated separately. Boolean conditions may match anywhere in that book. Exact phrases remain consecutive and can cross citation and chapter boundaries within it.",
+    "Chaque livre, œuvre et édition sont interrogés séparément. Les conditions booléennes peuvent être satisfaites n’importe où dans le livre. Les mots d’une expression exacte restent consécutifs et peuvent franchir une limite de citation ou de chapitre."
+  ],
+  [
+    " The De excidio Prologue is separated from the Book I narrative; phrases do not cross that boundary.",
+    " Une expression ne peut chevaucher le prologue et le récit du livre I du De excidio."
+  ],
+  [
+    "All parts of the expression must match within the same {unit}. Choose whole-book scope to include phrases that cross citation-unit boundaries.",
+    "Tous les termes doivent correspondre dans une même unité ({unit}). Pour les expressions à cheval sur deux unités, choisissez la recherche par livre entier."
+  ],
+  [
+    " De excidio uses the reader’s chapter and paragraph citations.",
+    " Le De excidio suit les divisions en chapitres et paragraphes du lecteur."
+  ],
+  [
+    "The source marks an interruption ({reason}). Search words and exact phrases cannot join across it.",
+    "La source signale une interruption ({reason}). Les mots et expressions recherchés s’arrêtent à cet endroit."
+  ],
+  [
+    "This {unit} satisfies the full query without a positive word or phrase to highlight.",
+    "La requête est satisfaite dans ce passage ({unit}) sans occurrence positive à surligner."
+  ],
+  [
+    "Show {next} more results ({shown} of {total} shown)",
+    "Afficher {next} résultats de plus ({shown} sur {total} affichés)"
+  ],
+  [
+    "Try a wildcard{latin}, or choose whole-book scope if a phrase may cross a section boundary.",
+    "Essayez un caractère générique{latin}, ou recherchez dans le livre entier si l’expression peut chevaucher deux sections."
+  ],
+  [
+    ", enable Latin spelling equivalence",
+    ", activez l’équivalence des graphies latines"
+  ],
+  [
+    "Try a wildcard{latin}. Exact phrases require consecutive words within the same book.",
+    "Essayez un caractère générique{latin}. Les mots d’une expression exacte doivent se suivre dans un même livre."
+  ],
+  [
+    " or enable Latin u/v and i/j equivalence",
+    " ou activez l’équivalence u/v et i/j"
+  ],
+  [
+    "{count} phrase occurrence",
+    "{count} occurrence de l’expression"
+  ],
+  [
+    "{count} phrase occurrences",
+    "{count} occurrences de l’expression"
+  ],
+  [
+    "{count} word occurrence",
+    "{count} occurrence du mot"
+  ],
+  [
+    "{count} word occurrences",
+    "{count} occurrences du mot"
+  ],
+  [
+    "{count} matching {unit}",
+    "{count} · {unit}"
+  ],
+  [
+    " in {count} book",
+    " dans {count} livre"
+  ],
+  [
+    " in {count} books",
+    " dans {count} livres"
+  ],
+  [
+    "{count} of {total} book matches",
+    "{count} livre trouvé sur {total}"
+  ],
+  [
+    "{count} of {total} books match",
+    "{count} livres trouvés sur {total}"
+  ],
+  [
+    "{count} positive match",
+    "{count} occurrence positive"
+  ],
+  [
+    "{count} positive matches",
+    "{count} occurrences positives"
+  ],
+  [
+    "Concordance rows show positive words and phrases in books that satisfy the full query. Separate Boolean terms may occur in different {units}; a row need not satisfy the full query by itself.",
+    "La concordance montre les occurrences positives dans les livres qui satisfont à la requête. Les termes booléens peuvent figurer dans plusieurs unités ({units}), et une ligne peut correspondre à une partie seulement de la requête."
+  ],
+  [
+    "Concordance rows show positive words and phrases in {units} that satisfy the full query. Different rows may show different parts of that query.",
+    "La concordance montre les occurrences positives dans les unités qui satisfont à la requête ({units}). Les lignes peuvent correspondre à différentes parties de cette requête."
+  ],
+  [
+    "Each row shows one {kind} occurrence, with up to ten words of context on each side.",
+    "Chaque ligne montre une occurrence ({kind}), avec jusqu’à dix mots de contexte de part et d’autre."
+  ],
+  [
+    "phrase",
+    "expression"
+  ],
+  [
+    "word",
+    "mot"
+  ],
+  [
+    "A phrase spanning adjacent {units} appears once.",
+    "Une expression à cheval sur plusieurs unités ({units}) figure une seule fois."
+  ],
+  [
+    "{count} matching {unit} has no positive word or phrase to highlight. Its citation is included in the results and CSV.",
+    "{count} unité trouvée ({unit}) ne comporte aucune occurrence positive à surligner. Sa référence figure dans les résultats et le CSV."
+  ],
+  [
+    "{count} matching {unit} have no positive word or phrase to highlight. Their citations are included in the results and CSV.",
+    "{count} unités trouvées ({unit}) ne comportent aucune occurrence positive à surligner. Leurs références figurent dans les résultats et le CSV."
+  ],
+  [
+    "The text catalogue could not be loaded (HTTP {status}). Please try Search again.",
+    "Le catalogue des textes n’a pas pu être chargé (HTTP {status}). Relancez la recherche."
+  ],
+  [
+    "{action} {book} ({current} of {total})…",
+    "{action} {book} ({current} sur {total})…"
+  ],
+  [
+    "The annotation index could not be loaded (HTTP {status}). Try Search again.",
+    "L’index des annotations n’a pas pu être chargé (HTTP {status}). Relancez la recherche."
+  ],
+  [
+    "{count} annotations · Antiquities, Bellum and De excidio · Original source order retained within each work",
+    "{count} annotations · Antiquités, Guerre des Juifs et De excidio · Ordre de la source dans chaque œuvre"
+  ],
+  [
+    "{count} matching annotation",
+    "{count} annotation trouvée"
+  ],
+  [
+    "{count} matching annotations",
+    "{count} annotations trouvées"
+  ],
+  [
+    "CSV prepared: {count} annotations from all results for the displayed query.",
+    "CSV préparé. Le fichier contient les {count} annotations trouvées pour la requête affichée."
+  ],
+  [
+    "CSV prepared: {count} row from all results for the displayed query.",
+    "CSV préparé. Le fichier contient la ligne de résultats de la requête affichée ({count})."
+  ],
+  [
+    "CSV prepared: {count} rows from all results for the displayed query.",
+    "CSV préparé. Le fichier contient les {count} lignes de résultats de la requête affichée."
+  ],
+  [
+    "Antiquities I–XX, including Proem",
+    "Antiquités I–XX, proème compris"
+  ],
+  [
+    "Antiquities Proem and Books I–XX",
+    "Antiquités, proème et livres I–XX"
+  ],
+  [
+    "De excidio Hierosolymitano — Millet French",
+    "De excidio Hierosolymitano — Millet en français"
+  ],
+  [
+    "De excidio Hierosolymitano — Lauro Italian",
+    "De excidio Hierosolymitano — Lauro en italien"
+  ],
+  [
+    "chapter and paragraph",
+    "chapitre et paragraphe"
+  ],
+  [
+    "chapters and paragraphs",
+    "chapitres et paragraphes"
+  ],
+  [
+    "chapter-and-paragraph citation unit",
+    "unité de citation (chapitre et paragraphe)"
+  ],
+  [
+    "chapter-and-paragraph citation units",
+    "unités de citation (chapitre et paragraphe)"
+  ],
+  [
+    "French source passage",
+    "passage de la source française"
+  ],
+  [
+    "French source passages",
+    "passages de la source française"
+  ],
+  [
+    "Italian source passage",
+    "passage de la source italienne"
+  ],
+  [
+    "Italian source passages",
+    "passages de la source italienne"
+  ],
+  [
+    "source passage",
+    "passage de la source"
+  ],
+  [
+    "source passages",
+    "passages de la source"
+  ],
+  [
+    "gap",
+    "lacune"
+  ],
+  [
+    "omitted",
+    "omis"
+  ],
+  [
+    "illegible",
+    "illisible"
+  ],
+  [
+    "lost",
+    "perdu"
+  ],
+  [
+    "expected_operand",
+    "Indiquez un mot, une expression entre guillemets ou un groupe entre parenthèses."
+  ],
+  [
+    "unexpected_token",
+    "Vérifiez l’ordre des mots, des opérateurs et des parenthèses."
+  ],
+  [
+    "empty_query",
+    "Saisissez au moins un mot, une expression ou une requête booléenne."
+  ],
+  [
+    "unclosed_phrase",
+    "Fermez l’expression par un guillemet droit."
+  ],
+  [
+    "empty_phrase",
+    "Une expression entre guillemets doit contenir au moins un mot."
+  ],
+  [
+    "unexpected_character",
+    "Vérifiez les caractères de la requête, notamment les guillemets droits."
+  ],
+  [
+    "too_many_terms",
+    "La requête contient trop de termes. Réduisez le nombre de mots, y compris dans les expressions."
+  ],
+  [
+    "too_deeply_nested",
+    "Réduisez le nombre de parenthèses ou d’opérateurs NOT imbriqués."
+  ],
+  [
+    "empty_group",
+    "Placez un mot ou une expression à l’intérieur des parenthèses."
+  ],
+  [
+    "unclosed_group",
+    "Fermez la parenthèse ouvrante."
+  ],
+  [
+    "Query position {number}",
+    "Position dans la requête {number}"
+  ],
+  [
+    "Bamberg chapter",
+    "chapitre du manuscrit de Bamberg"
+  ],
+  [
+    "chapter/paragraph",
+    "chapitre ou paragraphe"
+  ],
+  [
+    "complete",
+    "complet"
+  ],
+  [
+    "uncertain",
+    "incertain"
+  ],
+  [
+    "abbreviated",
+    "abrégé"
+  ],
+  [
+    "unresolved",
+    "non résolu"
+  ],
+  [
+    "Currently indexed: {included}. Explicitly marked titles, citation labels and annotation notes are excluded from main-text matching. Choose Manuscript annotations in the Search in menu to search the notes separately. Source additions and untagged letters within the accepted Latin passages remain searchable, including inline Roman chapter letters.",
+    "Sont indexés les textes suivants : {included}. Les titres explicitement marqués, les repères de citation et les notes sont exclus de la recherche dans le texte principal. Choisissez « Annotations manuscrites » dans le menu pour interroger les notes séparément. Les ajouts et les lettres sans balisage dans les passages latins retenus restent interrogeables, y compris les lettres romaines marquant les chapitres dans le texte."
+  ]
+]

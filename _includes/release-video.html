@@ -5,8 +5,8 @@
 {% assign demo_fr = release_media | append: 'LatinJosephus_v3_Demo_fr.vtt' %}
 <section class="lj-release__section" id="video-demonstration" aria-labelledby="video-demonstration-title">
   <div class="lj-release__copy">
-    <h2 id="video-demonstration-title">See Latin Josephus 3.0 in action</h2>
-    <p>A brief guided tour of the project's parallel texts, connections between the <em>De excidio</em> and Josephus, medieval manuscript annotations, and cross-corpus searching.</p>
+    <h2 id="video-demonstration-title">{% if page.lang == 'fr' %}Démonstration de Latin Josephus 3.0{% else %}See Latin Josephus 3.0 in action{% endif %}</h2>
+    <p>{% if page.lang == 'fr' %}Une présentation des textes en regard, des parallèles entre le <em lang="la">De excidio</em> et Josèphe, des annotations manuscrites médiévales et de la recherche dans le corpus.{% else %}A brief guided tour of the project's parallel texts, connections between the <em>De excidio</em> and Josephus, medieval manuscript annotations, and cross-corpus searching.{% endif %}</p>
   </div>
 
   <figure class="lj-release__video-figure">
@@ -14,17 +14,17 @@
       width="1920" height="1080" controls playsinline preload="metadata" disablepictureinpicture
       poster="{{ demo_poster | relative_url }}">
       <source src="{{ demo_mp4 | relative_url }}" type="video/mp4">
-      <track kind="captions" src="{{ demo_en | relative_url }}" srclang="en" label="English captions" default>
-      <track kind="subtitles" src="{{ demo_fr | relative_url }}" srclang="fr" label="Sous-titres français">
-      <p><a href="{{ demo_mp4 | relative_url }}">Open the demonstration video</a>.</p>
+      <track kind="captions" src="{{ demo_en | relative_url }}" srclang="en" label="English captions"{% unless page.lang == "fr" %} default{% endunless %}>
+      <track kind="subtitles" src="{{ demo_fr | relative_url }}" srclang="fr" label="Sous-titres français"{% if page.lang == "fr" %} default{% endif %}>
+      <p><a href="{{ demo_mp4 | relative_url }}">{% if page.lang == 'fr' %}Ouvrir la vidéo de démonstration{% else %}Open the demonstration video{% endif %}</a>.</p>
     </video>
     <figcaption class="lj-release__caption" id="release-video-caption">
-      Latin Josephus 3.0 — A guided demonstration (1 min 48 sec). Narrated by Richard Matthew Pollard.
+      {% if page.lang == 'fr' %}Latin Josephus 3.0, démonstration (1 min 48 s). Narration de Richard Matthew Pollard en anglais.{% else %}Latin Josephus 3.0 — A guided demonstration (1 min 48 sec). Narrated by Richard Matthew Pollard.{% endif %}
     </figcaption>
   </figure>
 
   <details class="lj-release__copy lj-release__description lj-release__video-transcript">
-    <summary>Read the video transcript</summary>
+    <summary>{% if page.lang == 'fr' %}Lire la transcription de la vidéo{% else %}Read the video transcript{% endif %}</summary>
 
     <section lang="en" aria-labelledby="release-transcript-en">
       <h3 id="release-transcript-en">English transcript</h3>
@@ -122,8 +122,8 @@
   "@context": "https://schema.org",
   "@type": "VideoObject",
   "@id": {{ page.url | absolute_url | append: '#video-demonstration' | jsonify }},
-  "name": "Latin Josephus 3.0 — A Guided Demonstration",
-  "description": "A guided introduction to the project's textual comparisons, medieval annotations, and cross-corpus search.",
+  "name": "{% if page.lang == 'fr' %}Latin Josephus 3.0, démonstration{% else %}Latin Josephus 3.0 — A Guided Demonstration{% endif %}",
+  "description": "{% if page.lang == 'fr' %}Une présentation des comparaisons textuelles, des annotations médiévales et de la recherche dans le corpus.{% else %}A guided introduction to the project's textual comparisons, medieval annotations, and cross-corpus search.{% endif %}",
   "duration": "PT1M47.5S",
   "inLanguage": "en",
   "encodingFormat": "video/mp4",
