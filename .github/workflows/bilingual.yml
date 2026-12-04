@@ -1,0 +1,39 @@
+name: Bilingual site checks
+on:
+  push:
+    branches:
+      - feature/bilingual-fr
+  pull_request:
+    branches:
+      - v2-development
+
+permissions:
+  contents: read
+
+jobs:
+  localization:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch the corpus comparison baseline
+        run: git fetch --depth=1 origin f89d8e6edb6148cc8bfe4ce5f8c9db78c46ce108
+      - name: Check translation keys and routes
+        env:
+          LJ_BASELINE: f89d8e6edb6148cc8bfe4ce5f8c9db78c46ce108
+        run: node bin/check-localization.mjs
+      - name: Build the site locally on the runner
+        env:
+          JEKYLL_ENV: production
+        run: bundle exec jekyll build --destination _site --disable-disk-cache
+      - name: Verify bilingual output
+        run: node bin/check-localization.mjs --site _site
