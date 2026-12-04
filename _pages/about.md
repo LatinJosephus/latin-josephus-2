@@ -114,7 +114,7 @@ The Zenodo record’s **v1** label refers to the first deposit of the v3.0 corpu
 
 ## Bibliography associated with this project
 
--   Jean-Félix Aubé-Pronce and Richard Matthew Pollard, “Flavius Josephus: The Most Notable Historian for the Early Middle Ages,” _Pecia_, 28 (forthcoming, 2027): @-@. (DOI: [10.1484/J.PECIA.5.158288](https://doi.org/10.1484/J.PECIA.5.158288))
+-   Jean-Félix Aubé-Pronce and Richard Matthew Pollard, “Flavius Josephus: The Most Notable Historian for the Early Middle Ages,” _Pecia_, 28 (forthcoming, 2027). (DOI: [10.1484/J.PECIA.5.158288](https://doi.org/10.1484/J.PECIA.5.158288))
 -   Richard Matthew Pollard, “Flavius Josephus: A Carolingian Church Father?,” in Paul Hilliard and Karen Kletter (eds.), _A Companion to Josephus in the Medieval West_ (Leiden: Brill, 2024), pp. 61–93. (DOI: [10.1163/9789004684270_005](https://doi.org/10.1163/9789004684270_005))
 -   Richard Matthew Pollard and Anne-Gaëlle Weber, “[Le canon des Pères à l’époque carolingienne et la place de Flavius Josèphe](https://www.academia.edu/77271923/Le_canon_des_P%C3%A8res_%C3%A0_l_%C3%A9poque_carolingienne_et_la_place_de_Flavius_Jos%C3%A8phe),” _Revue d’études augustiniennes et patristiques_, 67.2 (2021) : 275-318.
 -   Jean-Félix Aubé-Pronce and Richard Matthew Pollard, “[Annotating Flavius Josephus in the Early Middle Ages: Early Impressions from Thousands of Notes](https://books.google.ca/books?id=DZMdEAAAQBAJ&pg=PA167&lpg=PA167),” _Medievalia et Humanistica_, 46 (2021): 167-200.

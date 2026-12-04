@@ -31,7 +31,7 @@ Un premier état de la traduction anglaise a été produit par IA directement à
 ## Comparaison avec Millet et version 1.1
 {: #comparison-with-millet-and-version-11}
 
-La version 1.0 a été comparée systématiquement à la [traduction française de Jean Millet (1556)]({% include local-url.html path='/texts/millet-1556/' %}). Les écarts ont été évalués sur le latin.
+La version 1.0 a été comparée systématiquement à la [traduction française de Jean Millet (1556)]({% include local-url.html path='/texts/millet-1556/' %}). Le texte latin a servi de référence pour examiner les écarts.
 
 Dans 292 cas répartis sur 204 passages, l’interprétation de Millet a été jugée moins convaincante au regard du latin. D’autres observations concernaient des interprétations également recevables, des différences possibles du texte latin sous-jacent ou des incertitudes de source et d’alignement. Seize passages de Millet ont amené à réexaminer la traduction anglaise. Ces cas constituent la catégorie B.
 
@@ -51,7 +51,7 @@ Pour les huit autres cas de la catégorie B, les notes de comparaison consignent
 ## Comparaison avec Lauro et version 1.2
 {: #comparison-with-lauro}
 
-La version 1.1 a été comparée systématiquement à la traduction italienne de Lauro (1544). Les écarts ont été évalués sur le latin.
+La version 1.1 a été comparée systématiquement à la traduction italienne de Lauro (1544). Le texte latin a servi de référence pour examiner les écarts.
 
 Dans **308 cas répartis sur 212 passages**, la traduction de Lauro a été jugée moins convaincante ou plus libre. Cette catégorie comprend les développements et les condensations, en plus des interprétations moins convaincantes. D’autres observations concernaient des interprétations également recevables, des différences possibles du texte latin sous-jacent ou des incertitudes de source et d’alignement. Six passages de Lauro ont conduit à réexaminer la traduction anglaise. Ce sont les cas de la catégorie B.
 

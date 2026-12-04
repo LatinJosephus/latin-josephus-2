@@ -9,7 +9,7 @@ nav: false
 nav_parent: /deh/
 ---
 
-Jean Millet, de Saint-Amour, a traduit en français le *De excidio Hierosolymitano* latin, longtemps attribué à Hégésippe. Ses *Les cinq livres de l’histoire d’Egesippe, contenans plusieurs guerres des Iuifs, & la ruine de Hierusalem* ont paru à Paris chez Guillaume Cavellat en 1556. Le colophon nomme l’imprimeur Benoist Prévost et porte la date du 17 janvier 1556.
+Jean Millet, de Saint-Amour, a traduit en français le *De excidio Hierosolymitano* latin, longtemps attribué à Hégésippe. Sa traduction a paru à Paris chez Guillaume Cavellat en 1556 sous le titre *Les cinq livres de l’histoire d’Egesippe, contenans plusieurs guerres des Iuifs, & la ruine de Hierusalem*. Le colophon nomme l’imprimeur Benoist Prévost et porte la date du 17 janvier 1556.
 
 [Lire Millet en regard du DEH latin]({% include local-url.html path='/deh/' %}?book=1&french=millet1556).
 

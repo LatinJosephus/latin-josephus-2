@@ -14,12 +14,12 @@ nav_parent: /texts/
 # Thomas Lodge · Traductions anglaises (1602)
 {: #thomas-lodge--english-translations-1602}
 
-Les *The famous and memorable workes of Iosephus* de Thomas Lodge ont paru à Londres en 1602. Le site présente ses traductions des *Antiquités*, de la *Guerre des Juifs* et du *Contre Apion*. Elles ont connu un succès important en Angleterre à l’époque moderne.[^lodge-reception]
+Les traductions de Thomas Lodge ont paru à Londres en 1602 sous le titre *The famous and memorable workes of Iosephus*. Le site présente celles des *Antiquités*, de la *Guerre des Juifs* et du *Contre Apion*. Elles ont connu un grand succès en Angleterre à l’époque moderne.[^lodge-reception]
 
 ## Traduction et sources
 {: #translation-and-sources}
 
-La [page de titre générale](https://quod.lib.umich.edu/e/eebo/A04680.0001.001/1:1?rgn=div1;view=fulltext) et la [page de titre propre à la *Guerre des Juifs*](https://quod.lib.umich.edu/e/eebo/A04680.0001.001/1:58?rgn=div1;view=fulltext) précisent que Lodge a traduit « out of the Latin, and French ». Ses dédicaces et son [adresse au lecteur](https://quod.lib.umich.edu/e/eebo/A04680.0001.001/1:3?rgn=div1;view=fulltext) laissent les éditions utilisées sans indication.
+La [page de titre générale](https://quod.lib.umich.edu/e/eebo/A04680.0001.001/1:1?rgn=div1;view=fulltext) et la [page de titre propre à la *Guerre des Juifs*](https://quod.lib.umich.edu/e/eebo/A04680.0001.001/1:58?rgn=div1;view=fulltext) précisent que Lodge a traduit « out of the Latin, and French ». Ses dédicaces et son [adresse au lecteur](https://quod.lib.umich.edu/e/eebo/A04680.0001.001/1:3?rgn=div1;view=fulltext) restent muettes sur les éditions utilisées.
 
 Le site reprend la [transcription d’EEBO-TCP](https://quod.lib.umich.edu/e/eebo/A04680.0001.001/1:1?rgn=div1;view=toc), diffusée sous [CC0](https://creativecommons.org/publicdomain/zero/1.0/). La graphie et les notes marginales de Lodge sont conservées.
 

@@ -20,7 +20,7 @@ The raw development build measured 2,411,617,065 bytes because it included the f
 
 The French editorial pages were reviewed against the English for titles, citation numbers, source links, dates and scholarly qualifications. The original titles of publications, shelfmarks, Latin readings, abbreviations and textual-family labels are retained. The catalogue uses localized presentation fields for descriptions and notes while retaining the corresponding identifiers, evidence and references. The historical release examples use the same passage and search parameters in the localized readers.
 
-The *Pecia* notice gives 2027 as the expected year. The English source still gives `@-@` for pagination. The French text omits that placeholder. Add the verified page range to both notices when available. The substantive DEH commentary is identified as English. Existing Latin, Greek, English, French and Italian text editions retain their original language and attribution.
+The English and French *Pecia* notices give 2027 as the expected year. Add the verified page range to both notices when available. The substantive DEH commentary is identified as English. Existing Latin, Greek, English, French and Italian text editions retain their original language and attribution.
 
 ## Preview and publication
 

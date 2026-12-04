@@ -19,7 +19,7 @@ Cette notice présente les traductions anglaises des *Antiquités judaïques*, d
 ## Traduction et source
 {: #translation-and-source}
 
-Les *The Genuine Works of Flavius Josephus, the Jewish Historian* de William Whiston ont paru à Londres en 1737. La page de titre indique que la traduction a été faite sur le grec. [Lire le texte numérique sur LacusCurtius](https://penelope.uchicago.edu/josephus/).
+L’ouvrage de William Whiston, *The Genuine Works of Flavius Josephus, the Jewish Historian*, a paru à Londres en 1737. La page de titre indique que la traduction a été faite sur le grec. [Lire le texte numérique sur LacusCurtius](https://penelope.uchicago.edu/josephus/).
 
 [Consulter une impression postérieure (Auburn et Rochester, Alden and Beardsley, 1856) sur Internet Archive](https://archive.org/details/worksofflaviusj00joseuoft).
 

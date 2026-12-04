@@ -29,7 +29,7 @@ Le site réunit les transcriptions et éditions des quatre œuvres latines trans
 - Les *Antiquités judaïques*, en vingt livres, traduites au VIᵉ siècle sous la direction de Cassiodore. **Texte intégral**.
 - La *Guerre des Juifs*, dans sa traduction littérale en sept livres, réalisée vers 400. **Texte intégral**.
 - Le *Contre Apion*, en deux livres, traduit à la même époque que les *Antiquités*. **Texte intégral**.
-- Le *De excidio Hierosolymitano* (DEH, *Sur la ruine de Jérusalem*), un remaniement en profondeur de la *Guerre des Juifs* en cinq livres. Attribué à Josèphe jusqu’en 825 au moins, puis à « Hégésippe », il est également connu sous le nom de Pseudo-Hégésippe. **Texte intégral**.
+- Le *De excidio Hierosolymitano* (DEH, *Sur la ruine de Jérusalem*), un remaniement en profondeur de la *Guerre des Juifs* en cinq livres. Le texte fut attribué à Josèphe jusqu’en 825 au moins, puis à « Hégésippe ». On désigne aujourd’hui son auteur sous le nom de Pseudo-Hégésippe. **Texte intégral**.
 
 Des traductions sont proposées pour chacun de ces textes. Le site reproduit également la quasi-totalité des annotations manuscrites du haut Moyen Âge qui les accompagnent.
 
@@ -111,8 +111,8 @@ La mention **v1** dans la notice Zenodo désigne le premier dépôt du corpus de
 ## Bibliographie du projet
 {: #bibliography-associated-with-this-project}
 
--   Jean-Félix Aubé-Pronce et Richard Matthew Pollard, “Flavius Josephus: The Most Notable Historian for the Early Middle Ages,” _Pecia_, 28 (à paraître en 2027). (DOI: [10.1484/J.PECIA.5.158288](https://doi.org/10.1484/J.PECIA.5.158288))
--   Richard Matthew Pollard, “Flavius Josephus: A Carolingian Church Father?,” in Paul Hilliard and Karen Kletter (dir.), _A Companion to Josephus in the Medieval West_ (Leyde, Brill, 2024), pp. 61–93. (DOI: [10.1163/9789004684270_005](https://doi.org/10.1163/9789004684270_005))
+-   Jean-Félix Aubé-Pronce et Richard Matthew Pollard, « Flavius Josephus: The Most Notable Historian for the Early Middle Ages », _Pecia_, 28 (à paraître en 2027). (DOI : [10.1484/J.PECIA.5.158288](https://doi.org/10.1484/J.PECIA.5.158288))
+-   Richard Matthew Pollard, « Flavius Josephus: A Carolingian Church Father? », dans Paul Hilliard et Karen Kletter (dir.), _A Companion to Josephus in the Medieval West_ (Leyde, Brill, 2024), p. 61–93. (DOI : [10.1163/9789004684270_005](https://doi.org/10.1163/9789004684270_005))
 -   Richard Matthew Pollard et Anne-Gaëlle Weber, “[Le canon des Pères à l’époque carolingienne et la place de Flavius Josèphe](https://www.academia.edu/77271923/Le_canon_des_P%C3%A8res_%C3%A0_l_%C3%A9poque_carolingienne_et_la_place_de_Flavius_Jos%C3%A8phe),” _Revue d’études augustiniennes et patristiques_, 67.2 (2021) : 275-318.
 -   Jean-Félix Aubé-Pronce et Richard Matthew Pollard, “[Annotating Flavius Josephus in the Early Middle Ages: Early Impressions from Thousands of Notes](https://books.google.ca/books?id=DZMdEAAAQBAJ&pg=PA167&lpg=PA167),” _Medievalia et Humanistica_, 46 (2021): 167-200.
 -   Richard Matthew Pollard, “[Flavius Josephus: The Most Influential Classical Historian of the Early Middle Ages](https://www.cambridge.org/core/books/abs/writing-the-early-medieval-west/flavius-josephus-the-most-influential-classical-historian-of-the-early-middle-ages/7084D4986AD317026EE0B5DE7D5FB9B5),” in _Writing the Early Medieval West. Studies in Honour of Rosamond McKitterick_, eds. C. West and E. Screen (Cambridge, Cambridge University Press, 2018), 15-32.
