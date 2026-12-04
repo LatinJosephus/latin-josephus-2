@@ -36,15 +36,19 @@
   }
 
   // These existing controls are local to the view and have no URL parameter.
-  const viewControls = ["english-pane-select", "greek-pane-select", "highlight-annotations"];
+  const viewControls = [
+    ["english-pane-select", "checked"], ["greek-pane-select", "checked"],
+    ["highlight-annotations", "checked"], ["ms-filter-query", "value"],
+    ["ms-filter-work", "value"], ["ms-filter-online", "value"]
+  ];
   const stateKey = "lj-language-view";
 
   function rememberControls(target) {
     try {
       const settings = {};
-      for (const id of viewControls) {
+      for (const [id, field] of viewControls) {
         const control = document.getElementById(id);
-        if (control && !control.disabled) settings[id] = control.checked;
+        if (control && !control.disabled) settings[id] = control[field];
       }
       sessionStorage.setItem(stateKey, JSON.stringify({target, settings}));
     } catch {
@@ -57,9 +61,9 @@
       const state = JSON.parse(sessionStorage.getItem(stateKey));
       if (state?.target !== window.location.href) return;
       sessionStorage.removeItem(stateKey);
-      for (const id of viewControls) {
+      for (const [id, field] of viewControls) {
         const control = document.getElementById(id);
-        if (control && typeof state.settings[id] === "boolean") control.checked = state.settings[id];
+        if (control && typeof state.settings[id] === typeof control[field]) control[field] = state.settings[id];
       }
     } catch {
       // The selected reading view can be reconstructed from its URL.

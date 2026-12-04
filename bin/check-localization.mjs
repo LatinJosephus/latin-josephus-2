@@ -133,7 +133,7 @@ for (const page of french) {
   assert(!translations.has(page.translationOf), "Duplicate translation: " + page.translationOf);
   translations.add(page.translationOf);
 }
-for (const route of ["/", "/deh/", "/antiquities/", "/bellum-judaicum/", "/contra-apionem/", "/antiquities/weiss-22/", "/search/"]) {
+for (const route of ["/", "/deh/", "/antiquities/", "/bellum-judaicum/", "/contra-apionem/", "/antiquities/weiss-22/", "/search/", "/manuscripts/", "/library-catalogues/"]) {
   assert(translations.has(route), "Missing bilingual reader route: " + route);
 }
 
@@ -199,6 +199,15 @@ if (process.env.LJ_BASELINE) {
   assert.equal(changed.stdout.trim(),"","Changes to authoritative data require separate review");
   const baselineComparison = spawnSync("git", ["show", process.env.LJ_BASELINE + ":texts/latin-bellum-judaicum/comparison/index.html"],
     {encoding: "utf8", maxBuffer: 5 * 1024 * 1024});
+  const baselineManuscripts = spawnSync("git", ["show", process.env.LJ_BASELINE + ":_pages/manuscripts.html"],
+    {encoding: "utf8", maxBuffer: 3 * 1024 * 1024});
+  assert.equal(baselineManuscripts.status, 0, baselineManuscripts.stderr);
+  const manuscriptRows = source => Array.from(source.matchAll(/<tr id="ljm-[A-Z][0-9]+"[^>]*>[\s\S]*?<\/tr>/g), record =>
+    record[0].replaceAll("\r\n", "\n").replaceAll("{{ lj.ms_notes }}", "Notes and references"));
+  const originalRows = manuscriptRows(baselineManuscripts.stdout);
+  assert.equal(originalRows.length, 556);
+  assert.deepEqual(manuscriptRows(read("_includes/manuscript-catalogue.html")), originalRows,
+    "Bilingual catalogue changed the manuscript rows");
   assert.equal(baselineComparison.status, 0, baselineComparison.stderr);
   const collation = baselineComparison.stdout.match(/<script type="application\/json" id="collation-data">([\s\S]*?)<\/script>/)?.[1];
   assert.equal(read("_includes/bellum-comparison-data.json").trim(), collation?.trim(),

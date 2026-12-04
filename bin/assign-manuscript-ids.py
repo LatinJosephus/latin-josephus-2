@@ -110,7 +110,7 @@ def main():
 
     handle.close()
     try:
-        count, added = assign(root / "_pages/manuscripts.html", registry)
+        count, added = assign(root / "_includes/manuscript-catalogue.html", registry)
         print(f"{count} catalogue records, {added} new manuscript IDs.")
     finally:
         lock.unlink()

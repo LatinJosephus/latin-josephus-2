@@ -1,0 +1,623 @@
+{%- assign lj_lang = page.lang | default: 'en' -%}
+<link rel="stylesheet" href="{{ '/assets/manuscripts/catalogue.css' | relative_url }}">
+<section class="ljm early-library-catalogues" aria-labelledby="library-catalogues-heading">
+  <header class="ljm-heading">
+    <p class="ljm-project">{% if lj_lang == 'fr' %}Projet Latin Josephus{% else %}Latin Josephus Project{% endif %}</p>
+    <h1 id="library-catalogues-heading">{% if lj_lang == 'fr' %}Josèphe et Hégésippe dans les catalogues de bibliothèques jusqu’aux environs de l’an mil{% else %}Josephus and Hegesippus in library catalogues to c. 1000{% endif %}</h1>
+    <p class="ljm-intro">{% if lj_lang == 'fr' %}Les mentions de Josèphe et d’Hégésippe dans les listes de livres, inventaires et actes de donation du haut Moyen Âge.{% else %}Entries for Josephus and Hegesippus in early medieval booklists, inventories and records of gifts.{% endif %}</p>
+  </header>
+  <div class="ljm-conventions">
+    <p>{% if lj_lang == 'fr' %}Les dates se rapportent aux listes. Certaines fourchettes chronologiques s’étendent au-delà de l’an mil. Les citations latines suivent les éditions indiquées.{% else %}Dates refer to the lists and include ranges that cross 1000. The Latin quotations follow the editions cited.{% endif %}</p>
+    <p>{% if lj_lang == 'fr' %}<strong>MBKDS</strong> abrège <i lang="de">Mittelalterliche Bibliothekskataloge Deutschlands und der Schweiz</i> et <strong>MBKÖ</strong>, <i lang="de">Mittelalterliche Bibliothekskataloge Österreichs</i>. Häse (2002) renvoie à <i lang="de">Mittelalterliche Bücherverzeichnisse aus Kloster Lorsch</i>.{% else %}<strong>MBKDS</strong> stands for <i>Mittelalterliche Bibliothekskataloge Deutschlands und der Schweiz</i> and <strong>MBKÖ</strong> for <i>Mittelalterliche Bibliothekskataloge Österreichs</i>. Häse (2002) refers to <i>Mittelalterliche Bücherverzeichnisse aus Kloster Lorsch</i>.{% endif %}</p>
+    <p><a href="#catalogue-key">{% if lj_lang == 'fr' %}Consulter le répertoire complet des catalogues{% else %}See the full catalogue key{% endif %}</a></p>
+  </div>
+
+  <h2 id="catalogue-entries">{% if lj_lang == 'fr' %}Mentions dans les catalogues{% else %}Catalogue entries{% endif %}</h2>
+  <div class="ljm-table-scroll table-responsive" role="region" aria-labelledby="catalogue-entries" tabindex="0">
+    <table class="catalogue-entries-table">
+      <caption class="sr-only">{% if lj_lang == 'fr' %}Mentions de Josèphe et d’Hégésippe dans les catalogues{% else %}Catalogue entries for Josephus and Hegesippus{% endif %}</caption>
+      <colgroup><col class="ljm-col-ms"><col class="catalogue-date-col"><col></colgroup>
+      <thead>
+        <tr><th scope="col">Catalogue</th><th scope="col">Date</th><th scope="col">{% if lj_lang == 'fr' %}Mention et référence{% else %}Entry and reference{% endif %}</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><a class="ljm-name" href="#catalogue-reichenau-1">Reichenau 1</a></th>
+          <td class="text-nowrap">821–822</td>
+          <td><div><i lang="la">[De opusculis sancti Cypriani episcopi] ... Item eiusdem de bello Judaico libri V excerpti de historia Josephi.</i></div><div><i lang="la">De libris Josephi. Historiae antiquitatum Josephi libri XI in codice I. Item eiusdem Judaicae captivitatis libri VIII in codice I.</i></div>
+            <div class="small mt-1 ljm-repository"><a href="https://publikationen.badw.de/de/004460923">Lehmann, <i>MBKDS</i> 1, 246.25–26 and 247.27–29</a>.</div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="ljm-name" href="#catalogue-reichenau-2">Reichenau 2</a></th>
+          <td class="text-nowrap">822–838</td>
+          <td><div><i lang="la">Istoria Josephi, XIV libri in codice uno.</i></div>
+            <div class="small mt-1 ljm-repository"><a href="https://publikationen.badw.de/de/004460923">Lehmann, <i>MBKDS</i> 1, 254.7</a>.</div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="ljm-name" href="#catalogue-reichenau-4">Reichenau 4</a></th>
+          <td class="text-nowrap">822–838</td>
+          <td><div><i lang="la">Hunzo presbyter dedit librum I similiter et I lectionarium et librum istoriae Josephi et caetera in volumine I.</i></div>
+            <div class="small mt-1 ljm-repository"><a href="https://publikationen.badw.de/de/004460923">Lehmann, <i>MBKDS</i> 1, 256.29–31</a>.</div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="ljm-name" href="#catalogue-lorsch-1">Lorsch 1</a></th>
+          <td class="text-nowrap">{% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}830</td>
+          <td><div><i lang="la">Libri antiquitatis Iosephi historiographi a duodecimo libro usque in nonum decimum.</i></div>
+            <div class="small mt-1 ljm-repository">{% if lj_lang == 'fr' %}La mention a été ajoutée par une autre main, probablement contemporaine.{% else %}A different, probably contemporary hand added the entry.{% endif %}</div>
+            <div class="small mt-1 ljm-repository"><a href="https://d-nb.info/964139979">Häse (2002), p. 98, A 98</a>.</div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="ljm-name" href="#catalogue-saint-wandrille-2">Saint-Wandrille 2</a></th>
+          <td class="text-nowrap">{% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}830</td>
+          <td><div><i lang="la">historiarum Iosephi volumen unum</i></div>
+            <div class="small mt-1 ljm-repository">{% if lj_lang == 'fr' %}Don d’Anségise.{% else %}Gift of Ansegisus.{% endif %}</div>
+            <div class="small mt-1 ljm-repository"><a href="https://www.dmgh.de/mgh_ss_rer_germ_28/index.htm#page/54/mode/1up">Loewenfeld, <i>MGH SS rer. Germ.</i> 28, p. 54</a>.</div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="ljm-name" href="#catalogue-saint-riquier">Saint-Riquier</a></th>
+          <td class="text-nowrap">831</td>
+          <td><div><i lang="la">Josephus plenarius</i></div>
+            <div class="small mt-1 ljm-repository">Hariulf III.3, ed. Lot (1894), p. 93.</div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="ljm-name" href="#catalogue-bobbio">Bobbio</a></th>
+          <td class="text-nowrap">833–915</td>
+          <td><div><i lang="la">Lib(ros) Egesipi ii.</i></div><div><i lang="la">Lib(rum) Joseppi Historiographi i.</i></div>
+            <div class="small mt-1 ljm-repository">Tosi, <i>Archivum Bobiense</i> (1984–85), pp. 141 and 145, nos. 258–259 and 516. Modena, Biblioteca Estense Universitaria, Archivio Muratoriano, filza 23, fasc. 3a, fol. 51.</div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="ljm-name" href="#catalogue-murbach">Murbach</a></th>
+          <td class="text-nowrap">{% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}840–850</td>
+          <td><div><i lang="la">Iosephu(m) Antiquitatu(m) et Iudaice captiuitat(i)s li(bri) XVIIII</i></div><div><i lang="la">¶ Egesippi li(bri) V</i></div>
+            <div class="small mt-1 ljm-repository">Milde, <i>Der Bibliothekskatalog des Klosters Murbach</i> (1968), p. 47, nos. 270–272. <a href="https://arca.irht.cnrs.fr/ark:/63955/md89r207x154">Colmar, Archives départementales du Haut-Rhin, {% if lj_lang == 'fr' %}premier cartulaire de Murbach{% else %}Murbach cartulary 1{% endif %}</a>.</div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="ljm-name" href="#catalogue-lorsch-4">Lorsch 4</a></th>
+          <td class="text-nowrap">{% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}850</td>
+          <td><div><i lang="la">Isyppi l&lt;i&gt;bri V de eodem historiographo in uno codice</i></div>
+            <div class="small mt-1 ljm-repository">{% if lj_lang == 'fr' %}Deux lignes effacées précèdent la mention.{% else %}Two erased lines precede the entry.{% endif %}</div>
+            <div class="small mt-1 ljm-repository"><a href="https://d-nb.info/964139979">Häse (2002), p. 169, D 17</a>. <a href="https://digi.vatlib.it/view/bav_pal_lat_57/0005">Vatican, Pal. lat. 57, fol. 1r</a>.</div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="ljm-name" href="#catalogue-st-gallen-2">{% if lj_lang == 'fr' %}Saint-Gall 2{% else %}St. Gallen 2{% endif %}</a></th>
+          <td class="text-nowrap">841–872</td>
+          <td><div><i lang="la">Josephi de antiquitate Judaica libros XII in volumine I.</i></div><div><i lang="la">Item libros IIII in volumine uno.</i></div><div><i lang="la">Item eiusdem de bello Judaico libros VII in volumine I.</i></div>
+            <div class="small mt-1 ljm-repository"><a href="https://publikationen.badw.de/de/004460923">Lehmann, <i>MBKDS</i> 1, 84.19–22</a>. St. Gallen, Cod. Sang. 267, pp. 25–28.</div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="ljm-name" href="#catalogue-st-gallen-1">{% if lj_lang == 'fr' %}Saint-Gall 1{% else %}St. Gallen 1{% endif %}</a></th>
+          <td class="text-nowrap">850–880</td>
+          <td><div><i lang="la">Egesippi libri V excerpti de istoria Joseppi, volumen I.</i></div><div><i lang="la">In volumine I Josepi hystoriarum antiquitatis Judaicae libri XII. In alio volumine eiusdem hystoriographi de bello Judaico libri VII. Item in tertio libri IIII.</i></div>
+            <div class="small mt-1 ljm-repository">{% if lj_lang == 'fr' %}Les mentions de Josèphe à la p. 81 sont ajoutées.{% else %}The Josephus entries on p. 81 are an addition.{% endif %}</div>
+            <div class="small mt-1 ljm-repository"><a href="https://publikationen.badw.de/de/004460923">Lehmann, <i>MBKDS</i> 1, 76.15 and 81.12–13</a>. St. Gallen, Cod. Sang. 728.</div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="ljm-name" href="#catalogue-reichenau-6">Reichenau 6</a></th>
+          <td class="text-nowrap">851–900</td>
+          <td><div><i lang="la">Josephus, volumina IIII.</i></div><div><i lang="la">Sanctus Cyprianus de hystoria Josephi volumen.</i></div>
+            <div class="small mt-1 ljm-repository"><a href="https://publikationen.badw.de/de/004460923">Lehmann, <i>MBKDS</i> 1, 265.22 and 265.24–25</a>.</div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="ljm-name" href="#catalogue-lorsch-3">Lorsch 3</a></th>
+          <td class="text-nowrap">{% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}860</td>
+          <td><div><i lang="la">Historia Iosephi, libri XI in uno codice</i></div><div><i lang="la">Isyppi libri V de eodem historiographo in uno codice</i></div><div><i lang="la">Item libri antiquitatum Iosephi historiographi a duodecimo usque in nonum decimum in uno codice</i></div>
+            <div class="small mt-1 ljm-repository"><a href="https://d-nb.info/964139979">Häse (2002), p. 137, Ca 94–95 and Ca 110</a>.</div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="ljm-name" href="#catalogue-wulfad-of-rheims">{% if lj_lang == 'fr' %}Vulfad de Reims{% else %}Wulfad of Rheims{% endif %}</a></th>
+          <td class="text-nowrap">{% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}860</td>
+          <td><div><i lang="la">[1] Historia losephi</i></div><div><i lang="la">[2] Historia Aegesyppi</i></div>
+            <div class="small mt-1 ljm-repository">Allen, “Le catalogue de la bibliothèque de Vulfad” (2015), p. 163.</div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="ljm-name" href="#catalogue-cambrai">Cambrai</a></th>
+          <td class="text-nowrap">901–1000</td>
+          <td><div><i lang="la">Joseppus</i></div>
+            <div class="small mt-1 ljm-repository"><a href="https://books.google.ca/books?id=NI3PAAAAMAAJ&amp;pg=PR7">Molinier, <i>Catalogue général</i>, 17, p. vii</a>. Cambrai, Bibliothèque municipale, ms. 685, fol. 1.</div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="ljm-name" href="#catalogue-freising-6">Freising 6</a></th>
+          <td class="text-nowrap">951–1000</td>
+          <td><div><i lang="la">Istos uero non habemus freholfum. Josuphum alquinum martianum Terrentium</i></div>
+            <div class="small mt-1 ljm-repository">{% if lj_lang == 'fr' %}Josèphe figure parmi les livres qui manquaient à la bibliothèque.{% else %}Josephus appears among the books the library lacked.{% endif %}</div>
+            <div class="small mt-1 ljm-repository">Daniel (1973), p. 50. <a href="https://www.digitale-sammlungen.de/view/bsb00065393?page=68%2C69">Munich, Clm 6399, fol. 32v</a>.</div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a class="ljm-name" href="#catalogue-novalesa-st-peter-st-andrew">{% if lj_lang == 'fr' %}Novalaise, Saints-Pierre-et-André{% else %}Novalesa, St. Peter &amp; St. Andrew{% endif %}</a></th>
+          <td class="text-nowrap">981–1000</td>
+          <td><div><i lang="la">Iosephum .1.</i></div>
+            <div class="small mt-1 ljm-repository"><a href="https://archive.org/details/memoriedellareal250real/page/132/mode/1up">Cipolla (1901), 132.18</a>.</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="doubtful-identification">{% if lj_lang == 'fr' %}Identification incertaine{% else %}Doubtful identification{% endif %}</h2>
+  <p><strong><a href="#catalogue-passau">Passau</a>, {% if lj_lang == 'fr' %}8 septembre 903.</strong> La mention comprend <i lang="la">enigmata Simphosii et Althelmi et Ioseppi</i>. Manitius (1907), p. 663, identifie <i lang="la">Ioseppus</i> à Joseph Scottus. Dorofeeva (2023), p. 60, propose l’<i lang="la">Hypomnesticon</i> de Josephus Christianus.{% else %}8 September 903.</strong> The entry includes <i lang="la">enigmata Simphosii et Althelmi et Ioseppi</i>. Manitius (1907), p. 663, identifies <i lang="la">Ioseppus</i> as Joseph Scottus. Dorofeeva (2023), p. 60, proposes the <i>Hypomnesticon</i> of Josephus Christianus.{% endif %} <a href="https://mbk.badw.de/en/publications.html">Ineichen-Eder, <i>MBKDS</i> 4.1, 26.65–66</a>. <a href="https://www.arc-humanities.org/9781802700022/reading-nature-in-the-early-middle-ages/">Dorofeeva, <i>Reading Nature in the Early Middle Ages</i></a>.</p>
+
+  <section class="ljm-bibliography" aria-labelledby="catalogue-key">
+    <h2 id="catalogue-key">{% if lj_lang == 'fr' %}Répertoire des catalogues{% else %}Catalogue key{% endif %}</h2>
+    <p>{% if lj_lang == 'fr' %}Le répertoire rassemble les 89 catalogues compris dans la période étudiée. Les numéros distinguent les listes provenant d’un même lieu. Les mentions recensées concernent Josèphe ou Hégésippe.{% else %}The key lists all 89 catalogues in the survey’s date range. The numbers distinguish separate booklists associated with the same place. Results refer to entries for Josephus or Hegesippus.{% endif %}</p>
+    <p class="small">{% if lj_lang == 'fr' %}Les descriptions des listes numérotées s’appuient sur les éditions citées et sur la{% else %}Descriptions of the numbered booklists draw on the cited editions and{% endif %} <a href="https://www.leges.uni-koeln.de/en/mss/witnessed/"><i>Bibliotheca legum</i></a>.</p>
+    <nav aria-label="{% if lj_lang == 'fr' %}Répertoire par nom de catalogue{% else %}Catalogue key by name{% endif %}">
+      <ul class="list-inline">
+        <li class="list-inline-item"><a href="#catalogues-a-f">A–F</a></li>
+        <li class="list-inline-item"><a href="#catalogues-g-l">G–L</a></li>
+        <li class="list-inline-item"><a href="#catalogues-m-r">M–R</a></li>
+        <li class="list-inline-item"><a href="#catalogues-s-y">S–Y</a></li>
+      </ul>
+    </nav>
+    <h3 class="h5 mt-3" id="catalogues-a-f">A–F</h3>
+    <ul class="list-unstyled catalogue-key-list">
+      <li class="mb-3" id="catalogue-abellar-ss-cosmas-and-damian" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Abellar, Saints-Côme-et-Damien{% else %}Abellar, SS Cosmas and Damian{% endif %}</strong> (927) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres donnés par Cixila II.{% else %}Books donated by Cixila II.{% endif %}</div>
+        <div class="small"><a href="https://archive.org/details/iglesiasmozrab01gmuoft/page/348/mode/1up">Gômez-Moreno, <i>Iglesias mozârabes</i> I (1919), p. 348</a>. León, Archivo Catedral, Tombo de León.</div>
+      </li>
+      <li class="mb-3" id="catalogue-augsburg-cathedral" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Augsbourg, cathédrale{% else %}Augsburg, cathedral{% endif %}</strong> (981–1000) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres empruntés ou mis en gage par Froumund.{% else %}Books borrowed or pledged by Froumund.{% endif %}</div>
+        <div class="small"><a href="https://www.dmgh.de/mgh_epp_sel_3/index.htm">Strecker, <i>Die Tegernseer Briefsammlung</i>, <i>MGH Epp. Sel.</i> 3 (1925), p. 18</a>. Munich, BSB, Clm 19412.</div>
+      </li>
+      <li class="mb-3" id="catalogue-bamberg" tabindex="-1">
+        <strong>Bamberg</strong> ({% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}1000) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Liste des livres de l’empereur Otton III.{% else %}Booklist of Emperor Otto III.{% endif %}</div>
+        <div class="small"><a href="https://mbk.badw.de/en/publications.html">Ruf 1939, <i>MBKDS</i> 3.3, 339–340 (&quot;Bücherverzeichnis Kaiser Ottos III. um 1000&quot;)</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-bobbio" tabindex="-1">
+        <strong>Bobbio</strong> (833–915) <span class="small">{% if lj_lang == 'fr' %}· Mention relevée{% else %}· Entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Catalogue de la bibliothèque de l’abbaye, avec mention de la donation de Dungal.{% else %}Abbey library catalogue, including the record of Dungal’s donation.{% endif %}</div>
+        <div class="small">Tosi, <i>Archivum Bobiense</i> (1984–85), pp. 135–152 [197–214]. Modena, Biblioteca Estense Universitaria, Archivio Muratoriano, filza 23, fasc. 3a, fol. 51.</div>
+      </li>
+      <li class="mb-3" id="catalogue-brescia-ss-faustinus-and-jovita" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Brescia, Saints-Faustin-et-Jovite{% else %}Brescia, SS Faustinus and Jovita{% endif %}</strong> (964) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Inventaire des biens et des livres.{% else %}Inventory of property and books.{% endif %}</div>
+        <div class="small">Bischoff, &quot;Das Güterverzeichnis des Klosters SS. Faustino e Giovita in Brescia aus dem Jahre 964&quot; (1972). Munich, BSB, Clm 14420-VII.</div>
+      </li>
+      <li class="mb-3" id="catalogue-caabeiro-st-john" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Caabeiro, Saint-Jean{% else %}Caabeiro, St John{% endif %}</strong> (936?) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres et autres biens donnés à Saint-Jean.{% else %}Books and other goods donated to St John’s.{% endif %}</div>
+        <div class="small"><a href="https://archive.org/details/historiadelasant02lpez/page/122/mode/2up">Lopez Ferreiro (1898), <i>Historia de la Santa a.m. iglesia de Santiago de Compostela</i>, vol. 2, app., 123</a>. Soaserra, Archivo Parroquial, Tumbo de Caaveiro.</div>
+      </li>
+      <li class="mb-3" id="catalogue-cambrai" tabindex="-1">
+        <strong>Cambrai</strong> (901–1000) <span class="small">{% if lj_lang == 'fr' %}· Mention relevée{% else %}· Entry recorded{% endif %}</span>
+        <div class="small"><a href="https://books.google.ca/books?id=NI3PAAAAMAAJ&amp;pg=PR7">Molinier, <i>Catalogue général des manuscrits des bibliothèques publiques de France</i>, 17, pp. vii–viii</a>. Cambrai, Bibliothèque municipale, ms. 685, fol. 1.</div>
+      </li>
+      <li class="mb-3" id="catalogue-canterbury-aethelstan" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Canterbury ? (Æthelstan){% else %}Canterbury? (Aethelstan){% endif %}</strong> (951–1000) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Liste de livres d’Æthelstan.{% else %}List of Æthelstan’s books.{% endif %}</div>
+        <div class="small">Lapidge, &quot;Surviving Booklists&quot; (1985), 51. London, BL, Cotton Domitian i-II.</div>
+      </li>
+      <li class="mb-3" id="catalogue-celanova-st-saviour" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Celanova, Saint-Sauveur{% else %}Celanova, St Saviour{% endif %}</strong> (942) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres donnés par saint Rudesind.{% else %}Books donated by St Rudesind.{% endif %}</div>
+        <div class="small"><a href="https://archive.org/details/handschriftensch00beer/page/124/mode/2up">Beer, <i>Handschriftenschätze Spaniens</i>, no. 95, 124</a>. Madrid, AHN, Cod. 986 B, Tumbo de Celanova.</div>
+      </li>
+      <li class="mb-3" id="catalogue-charlemagne-s-palace-library" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Bibliothèque du palais de Charlemagne (?){% else %}Charlemagne’s palace library (?){% endif %}</strong> (781–800) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small">Villa (1995) &quot;Die Horazüberlieferung und die &quot;Bibliothek Karls des Großen&quot;, <i>DA</i> 51, 31–32. Berlin, Diez 66.</div>
+      </li>
+      <li class="mb-3" id="catalogue-chelles-metz" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Chelles ? Metz ?{% else %}Chelles? Metz?{% endif %}</strong> (981–1020) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small"><a href="https://archive.org/details/diehandschriften12preu/page/34/mode/2up?q=iosephi">Rose (1893), 34</a>. Berlin, Staatsbibliothek, Phillipps 1657, fol. 188v.</div>
+      </li>
+      <li class="mb-3" id="catalogue-clermont-ferrand" tabindex="-1">
+        <strong>Clermont-Ferrand</strong> (981–1000) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Inventaire du trésor de la cathédrale.{% else %}Inventory of the cathedral treasury.{% endif %}</div>
+        <div class="small"><a href="https://www.jstor.org/stable/41744129">Douet-d'Arcq (1853), &quot;Inventaire du trésor de la cathédrale de Clermont-Ferrand&quot;, <i>Revue Archéologique</i> 10 (1853): 172–174</a>. Arch. dep. du Puy-de-Döme, Fonds de la cathedr. Arm. 18, sac. A, cote 6.</div>
+      </li>
+      <li class="mb-3" id="catalogue-cologne-1" tabindex="-1">
+        <strong>Cologne 1</strong> (833) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small"><a href="https://www.tertullian.org/articles/decker_cologne/decker_cologne.htm">Decker, <i>Die Hildebold’sche Manuskriptensammlung</i></a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-cologne-2" tabindex="-1">
+        <strong>Cologne 2</strong> (801–850) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small">Dümmler, &quot;Cölner bücherkatalog&quot;, <i>ZfdA</i> 19 (1876): 466–467.</div>
+      </li>
+      <li class="mb-3" id="catalogue-cordoba" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Cordoue{% else %}Córdoba{% endif %}</strong> (841–860) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres reçus par Euloge et donnés à la cathédrale de Cordoue.{% else %}Books received by Eulogius and given to Córdoba Cathedral.{% endif %}</div>
+        <div class="small"><a href="https://archive.org/details/corpusscriptorum0001gilj/page/334/mode/2up"><i>Vita Eulogii</i>, c. 9, ed. Gil, <i>CSM</i> 1: 335–336. trans. Wolf, pp. 133–134</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-cremona-cathedral" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Crémone, cathédrale{% else %}Cremona, cathedral{% endif %}</strong> (984) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Inventaire dressé sur ordre de l’évêque Odelricus.{% else %}Inventory ordered by Bishop Odelricus.{% endif %}</div>
+        <div class="small"><a href="https://www.google.ca/books/edition/Codex_diplomaticus_Langobardiae/wGBfAAAAcAAJ?hl=en&amp;gbpv=1&amp;pg=PA1441">Ed. Francesco Robolotti, <i>Codex diplomaticus Langobardus</i> (1873), p. 1442–1445</a>. Ex autographo in Arch. Episc. Cremonae.</div>
+      </li>
+      <li class="mb-3" id="catalogue-cysoing" tabindex="-1">
+        <strong>Cysoing</strong> ({% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}865) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Liste de livres dans un acte de donation.{% else %}Booklist in a record of a donation.{% endif %}</div>
+        <div class="small"><a href="https://archive.org/details/cartulairedelabb00cyso/page/4/mode/2up">De Coussemaker 1880, 5–6</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-echternach" tabindex="-1">
+        <strong>Echternach</strong> (981–1020) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Liste de livres scolaires.{% else %}List of schoolbooks.{% endif %}</div>
+        <div class="small"><a href="https://archive.org/details/bub_gb_CzZAAAAAYAAJ/page/625/mode/1up">Steinmeyer &amp; Sievers, <i>Die althochdeutschen Glossen</i> IV (1898), p. 625</a>. Trier SB 1404.</div>
+      </li>
+      <li class="mb-3" id="catalogue-elne" tabindex="-1">
+        <strong>Elne</strong> (9 December 915) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Liste de livres dans un acte de donation.{% else %}Booklist in a record of a donation.{% endif %}</div>
+        <div class="small"><a href="https://archive.org/details/histoiregnra05viccuoft/page/n116/mode/1up">Devic / Vaisette 1872, 135–137</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-everard-count-of-friuli" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Évrard, comte de Frioul{% else %}Everard, Count of Friuli{% endif %}</strong> ({% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}865) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small"><a href="https://books.google.ca/books?id=FW-7sQpc7oMC&amp;pg=PA1">de Coussemaker (1884), 1–5</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-farfa" tabindex="-1">
+        <strong>Farfa</strong> (936–962) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Liste des livres que l’abbé Hildeprandus déclare volés.{% else %}List of books reported stolen by Abbot Hildeprandus.{% endif %}</div>
+        <div class="small"><a href="https://archive.org/details/ilchroniconfarfe01greg/page/325/mode/1up">Balzani (1903), <i>Il Chronicon Farfense</i>, 1: 325–326</a>. Rome, Biblioteca Nazionale, Farf. I.</div>
+      </li>
+      <li class="mb-3" id="catalogue-france" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}France ?{% else %}France?{% endif %}</strong> (981–1020) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Brève liste de douze livres.{% else %}Short list of twelve books.{% endif %}</div>
+        <div class="small"><a href="https://archive.org/details/lecabinetdesmanu02deliuoft/page/445/mode/1up">Delisle (1874), <i>Cabinet des MSS</i>, vol. 2, p. 445</a>. Paris, BnF, lat. 9531, f. 116r.</div>
+      </li>
+      <li class="mb-3" id="catalogue-freising-1" tabindex="-1">
+        <strong>Freising 1</strong> (828) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Donation du prêtre Waldperht à Pfettrach.{% else %}Donation of the priest Waldperht at Pfettrach.{% endif %}</div>
+        <div class="small"><a href="https://mbk.badw.de/en/publications.html">Glauche / Knaus 1979, <i>MBKDS</i>, 640, no. 82a</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-freising-2" tabindex="-1">
+        <strong>Freising 2</strong> (842) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres de l’église paroissiale de Bibereck, énumérés lors de l’investiture de Pilgrim comme avoué.{% else %}Books of Bibereck parish church, listed at Pilgrim’s investiture as advocate.{% endif %}</div>
+        <div class="small"><a href="https://mbk.badw.de/en/publications.html">Glauche, <i>MBKDS</i> 4.2, 641 (Bücher der Pfarrkirche Bibereck bei der Investitur des Vogtes Pilgrim, 842)</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-freising-3" tabindex="-1">
+        <strong>Freising 3</strong> (842) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Donation du prêtre Egino.{% else %}Donation of the priest Egino.{% endif %}</div>
+        <div class="small"><a href="https://mbk.badw.de/en/publications.html">Glauche, <i>MBKDS</i> 4.2, 82b, 640–641 (<i>Donatio Eginonis</i>)</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-freising-4" tabindex="-1">
+        <strong>Freising 4</strong> (855) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres de l’église paroissiale de Thankirchen, énumérés lors de l’investiture de Herolf comme chorévêque.{% else %}Books of Thankirchen parish church, listed at Herolf’s investiture as chorepiscopus.{% endif %}</div>
+        <div class="small"><a href="https://mbk.badw.de/en/publications.html">Glauche, <i>MBKDS</i> 4.2, 641–642 (Bücher der Pfarrkirche Thankirchen bei der Investitur des Chorbischofs Herolf)</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-freising-5" tabindex="-1">
+        <strong>Freising 5</strong> (899) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres de l’église paroissiale de Mauern.{% else %}Books of Mauern parish church.{% endif %}</div>
+        <div class="small"><a href="https://mbk.badw.de/en/publications.html">Glauche, <i>MBKDS</i> 4.2, 642 (Bücher der Pfarrkirche Mauern)</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-freising-6" tabindex="-1">
+        <strong>Freising 6</strong> (951–1000) <span class="small">· Named as lacking</span>
+        <div>{% if lj_lang == 'fr' %}Liste de livres scolaires, qui indique aussi des livres manquants.{% else %}List of schoolbooks, including books the compiler says were lacking.{% endif %}</div>
+        <div class="small">Daniel (1973), <i>Handschriften des zehnten Jahrhunderts aus der Freisinger Dombibliothek</i>, 50. <a href="https://www.digitale-sammlungen.de/view/bsb00065393?page=68%2C69">Munich, Bayerische Staatsbibliothek, Clm 6399, fol. 32v</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-friuli" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Frioul (?){% else %}Friuli (?){% endif %}</strong> (867) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres mentionnés dans le testament d’Évrard de Frioul.{% else %}Books in Everard of Friuli’s testament.{% endif %}</div>
+        <div class="small"><a href="https://archive.org/details/cartulairedelabb00cyso/page/n21/mode/2up">De Coussemaker 1880, 1–5</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-fulda-1" tabindex="-1">
+        <strong>Fulda 1</strong> (681–700) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small">Schrimpf et al., <i>Mittelalterliche Bücherverzeichnisse des Klosters Fulda</i>, pp. 5–6. See also Lehmann, <i>Fuldaer Studien</i> (1925).</div>
+      </li>
+      <li class="mb-3" id="catalogue-fulda-2" tabindex="-1">
+        <strong>Fulda 2</strong> (801–850 (perhaps 840–850)) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Catalogue de la bibliothèque de l’abbaye au IXe siècle.{% else %}Ninth-century catalogue of the abbey library.{% endif %}</div>
+        <div class="small">Schrimpf et al., <i>Mittelalterliche Bücherverzeichnisse des Klosters Fulda</i>, pp. 18–47 (also Becker, no. 128, pp. 266–269). <a href="https://digi.vatlib.it/view/bav_pal_lat_1877">Vatican, Pal. lat. 1877, fols. 35–43</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-fulda-3" tabindex="-1">
+        <strong>Fulda 3</strong> ({% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}867–900) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small">Schrimpf et al., <i>Mittelalterliche Bücherverzeichnisse des Klosters Fulda</i>, p. 85.</div>
+      </li>
+    </ul>
+    <h3 class="h5 mt-3" id="catalogues-g-l">G–L</h3>
+    <ul class="list-unstyled catalogue-key-list">
+      <li class="mb-3" id="catalogue-guimaraes-notre-dame-st-saviour" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Guimarães, Notre-Dame / Saint-Sauveur{% else %}Guimarães, Notre-Dame / St-Saviour{% endif %}</strong> (959) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres mentionnés dans le testament de Mummadonna Diaz.{% else %}Books named in Mummadonna Diaz’s testament.{% endif %}</div>
+        <div class="small"><a href="https://www.google.ca/books/edition/Portugaliae_monumenta_historica_a_saecul/4p2uV9QNPDIC?hl=en&amp;gbpv=1&amp;pg=RA1-PA46&amp;printsec=frontcover"><i>Portugaliae monumenta historica</i>, vol. 1, 1856, p. 46–47</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-kochel" tabindex="-1">
+        <strong>Kochel</strong> ({% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}800) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small"><a href="https://mbk.badw.de/en/publications.html">Ruf 1932, <i>MBKDS</i> 3.1, 146–148</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-larino" tabindex="-1">
+        <strong>Larino</strong> (945) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small"><a href="https://www.google.ca/books/edition/Historia_Abbatiae_Cassinensis_per_saecul/NrFJZ1fgClIC?hl=en&amp;gbpv=1&amp;pg=PA130&amp;printsec=frontcover">Gattula, <i>Historia abbatiae Cassinensis</i> (1733), 1:130</a>. (Regestum Petri Diaconi, no. 211).</div>
+      </li>
+      <li class="mb-3" id="catalogue-lobbes" tabindex="-1">
+        <strong>Lobbes</strong> (972–990) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small">Warichez, <i>L'abbaye de Lobbes</i> (1909), 255. Mons, Archives de l’État, Cartulaire no. 34.</div>
+      </li>
+      <li class="mb-3" id="catalogue-lorsch-heilrad" tabindex="-1">
+        <strong>Lorsch / Heilrad</strong> (851–900) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Liste des livres personnels du prêtre Heilrad.{% else %}The priest Heilrad’s personal booklist.{% endif %}</div>
+        <div class="small"><a href="https://d-nb.info/964139979">Häse (2002), catalogue H, p. 353</a>. Vatican, Pal. lat. 175, fol. 66v.</div>
+      </li>
+      <li class="mb-3" id="catalogue-lorsch-1" tabindex="-1">
+        <strong>Lorsch 1</strong> ({% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}830) <span class="small">{% if lj_lang == 'fr' %}· Mention relevée{% else %}· Entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Catalogue A de Lorsch.{% else %}Lorsch catalogue A.{% endif %}</div>
+        <div class="small"><a href="https://d-nb.info/964139979">Häse (2002), catalogue A, pp. 82–101</a>. <a href="https://digi.vatlib.it/view/bav_pal_lat_1877">Vatican, Pal. lat. 1877</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-lorsch-2" tabindex="-1">
+        <strong>Lorsch 2</strong> (830–840) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Catalogue B de Lorsch.{% else %}Lorsch catalogue B.{% endif %}</div>
+        <div class="small"><a href="https://d-nb.info/964139979">Häse (2002), catalogue B, pp. 102–135</a>. <a href="https://digi.vatlib.it/view/bav_pal_lat_1877">Vatican, Pal. lat. 1877</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-lorsch-3" tabindex="-1">
+        <strong>Lorsch 3</strong> ({% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}860) <span class="small">{% if lj_lang == 'fr' %}· Mention relevée{% else %}· Entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Catalogue Ca de Lorsch.{% else %}Lorsch catalogue Ca.{% endif %}</div>
+        <div class="small"><a href="https://d-nb.info/964139979">Häse (2002), catalogue Ca, pp. 136–167</a>. <a href="https://digi.vatlib.it/view/bav_pal_lat_1877">Vatican, Pal. lat. 1877</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-lorsch-3-5" tabindex="-1">
+        <strong>Lorsch 3.5</strong> ({% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}860) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Catalogue Cb de Lorsch.{% else %}Lorsch catalogue Cb.{% endif %}</div>
+        <div class="small"><a href="https://d-nb.info/964139979">Häse (2002), catalogue Cb, p. 168</a>. <a href="https://digi.vatlib.it/view/bav_pal_lat_1877">Vatican, Pal. lat. 1877</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-lorsch-4" tabindex="-1">
+        <strong>Lorsch 4</strong> ({% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}850) <span class="small">{% if lj_lang == 'fr' %}· Mention relevée{% else %}· Entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Catalogue D de Lorsch.{% else %}Lorsch catalogue D.{% endif %}</div>
+        <div class="small"><a href="https://d-nb.info/964139979">Häse (2002), catalogue D, pp. 169–174</a>. <a href="https://digi.vatlib.it/view/bav_pal_lat_57/0005">Vatican, Pal. lat. 57, fols. 1–7</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-luxeuil-wigrad" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Luxeuil ? (Wigrad){% else %}Luxeuil? (Wigrad){% endif %}</strong> (901–1000?) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Inventaire des livres de Wigradus.{% else %}Inventory of Wigradus’s books.{% endif %}</div>
+        <div class="small"><a href="https://books.google.ca/books?id=gGLNmZCQeSYC&amp;pg=PA16">Huemer, <i>Die Epitomae nach dem frag.</i> (1882), 522–523</a>. Naples, BN, IV.A.34-II.</div>
+      </li>
+    </ul>
+    <h3 class="h5 mt-3" id="catalogues-m-r">M–R</h3>
+    <ul class="list-unstyled catalogue-key-list">
+      <li class="mb-3" id="catalogue-macon" tabindex="-1">
+        <strong>Mâcon (?)</strong> (876) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres mentionnés dans la donation d’Eccard.{% else %}Books in Eccard’s donation.{% endif %}</div>
+        <div class="small"><a href="https://archive.org/details/recueildeschart00vidigoog/page/n183/mode/2up">Prou (1907), <i>Recueil des chartes de l'abbaye de Saint-Benoît-sur-Loire</i>, 65–66 (&quot;Elemosina Heggardi comitis&quot;)</a>. F (= Bibl. nat,, ms. lat. 17721), p. 28, etc.</div>
+      </li>
+      <li class="mb-3" id="catalogue-montecassino-1" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Mont-Cassin 1{% else %}Montecassino 1{% endif %}</strong> (681–700) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small"><a href="https://publikationen.badw.de/de/006330939/006330939.pdf">Traube (1910), <i>Textgeschichte der Regula S. Benedicti</i>, 107</a>. Cava, Cod. 2, fol. 69r.</div>
+      </li>
+      <li class="mb-3" id="catalogue-montecassino-2" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Mont-Cassin 2{% else %}Montecassino 2{% endif %}</strong> (856–884) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small"><a href="https://books.google.ca/books?id=0fl1xhMush4C&amp;lpg=PP1&amp;pg=PA78">Loew, <i>Beneventan Script</i> (1980), 78</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-montier-en-der" tabindex="-1">
+        <strong>Montier-en-Der</strong> (993) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres légués par l’abbé Adson.{% else %}Books bequeathed by Abbot Adso.{% endif %}</div>
+        <div class="small"><a href="https://www.persee.fr/doc/bec_0373-6237_1881_num_42_1_447004">H. Omont, &quot;Catalogue de la bibliothèque de l'abbé Adson de Montier-en-Der (992)&quot; : <i>BECh</i> 42 (1881), p. 157–160</a>. Paris, BnF, lat. 5547.</div>
+      </li>
+      <li class="mb-3" id="catalogue-murbach" tabindex="-1">
+        <strong>Murbach</strong> ({% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}840–850) <span class="small">{% if lj_lang == 'fr' %}· Mention relevée{% else %}· Entry recorded{% endif %}</span>
+        <div class="small">Milde, <i>Der Bibliothekskatalog des Klosters Murbach</i> (1968), pp. 36–48. <a href="https://arca.irht.cnrs.fr/ark:/63955/md89r207x154">Colmar, Archives départementales du Haut-Rhin, Murbach cartulary 1</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-novalesa-st-peter-st-andrew" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Novalaise, Saints-Pierre-et-André{% else %}Novalesa, St. Peter &amp; St. Andrew{% endif %}</strong> (981–1000) <span class="small">{% if lj_lang == 'fr' %}· Mention relevée{% else %}· Entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Fragments d’un inventaire du trésor et de la bibliothèque.{% else %}Fragments of an inventory of the treasury and library.{% endif %}</div>
+        <div class="small"><a href="https://archive.org/details/memoriedellareal250real/page/132/mode/1up">Cipolla, &quot;Antichissimi aneddoti novaliciensi&quot;, <i>Memorie della R. Accademia delle scienze di Torino</i>, 50 (1901), pp. 132–133</a>. Torino, Archivio di stato, s. c. (?).</div>
+      </li>
+      <li class="mb-3" id="catalogue-oviedo" tabindex="-1">
+        <strong>Oviedo</strong> (882) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small"><a href="https://archive.org/details/neuesarchiv06geseuoft/page/278/mode/2up">Ewald in <i>N. Archiv der Gesellschaft für ält. deutsche Geschichtskunde</i> VI (1881) 278–79 (= Becker 59–60)</a>. Escorial R II 18.</div>
+      </li>
+      <li class="mb-3" id="catalogue-passau" tabindex="-1">
+        <strong>Passau</strong> (8 September 903) <span class="small">· Doubtful identification</span>
+        <div>{% if lj_lang == 'fr' %}Liste de livres dans un acte d’échange de biens.{% else %}Booklist in a charter of property exchange.{% endif %}</div>
+        <div class="small"><a href="https://mbk.badw.de/en/publications.html">Ineichen-Eder (1977), <i>MBKDS</i> 4.1, pp. 24–26 (also Becker, no. 28)</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-peterborough" tabindex="-1">
+        <strong>Peterborough</strong> (963–984) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres donnés à Peterborough par l’évêque Æthelwold.{% else %}Books in Bishop Æthelwold’s donation to Peterborough.{% endif %}</div>
+        <div class="small">Lapidge, &quot;Surviving Booklists&quot; (1985), 53–54. Peterborough Liber niger.</div>
+      </li>
+      <li class="mb-3" id="catalogue-pfafers-1" tabindex="-1">
+        <strong>Pfäfers 1</strong> (901–1000) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Liste de livres du Xe siècle, incomplète.{% else %}Incomplete tenth-century booklist.{% endif %}</div>
+        <div class="small"><a href="https://publikationen.badw.de/de/004460923">Lehmann 1918, <i>MBKDS</i>, 483 (no. 91: &quot;Unvollständiges Verzeichnis aus dem 10. Jh.&quot;) / Pfaff 1985, <i>Thesaurus Fabariensis</i>, 92–95</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-pfafers-2" tabindex="-1">
+        <strong>Pfäfers 2</strong> (974–992) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres donnés par l’abbé Alavicus.{% else %}Books donated by Abbot Alavicus.{% endif %}</div>
+        <div class="small"><a href="https://publikationen.badw.de/de/004460923">Lehmann 1918, <i>MBKDS</i>, 484 (No. 93, &quot;Verzeichnis von Abt Alavicus (974–992)&quot;) / Pfaff 1985, 90–91</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-pfafers-3" tabindex="-1">
+        <strong>Pfäfers 3</strong> (981–1020) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Inventaire du trésor établi vers la fin du Xe siècle.{% else %}Treasury inventory from around the end of the tenth century.{% endif %}</div>
+        <div class="small"><a href="https://publikationen.badw.de/de/004460923">Lehmann 1918, <i>MBKDS</i>, 483–484 (No. 92, &quot;Schatzverzeichnis aus dem Ende des 10. Jahrhunderts&quot;) = Pfaff 1985, 95–99</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-regensburg-st-emmeram-1" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Ratisbonne (Saint-Emmeran) 1{% else %}Regensburg (St. Emmeram) 1{% endif %}</strong> (864–891) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres mentionnés dans la donation du diacre Baldrich.{% else %}Books in the donation of the deacon Baldrich.{% endif %}</div>
+        <div class="small"><a href="https://mbk.badw.de/en/publications.html">Ineichen-Eder 1977, <i>MBKDS</i> 4.1, 142–143 (Donation of Baldrich)</a>. St. Emm., KL 5 1/3, f. 83v-84v.</div>
+      </li>
+      <li class="mb-3" id="catalogue-regensburg-st-emmeram-2" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Ratisbonne (Saint-Emmeran) 2{% else %}Regensburg (St. Emmeram) 2{% endif %}</strong> (before 993, with 10th–11th-century additions) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Accroissements de la bibliothèque et du trésor sous l’abbé Ramwold, avec des ajouts postérieurs.{% else %}Additions to the library and treasury under Abbot Ramwold, with later additions.{% endif %}</div>
+        <div class="small"><a href="https://mbk.badw.de/en/publications.html">Ineichen-Eder 1977, <i>MBKDS</i> 4.1, 146–149</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-regensburg-st-emmeram-3" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Ratisbonne (Saint-Emmeran) 3{% else %}Regensburg (St. Emmeram) 3{% endif %}</strong> (before 993) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}<i lang="la">Adbreviatio librorum</i> de l’abbé Ramwold.{% else %}Abbot Ramwold’s <i lang="la">Adbreviatio librorum</i>.{% endif %}</div>
+        <div class="small"><a href="https://mbk.badw.de/en/publications.html">Ineichen-Eder 1977, <i>MBKDS</i> 4.1, 143–146 (<i>Adbreviatio librorum</i> des Abtes Ramwold) = Becker 42</a>. Pommersfelden, Gräflich Schönbornsche Bibliothek, Cod. 340 (einst 2821), f. 72V-74R.</div>
+      </li>
+      <li class="mb-3" id="catalogue-reichenau-1" tabindex="-1">
+        <strong>Reichenau 1</strong> (821–822) <span class="small">{% if lj_lang == 'fr' %}· Mention relevée{% else %}· Entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Catalogue général de la bibliothèque de l’abbaye, appelé <i lang="la">Brevis librorum</i>.{% else %}General catalogue of the abbey library, known as the <i lang="la">Brevis librorum</i>.{% endif %}</div>
+        <div class="small"><a href="https://publikationen.badw.de/de/004460923">Lehmann (1918), <i>MBKDS</i> 1, pp. 244–250</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-reichenau-2" tabindex="-1">
+        <strong>Reichenau 2</strong> (822–838) <span class="small">{% if lj_lang == 'fr' %}· Mention relevée{% else %}· Entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres copiés sous l’abbé Erlebald et livres dont il se servait personnellement.{% else %}Books copied under Abbot Erlebald and books he used personally.{% endif %}</div>
+        <div class="small"><a href="https://publikationen.badw.de/de/004460923">Lehmann (1918), <i>MBKDS</i> 1, pp. 252–254</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-reichenau-3" tabindex="-1">
+        <strong>Reichenau 3</strong> (838–842) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres copiés sous l’abbé Ruadhelm.{% else %}Books copied under Abbot Ruadhelm.{% endif %}</div>
+        <div class="small"><a href="https://publikationen.badw.de/de/004460923">Lehmann (1918), <i>MBKDS</i> 1, pp. 254–255</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-reichenau-4" tabindex="-1">
+        <strong>Reichenau 4</strong> (822–838) <span class="small">{% if lj_lang == 'fr' %}· Mention relevée{% else %}· Entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Dons, legs et achats, pour la plupart sous l’abbé Erlebald.{% else %}Gifts, bequests and purchases, mostly under Abbot Erlebald.{% endif %}</div>
+        <div class="small"><a href="https://publikationen.badw.de/de/004460923">Lehmann (1918), <i>MBKDS</i> 1, pp. 255–256</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-reichenau-5" tabindex="-1">
+        <strong>Reichenau 5</strong> (835–842) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres copiés par Reginbert ou pour lui, ou acquis par lui d’une autre manière.{% else %}Books copied by or for Reginbert or otherwise acquired by him.{% endif %}</div>
+        <div class="small"><a href="https://publikationen.badw.de/de/004460923">Lehmann (1918), <i>MBKDS</i> 1, pp. 257–262</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-reichenau-6" tabindex="-1">
+        <strong>Reichenau 6</strong> (851–900) <span class="small">{% if lj_lang == 'fr' %}· Mention relevée{% else %}· Entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Catalogue général de la bibliothèque de l’abbaye, de la seconde moitié du IXe siècle.{% else %}Later ninth-century general catalogue of the abbey library.{% endif %}</div>
+        <div class="small"><a href="https://publikationen.badw.de/de/004460923">Lehmann (1918), <i>MBKDS</i> 1, pp. 262–266</a>. <a href="https://digital.blb-karlsruhe.de/content/structure/2960517">Donaueschingen 191, fols. 160v–163v</a>.</div>
+      </li>
+    </ul>
+    <h3 class="h5 mt-3" id="catalogues-s-y">S–Y</h3>
+    <ul class="list-unstyled catalogue-key-list">
+      <li class="mb-3" id="catalogue-saint-germer-de-fly" tabindex="-1">
+        <strong>Saint-Germer-de-Fly</strong> ({% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}830) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres donnés à Saint-Germer-de-Fly par Anségise.{% else %}Books in Ansegisus’s donation to Saint-Germer-de-Fly.{% endif %}</div>
+        <div class="small"><a href="https://www.dmgh.de/mgh_ss_rer_germ_28/index.htm">Ed. Loewenfeld, <i>MGH SS rer. Germ.</i> [28], p. 56–57</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-saint-riquier" tabindex="-1">
+        <strong>Saint-Riquier</strong> (831) <span class="small">{% if lj_lang == 'fr' %}· Mention relevée{% else %}· Entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Inventaire de la bibliothèque de l’abbaye conservé dans la chronique d’Hariulf.{% else %}Abbey library inventory preserved in Hariulf’s chronicle.{% endif %}</div>
+        <div class="small">Hariulf 3.3, ed. Lot, 1894, 89–93.</div>
+      </li>
+      <li class="mb-3" id="catalogue-saint-wandrille-1" tabindex="-1">
+        <strong>Saint-Wandrille 1</strong> (742–756) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Catalogue des livres associés à l’abbé Wandon.{% else %}Catalogue of the books associated with Abbot Wando.{% endif %}</div>
+        <div class="small"><a href="https://www.dmgh.de/mgh_ss_rer_germ_28/index.htm">Ed. Loewenfeld, <i>MGH SS rer. Germ.</i> [28], p. 38–39</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-saint-wandrille-2" tabindex="-1">
+        <strong>Saint-Wandrille 2</strong> ({% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}830) <span class="small">{% if lj_lang == 'fr' %}· Mention relevée{% else %}· Entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres donnés à Saint-Wandrille par Anségise.{% else %}Books in Ansegisus’s donation to Saint-Wandrille.{% endif %}</div>
+        <div class="small"><a href="https://www.dmgh.de/mgh_ss_rer_germ_28/index.htm">Ed. Loewenfeld, <i>MGH SS rer. Germ.</i> [28], p. 54</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-salzburg-1" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Salzbourg 1{% else %}Salzburg 1{% endif %}</strong> (901–1000) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Note du Xe siècle sur des livres.{% else %}Tenth-century note on books.{% endif %}</div>
+        <div class="small">Möser-Mersky / Mihaliuk 1966, <i>MBKÖ</i> 4, 17.</div>
+      </li>
+      <li class="mb-3" id="catalogue-salzburg-2" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Salzbourg 2{% else %}Salzburg 2{% endif %}</strong> (before 990) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres de Perthar.{% else %}Books of Perthar.{% endif %}</div>
+        <div class="small">Möser-Mersky / Mihaliuk 1966, <i>MBKÖ</i> 4, 17–18.</div>
+      </li>
+      <li class="mb-3" id="catalogue-soissons" tabindex="-1">
+        <strong>Soissons</strong> (826–900) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small"><a href="https://books.google.ca/books?id=K7Q1AAAAMAAJ&amp;hl=id&amp;pg=PA335">Wattenbach (1883), 335</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-st-gallen-1" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Saint-Gall 1{% else %}St. Gallen 1{% endif %}</strong> (850–880) <span class="small">{% if lj_lang == 'fr' %}· Mention relevée{% else %}· Entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Catalogue général de la bibliothèque de l’abbaye, avec des ajouts.{% else %}General catalogue of the abbey library, with additions.{% endif %}</div>
+        <div class="small"><a href="https://publikationen.badw.de/de/004460923">Lehmann (1918), <i>MBKDS</i> 1, pp. 66–82</a>. <a href="https://www.e-codices.ch/en/list/one/csg/0728">St. Gallen, Stiftsbibliothek, Cod. Sang. 728</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-st-gallen-2" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Saint-Gall 2{% else %}St. Gallen 2{% endif %}</strong> (841–872) <span class="small">{% if lj_lang == 'fr' %}· Mention relevée{% else %}· Entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres acquis pour l’abbaye sous l’abbé Grimald.{% else %}Books acquired for the abbey under Abbot Grimald.{% endif %}</div>
+        <div class="small"><a href="https://publikationen.badw.de/de/004460923">Lehmann (1918), <i>MBKDS</i> 1, pp. 82–84</a>. <a href="https://www.e-codices.ch/en/csg/0267/25">St. Gallen, Stiftsbibliothek, Cod. Sang. 267, pp. 25–28</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-st-gallen-3" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Saint-Gall 3{% else %}St. Gallen 3{% endif %}</strong> (872–883) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres copiés à la demande de l’abbé Hartmut.{% else %}Books copied at Abbot Hartmut’s request.{% endif %}</div>
+        <div class="small"><a href="https://publikationen.badw.de/de/004460923">Lehmann (1918), <i>MBKDS</i> 1, pp. 85–86</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-st-gallen-4" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Saint-Gall 4{% else %}St. Gallen 4{% endif %}</strong> (883) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Inventaire de la bibliothèque personnelle de Hartmut.{% else %}Inventory of Hartmut’s personal library.{% endif %}</div>
+        <div class="small"><a href="https://publikationen.badw.de/de/004460923">Lehmann (1918), <i>MBKDS</i> 1, pp. 86–87</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-st-gallen-5" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Saint-Gall 5{% else %}St. Gallen 5{% endif %}</strong> (841–872) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Inventaire de la bibliothèque personnelle de l’abbé Grimald.{% else %}Inventory of Abbot Grimald’s personal library.{% endif %}</div>
+        <div class="small"><a href="https://publikationen.badw.de/de/004460923">Lehmann (1918), <i>MBKDS</i> 1, pp. 87–88</a>. <a href="https://www.e-codices.ch/en/list/one/csg/0267">St. Gallen, Stiftsbibliothek, Cod. Sang. 267, pp. 30–32</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-st-gallen-6" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Saint-Gall 6{% else %}St. Gallen 6{% endif %}</strong> (981–1000) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Liste de livres de la fin du Xe siècle, de provenance incertaine.{% else %}Late tenth-century booklist of uncertain origin.{% endif %}</div>
+        <div class="small"><a href="https://publikationen.badw.de/de/004460923">Lehmann (1918), <i>MBKDS</i> 1, pp. 99–101</a>. St. Gallen, Stiftsbibliothek, Cod. Sang. 831-I.</div>
+      </li>
+      <li class="mb-3" id="catalogue-st-oyend-de-joux" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Saint-Oyend-de-Joux{% else %}St. Oyend-de-Joux{% endif %}</strong> (890–900) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small">Delisle (1881), <i>Le cabinet des manuscrits</i>, 3: 385–387 (for the date, see Turcan-Verkerk, &quot;Mannon de Saint-Oyen&quot;, 1999).</div>
+      </li>
+      <li class="mb-3" id="catalogue-staffelsee" tabindex="-1">
+        <strong>Staffelsee</strong> (811) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small"><a href="https://publikationen.badw.de/de/004461050/004461050.verkleinert.pdf">Ruf 1932 [164–165]</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-vega-st-john" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Vega, Saint-Jean{% else %}Vega, St. John{% endif %}</strong> (950) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Livres donnés par Oveco, évêque de León.{% else %}Books donated by Oveco, bishop of León.{% endif %}</div>
+        <div class="small"><a href="https://archive.org/details/espaasagradathea34flre/page/454/mode/2up">Florez, <i>Espana Sagrada</i>, vol. 34 (Madrid, 1754), p. 455</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-vercelli" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Verceil ?{% else %}Vercelli?{% endif %}</strong> (681–700) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small">Berschin (2001), &quot;An Unpublished Library Catalogue&quot;, 207. Vercelli, Biblioteca Capitolare, CCII (202), fol. 127v.</div>
+      </li>
+      <li class="mb-3" id="catalogue-weissenburg" tabindex="-1">
+        <strong>Weissenburg</strong> (901–1000) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Liste de prêts.{% else %}Loan list.{% endif %}</div>
+        <div class="small"><a href="https://archive.org/details/zentralblattfrbi27leip/page/442/mode/2up">Lerche (1910), &quot;Das älteste Ausleihverzeichnis einer deutschen Bibliothek&quot; (= Becker no. 17, 37)</a>. Wolfenbüttel, HAB, 35 Wissenburg.</div>
+      </li>
+      <li class="mb-3" id="catalogue-weltenburg" tabindex="-1">
+        <strong>Weltenburg</strong> (981–1000) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small"><a href="https://mbk.badw.de/en/publications.html">Ineichen-Eder 1977, <i>MBKDS</i> 4.1, 569–570</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-wulfad-of-rheims" tabindex="-1">
+        <strong>{% if lj_lang == 'fr' %}Vulfad de Reims{% else %}Wulfad of Rheims{% endif %}</strong> ({% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}860) <span class="small">{% if lj_lang == 'fr' %}· Mention relevée{% else %}· Entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Liste des livres personnels de Vulfad, conservée avec les <i lang="la">Ambigua ad Johannem</i> en latin.{% else %}Personal booklist of Wulfad, preserved with the Latin <i>Ambigua ad Johannem</i>.{% endif %}</div>
+        <div class="small">Allen, “Le catalogue de la bibliothèque de Vulfad (vers 860),” in <i>De l’argile au nuage</i> (2015), pp. 161–165 (also Becker, no. 21). Paris, Bibliothèque Mazarine, ms. 561.</div>
+      </li>
+      <li class="mb-3" id="catalogue-wurzburg-1" tabindex="-1">
+        <strong>Würzburg 1</strong> ({% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}800) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Liste des livres de la bibliothèque de la cathédrale.{% else %}Booklist of the cathedral library.{% endif %}</div>
+        <div class="small"><a href="https://mbk.badw.de/en/publications.html">Glauche et al., <i>MBKDS</i> 4.2, 977–979 (= Lowe 1972, 241–242)</a>. Oxford, Bodleian Library, Laud Misc. 126, fol. 236r.</div>
+      </li>
+      <li class="mb-3" id="catalogue-wurzburg-2" tabindex="-1">
+        <strong>Würzburg 2</strong> (830–840) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Inventaire du trésor de la cathédrale.{% else %}Inventory of the cathedral treasury.{% endif %}</div>
+        <div class="small"><a href="https://mbk.badw.de/en/publications.html">Glauche et al., <i>MBKDS</i> 4.2, 979–980</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-wurzburg-3" tabindex="-1">
+        <strong>Würzburg 3</strong> ({% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}850) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div class="small"><a href="https://mbk.badw.de/en/publications.html">Glauche et al., <i>MBKDS</i> 4.2, 980</a>.</div>
+      </li>
+      <li class="mb-3" id="catalogue-wurzburg-4" tabindex="-1">
+        <strong>Würzburg 4</strong> ({% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}1000) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Catalogue de la bibliothèque de la cathédrale.{% else %}Catalogue of the cathedral library.{% endif %}</div>
+        <div class="small"><a href="https://mbk.badw.de/en/publications.html">Glauche and Knaus (1979), <i>MBKDS</i> 4.2, pp. 980–988</a>. Würzburg, Universitätsbibliothek, M. p. th. f. 40, fols. 1r, 46r–v.</div>
+      </li>
+      <li class="mb-3" id="catalogue-york" tabindex="-1">
+        <strong>York</strong> ({% if lj_lang == 'fr' %}vers {% else %}c. {% endif %}800) <span class="small">{% if lj_lang == 'fr' %}· Aucune mention relevée{% else %}· No entry recorded{% endif %}</span>
+        <div>{% if lj_lang == 'fr' %}Liste de livres dans le poème d’Alcuin sur les évêques, les rois et les saints d’York, v. 1536–1557.{% else %}Booklist in Alcuin’s poem on the bishops, kings and saints of York, lines 1536–1557.{% endif %}</div>
+        <div class="small">Godman, <i>The Bishops, Kings, and Saints of York</i>, 122–126.</div>
+      </li>
+    </ul>
+  </section>
+
+  <style>
+    .early-library-catalogues .catalogue-entries-table { min-width: 0; }
+    .early-library-catalogues .catalogue-date-col { width: 8.5rem; }
+    .early-library-catalogues .ljm-bibliography .list-inline,
+    .early-library-catalogues .ljm-bibliography .list-unstyled { padding-left: 0; }
+    .early-library-catalogues .catalogue-key-list li { scroll-margin-top: .75rem; }
+    .early-library-catalogues .catalogue-key-list li:target {
+      outline: 1px solid var(--ljm-accent, currentColor);
+      outline-offset: .3rem;
+    }
+    @media (max-width: 575px) {
+      .early-library-catalogues .catalogue-entries-table { min-width: 18rem; }
+      .early-library-catalogues .catalogue-entries-table .ljm-col-ms { width: 6rem; }
+      .early-library-catalogues .catalogue-date-col { width: 5.25rem; }
+      .early-library-catalogues .catalogue-entries-table th,
+      .early-library-catalogues .catalogue-entries-table td { padding: 8px 6px; }
+    }
+  </style>
+</section>
