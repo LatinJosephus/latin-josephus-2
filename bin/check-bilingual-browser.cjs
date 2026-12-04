@@ -325,17 +325,29 @@ async function main() {
     await catalogueChecks(page, origin);
     await alignmentNotes(page, origin);
 
+    const layouts = [
+      {path: "/"},
+      {path: "/deh/?book=1&pollard=112&facsimiles=1&french=millet1556", ready: "#latin .pollard-text"},
+      {path: "/search/?work=bellum-latin-cardwell&book=bellum-latin-cardwell%3A1", ready: "#results article"},
+      {path: "/manuscripts/", ready: "#ljm-manuscripts tbody"},
+      {path: "/texts/latin-bellum-judaicum/comparison/", ready: "#comparison .section"},
+    ];
     for (const width of [1280, 820, 390]) {
-      await page.setViewportSize({width,height:900});
+      await page.setViewportSize({width, height: 900});
       for (const prefix of ["", "/fr"]) {
-        await page.goto(origin + prefix + "/");
-        for (const theme of ["light","dark"]) {
-          await page.evaluate(mode => {
-            localStorage.setItem("theme", mode);
-            document.documentElement.dataset.theme = mode;
-          },theme);
-          const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
-          assert(!overflow, prefix + "/ " + theme + " overflows at " + width + " px");
+        for (const route of layouts) {
+          const url = prefix + route.path;
+          const documentResponse = await page.goto(origin + url);
+          assert(documentResponse.ok(), url);
+          if (route.ready) await page.locator(route.ready).first().waitFor();
+          for (const theme of ["light", "dark"]) {
+            await page.evaluate(mode => {
+              localStorage.setItem("theme", mode);
+              document.documentElement.dataset.theme = mode;
+            }, theme);
+            const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+            assert(!overflow, url + " " + theme + " overflows at " + width + " px");
+          }
         }
       }
     }
