@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   localization:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -20,8 +20,12 @@ jobs:
           fetch-depth: 1
       - name: Install the Jekyll image library dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y imagemagick libmagickwand-dev pkg-config
+          if ! pkg-config --exists MagickCore; then
+            sudo apt-get install -y --no-install-recommends imagemagick libmagickwand-dev pkg-config || {
+              sudo apt-get -o Acquire::Retries=0 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update
+              sudo apt-get install -y --no-install-recommends imagemagick libmagickwand-dev pkg-config
+            }
+          fi
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
