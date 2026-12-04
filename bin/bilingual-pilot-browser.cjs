@@ -121,6 +121,46 @@ async function otherReaders(page, origin) {
     });
 }
 
+
+async function searchChecks(page, origin) {
+  const lines = page.locator("#results .concordance-line");
+  const first = page.locator("#results .result-title a").first();
+  const searchLink = "?q=%22sacerdos+ex+Hierosolymis%22&work=bellum-latin-cardwell" +
+    "&book=bellum-latin-cardwell%3A1&fold=1&view=concordance#results";
+  let source;
+  let englishDestination;
+  await assertReaderLanguageSwitch(page, origin, "/search/", searchLink,
+    async () => {
+      await lines.first().waitFor();
+      source = await lines.allTextContents();
+      englishDestination = new URL(await first.getAttribute("href"), origin);
+    },
+    async () => {
+      await lines.first().waitFor();
+      assert.deepEqual(await lines.allTextContents(), source);
+      assert.equal(await page.locator("#search-title").textContent(), "Rechercher dans Latin Josephus");
+      assert.match(await page.locator("#status").textContent(), /concordance/);
+      const destination = new URL(await first.getAttribute("href"), origin);
+      assert.equal(destination.pathname, "/fr" + englishDestination.pathname);
+      assert.equal(destination.search, englishDestination.search);
+      const [download] = await Promise.all([
+        page.waitForEvent("download"),
+        page.locator("#download-results").click(),
+      ]);
+      const csv = fs.readFileSync(await download.path(), "utf8");
+      assert.match(csv, /sacerdos ex Hierosolymis/i);
+      assert(csv.includes("/fr/bellum-judaicum/"));
+      await page.locator("#query").fill('"sacerdos');
+      await page.locator("#search-button").click();
+      await page.locator("#error:not([hidden])").waitFor();
+      assert.match(await page.locator("#error").textContent(), /guillemet/);
+    });
+  await page.goto(origin + "/fr/search/?content=annotations&work=deh");
+  await page.locator(".annotation-search-result .result-title a").first().waitFor({timeout: 45000});
+  assert.equal(await page.locator('label[for="scope"]').textContent(), "Type d’annotation");
+  assert.match(await page.locator(".annotation-search-result .result-title a").first().getAttribute("href"), /\/fr\/deh\/.*#/);
+}
+
 async function main() {
   assert(fs.existsSync(path.join(root, "fr", "deh", "index.html")), "Build the bilingual site before running browser QA.");
   const server = serverForDirectory(root);
@@ -187,6 +227,7 @@ async function main() {
     assert((await page.locator("#parallel-return-josephus").getAttribute("href")).includes("niese=344"));
 
     await otherReaders(page, origin);
+    await searchChecks(page, origin);
 
     for (const width of [1280, 820, 390]) {
       await page.setViewportSize({width,height:900});
@@ -203,7 +244,7 @@ async function main() {
       }
     }
     assert.deepEqual(resourceErrors,[]);
-    console.log("Bilingual homepage, all readers, Weiss 22, Froben, citations, facsimiles and parallels passed.");
+    console.log("Bilingual homepage, all readers, Weiss 22, Froben, citations, facsimiles, parallels, search and concordance passed.");
   } finally {
     if (browser) await browser.close();
     server.close();
