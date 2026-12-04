@@ -247,7 +247,7 @@ async function alignmentNotes(page, origin) {
   await note.waitFor();
   assert.match(await note.textContent(), /Correspondance partielle/);
   assert.match(await note.textContent(), /in mutuis documentis publicisque monumentis/);
-  await page.goto(origin + "/fr/antiquities/?book=9&niese=69");
+  await page.goto(origin + "/fr/antiquities/?book=9&niese=51");
   const gap = page.locator("#latin .structural-unavailable");
   await gap.waitFor();
   assert.match(await gap.textContent(), /Bamberg omet IX\.51–109/);
