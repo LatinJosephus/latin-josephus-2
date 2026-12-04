@@ -184,6 +184,61 @@ async function editorialChecks(page, origin) {
   assert.equal(await page.locator("html").getAttribute("lang"), "fr");
 }
 
+
+async function catalogueChecks(page, origin) {
+  const bro = await page.goto(origin + "/fr/texts/latin-bellum-judaicum/comparison/?view=apparatus&spelling=0#v148-2");
+  assert(bro.ok());
+  const table = page.locator("#comparison.apparatus");
+  await table.waitFor();
+  assert.equal(await page.locator("html").getAttribute("lang"), "fr");
+  const reading = page.locator("#v148-2 .reading strong").first();
+  const text = await reading.textContent();
+  const before = new URL(page.url());
+  await page.locator('[data-language-switch="en"]').click();
+  await page.waitForURL(url => url.pathname === "/texts/latin-bellum-judaicum/comparison/");
+  assert.equal(new URL(page.url()).search, before.search);
+  assert.equal(new URL(page.url()).hash, before.hash);
+  await table.waitFor();
+  assert.equal(await reading.textContent(), text);
+  await page.locator("#v148-2 button").click();
+  assert.equal(await page.locator("#variant-dialog[open] #dialog-id").textContent(), "Variant 1.148.2");
+  await page.keyboard.press("Escape");
+
+  await assertReaderLanguageSwitch(page, origin, "/library-catalogues/", "#catalogue-st-gallen-1",
+    async () => {
+      await page.locator("#catalogue-st-gallen-1").waitFor();
+      assert.equal(await page.locator(".catalogue-entries-table tbody tr").count(), 17);
+      assert.equal(await page.locator(".catalogue-key-list > li").count(), 89);
+    },
+    async () => {
+      assert.equal(await page.locator(".catalogue-entries-table tbody tr").count(), 17);
+      assert.equal(await page.locator(".catalogue-key-list > li").count(), 89);
+      assert.equal(await page.locator("#catalogue-st-gallen-1 strong").textContent(), "Saint-Gall 1");
+      assert.match(await page.locator("#catalogue-st-gallen-1 > div").first().textContent(), /Catalogue général/);
+    });
+
+  const catalogue = await page.goto(origin + "/manuscripts/");
+  assert(catalogue.ok());
+  const filter = page.locator("#ms-filter-query");
+  await filter.fill("LJ-BMQE");
+  await page.locator('#ljm-manuscripts tbody tr:not([hidden])').first().waitFor();
+  assert.equal(await page.locator('#ljm-manuscripts tbody tr:not([hidden])').count(), 1);
+  await page.locator('[data-language-switch="fr"]').click();
+  await page.waitForURL(url => url.pathname === "/fr/manuscripts/");
+  await page.locator("#ljm-M0564 .ljm-notes").waitFor();
+  assert.equal(await filter.inputValue(), "LJ-BMQE");
+  assert.equal(await page.locator('#ljm-manuscripts tbody tr:not([hidden])').count(), 1);
+  assert.equal(await page.locator('#ljm-manuscripts tbody tr').count(), 556);
+  assert.equal(await page.locator("#LJ-BMQE").getAttribute("href"), "#LJ-BMQE");
+  assert.equal(await page.locator("#ljm-M0564 .ljm-notes summary").textContent(), "Notes et références");
+  assert.match(await page.locator("#ljm-M0564 .ljm-notes p").first().textContent(), /Cité également/);
+  assert.equal(await page.locator("#ljm-M0564 .ljm-notes p a").first().getAttribute("href"), "#ljm-M0565");
+  const unmatched = await page.locator("#ljm-manuscripts .ljm-notes p[lang='en']").allTextContents();
+  assert.deepEqual(unmatched, []);
+  await filter.fill("Vienne");
+  assert(await page.locator('#ljm-manuscripts tbody tr:not([hidden])').count() > 0);
+}
+
 async function main() {
   assert(fs.existsSync(path.join(root, "fr", "deh", "index.html")), "Build the bilingual site before running browser QA.");
   const server = serverForDirectory(root);
@@ -252,6 +307,7 @@ async function main() {
     await otherReaders(page, origin);
     await searchChecks(page, origin);
     await editorialChecks(page, origin);
+    await catalogueChecks(page, origin);
 
     for (const width of [1280, 820, 390]) {
       await page.setViewportSize({width,height:900});
@@ -268,7 +324,7 @@ async function main() {
       }
     }
     assert.deepEqual(resourceErrors,[]);
-    console.log("Bilingual homepage, all readers, Weiss 22, Froben, citations, facsimiles, parallels, search, concordance and editorial navigation passed.");
+    console.log("Bilingual homepage, all readers, Weiss 22, Froben, citations, facsimiles, parallels, search, concordance, editorial navigation, catalogues and the Bellum comparison passed.");
   } finally {
     if (browser) await browser.close();
     server.close();
