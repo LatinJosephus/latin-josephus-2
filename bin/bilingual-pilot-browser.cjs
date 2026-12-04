@@ -1,0 +1,101 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const http = require("node:http");
+const { once } = require("node:events");
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
+
+const root = path.resolve(process.argv[2] || "_site");
+const mime = {".js":"text/javascript", ".mjs":"text/javascript", ".html":"text/html",
+  ".css":"text/css", ".json":"application/json", ".xml":"application/xml", ".svg":"image/svg+xml"};
+
+function serverForDirectory(directory) {
+  return http.createServer((request, response) => {
+    const route = new URL(request.url, "http://localhost").pathname;
+    const file = path.resolve(directory, "." + decodeURIComponent(route), ...(route.endsWith("/") ? ["index.html"] : []));
+    if (!file.startsWith(directory + path.sep) || !fs.existsSync(file)) {
+      response.writeHead(404).end();
+      return;
+    }
+    response.writeHead(200, {"content-type": mime[path.extname(file)] || "application/octet-stream"});
+    const stream = fs.createReadStream(file);
+    stream.on("error", () => response.end());
+    stream.pipe(response);
+  });
+}
+
+async function main() {
+  assert(fs.existsSync(path.join(root, "fr", "deh", "index.html")), "Build the bilingual site before running browser QA.");
+  const server = serverForDirectory(root);
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const origin = "http://127.0.0.1:" + server.address().port;
+  let browser;
+  try {
+    browser = await chromium.launch(process.env.BROWSER_EXECUTABLE ?
+      {executablePath: process.env.BROWSER_EXECUTABLE} : {});
+    const page = await browser.newPage({viewport: {width: 1280, height: 900}});
+    const resourceErrors = [];
+    page.on("response", result => {
+      const url = new URL(result.url());
+      if (url.origin === origin && url.pathname.startsWith("/fr/assets/")) resourceErrors.push(url.pathname);
+    });
+    page.on("pageerror", error => resourceErrors.push(error.message));
+
+    const passage = await page.goto(origin + "/deh/?book=1&pollard=112&facsimiles=1&french=millet1556&italian=lauro1544&commentary=1#reader-frame");
+    assert(passage.ok());
+    await page.locator("#latin .pollard-text").first().waitFor();
+    await page.locator("#french .pollard-translation-text").first().waitFor();
+    await page.locator("#italian .pollard-translation-text").first().waitFor();
+    await page.locator("#deh-facsimiles .facsimile-show-passage").first().waitFor();
+    const source = await page.locator("#latin .pollard-text").first().textContent();
+    const before = new URL(page.url());
+    const toFrench = page.locator('[data-language-switch="fr"]');
+    await toFrench.focus();
+    await page.keyboard.press("Enter");
+    await page.waitForURL("**/fr/deh/**");
+    await page.locator("#latin .pollard-text").first().waitFor();
+    const after = new URL(page.url());
+    assert.equal(after.search, before.search);
+    assert.equal(after.hash, before.hash);
+    assert.equal(await page.locator("html").getAttribute("lang"),"fr");
+    assert.equal(await page.locator("#latin .pollard-text").first().textContent(), source);
+    assert.equal(await page.locator("#commentary-heading").textContent(), "Commentaire (en anglais)");
+    await page.locator("#cite-view:enabled").click();
+    assert.equal(await page.locator("#reader-citation-heading").textContent(), "Citer ce passage");
+    await page.keyboard.press("Escape");
+    await page.locator('[data-language-switch="en"]').click();
+    await page.waitForURL(url => url.pathname === "/deh/");
+    assert.equal(new URL(page.url()).search, before.search);
+    await page.goBack();
+    await page.waitForURL("**/fr/deh/**");
+    await page.reload();
+    await page.locator("#latin .pollard-text").first().waitFor();
+    await page.goto(origin + "/fr/deh/?book=3&chapter=15&unit=4&parallel=deh-3-15-4&deh-source=ussani&bj-source=cardwell&parallel-ref=3.344");
+    await page.locator("#parallel-bj-text p, #parallel-bj-text tei-p").first().waitFor();
+    assert((await page.locator("#parallel-return-josephus").getAttribute("href")).includes("niese=344"));
+
+    for (const width of [1280, 820, 390]) {
+      await page.setViewportSize({width,height:900});
+      for (const prefix of ["", "/fr"]) {
+        await page.goto(origin + prefix + "/");
+        for (const theme of ["light","dark"]) {
+          await page.evaluate(mode => {
+            localStorage.setItem("theme", mode);
+            document.documentElement.dataset.theme = mode;
+          },theme);
+          const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+          assert(!overflow, prefix + "/ " + theme + " overflows at " + width + " px");
+        }
+      }
+    }
+    assert.deepEqual(resourceErrors,[]);
+    console.log("Bilingual DEH navigation, passages, citations, facsimiles, parallels and homepage layouts passed.");
+  } finally {
+    if (browser) await browser.close();
+    server.close();
+  }
+}
+
+main().catch(error => { console.error(error); process.exitCode = 1; });
+
