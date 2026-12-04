@@ -194,9 +194,15 @@ assert.equal(state.size, 0);
 
 if (process.env.LJ_BASELINE) {
   const changed = spawnSync("git", ["diff","--name-only",process.env.LJ_BASELINE,"HEAD","--",
-    "texts","assets/xml","assets/data","_data/manuscript_ids.json","assets/search/data"], { encoding:"utf8" });
+    "texts","assets/xml","assets/data","_data/manuscript_ids.json","assets/search/data", ":(exclude)texts/latin-bellum-judaicum/comparison/index.html"], { encoding:"utf8" });
   assert.equal(changed.status,0,changed.stderr);
   assert.equal(changed.stdout.trim(),"","Changes to authoritative data require separate review");
+  const baselineComparison = spawnSync("git", ["show", process.env.LJ_BASELINE + ":texts/latin-bellum-judaicum/comparison/index.html"],
+    {encoding: "utf8", maxBuffer: 5 * 1024 * 1024});
+  assert.equal(baselineComparison.status, 0, baselineComparison.stderr);
+  const collation = baselineComparison.stdout.match(/<script type="application\/json" id="collation-data">([\s\S]*?)<\/script>/)?.[1];
+  assert.equal(read("_includes/bellum-comparison-data.json").trim(), collation?.trim(),
+    "The comparison changed transcriptions, variant spans or source notes");
 }
 
 const siteIndex = process.argv.indexOf("--site");

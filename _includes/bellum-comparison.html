@@ -1,0 +1,77 @@
+{%- assign lj_lang = page.lang | default: 'en' -%}
+{%- assign lj = site.data.i18n[lj_lang] -%}
+<link rel="stylesheet" href="{{ '/assets/css/bellum-comparison.css' | relative_url }}">
+<div class="lj-comparison">
+<main class="wrap" id="main" tabindex="-1">
+  <nav class="breadcrumb" aria-label="{{ lj.comparison_parent }}"><a href="{% include local-url.html path='/texts/latin-bellum-judaicum/' %}">{{ lj.comparison_parent_title }}</a></nav>
+  <header class="intro">
+    <h1>{{ lj.comparison_heading }}</h1>
+    <p>{% if lj_lang == 'fr' %}Le récit de la prise du Temple par Pompée chez Josèphe (<i lang="la">Bellum Judaicum</i> 1.148–153) permet de suivre l’évolution du texte latin dans les éditions imprimées. L’édition d’Edward Cardwell (1837) descend indirectement de la révision de Sigismund Gelenius (1534), qui s’est appuyée sur des manuscrits grecs. L’édition de Froben (1524) est antérieure à cette révision. L’édition critique de Bernd Bader (2019) s’appuie sur la tradition manuscrite latine.{% else %}Josephus’ account of Pompey’s capture of the Temple (<i>Bellum Judaicum</i> 1.148–153) illustrates how the Latin text changed in print. Edward Cardwell’s 1837 edition descends indirectly from Sigismund Gelenius’ 1534 revision, which drew on Greek manuscripts. Froben’s 1524 edition predates that revision, and Bernd Bader’s 2019 critical edition draws on the Latin manuscript tradition.{% endif %}</p>
+    <p class="example">{% if lj_lang == 'fr' %}En <a href="#v148-2">1.148</a>, Cardwell lit <i lang="la">ceremoniarum</i>, là où Froben et Bader donnent <i lang="la">de superstitionis suae ritu</i>. En <a href="#v151-2">1.151</a>, Cardwell et Froben lisent <i lang="la">occubuerunt</i>, alors que Bader imprime <i lang="la">oppetierunt</i>.{% else %}In <a href="#v148-2">1.148</a>, Cardwell reads <i lang="la">ceremoniarum</i> where Froben and Bader have <i lang="la">de superstitionis suae ritu</i>. In <a href="#v151-2">1.151</a>, Cardwell and Froben both read <i lang="la">occubuerunt</i>, while Bader prints <i lang="la">oppetierunt</i>.{% endif %}</p>
+  </header>
+  <div class="intro-links">
+    <a href="{% include local-url.html path='/bellum-judaicum/' %}?book=1&amp;niese=148">{{ lj.comparison_read_passage }}</a>
+    <a href="#method">{{ lj.comparison_method }}</a>
+    <button class="text-action" id="print" type="button">{{ lj.comparison_print }}</button>
+  </div>
+  <nav class="section-nav" aria-label="{{ lj.comparison_jump }}">
+    <div class="nav-title"><span class="eyebrow">{{ lj.comparison_sections }}</span><span class="nav-note" id="total"></span></div>
+    <div class="section-links" id="sections"></div>
+  </nav>
+  <div class="reader-bar">
+    <div class="toolbar">
+      <div class="views" role="group" aria-label="{{ lj.comparison_view }}">
+        <button type="button" data-view="synoptic" aria-pressed="true">{{ lj.comparison_synoptic }}</button>
+        <button type="button" data-view="apparatus" aria-pressed="false">{{ lj.comparison_variants }}</button>
+      </div>
+      <label class="spell-control"><input type="checkbox" id="spelling" checked> {{ lj.comparison_show_spelling }}</label>
+    </div>
+  </div>
+  <div class="legend">
+    <div class="keys">
+      <span class="key"><i class="key-word" aria-hidden="true"></i>{{ lj.comparison_wording }}</span>
+      <span class="key" id="spell-key"><i class="key-spell" aria-hidden="true"></i>{{ lj.comparison_orthography }}</span>
+      <span class="key"><i class="key-gap" aria-hidden="true">∅</i>{{ lj.comparison_absent_reading }}</span>
+    </div>
+    <p id="hint">{{ lj.comparison_hint_text }}</p>
+  </div>
+  <div id="comparison" class="synoptic"></div>
+  <noscript><p>{{ lj.comparison_no_script }}</p></noscript>
+  <details class="method" id="method">
+    <summary>{{ lj.comparison_method }}</summary>
+    <p>{% if lj_lang == 'fr' %}La comparaison conserve la casse, la ponctuation, la graphie, les espaces et les repères de section des transcriptions du projet. Pour l’alignement, elle ne tient compte ni de la casse, ni de la ponctuation, ni des numéros de Niese, et traite <code>&amp;</code> et <code>et</code> comme équivalents. Le tableau distingue les différences de formulation des différences de graphie et d’accentuation.{% else %}The comparison keeps the capitalization, punctuation, spelling, spacing, and section markers of the project transcriptions. To align the texts, it ignores capitalization, punctuation, and Niese section numbers and treats <code>&amp;</code> and <code>et</code> as equivalent. The variant table separates differences in wording from spelling and accents.{% endif %}</p>
+    <p>{% if lj_lang == 'fr' %}Les sections suivent la numérotation des transcriptions de Cardwell et de Bader. Le début des sections dans Froben a été repéré par le texte. Les différences liées entre elles sont regroupées lorsque l’ordre des mots change, comme dans les instructions de purification du Temple en 1.153.{% else %}The section divisions follow the numbered Cardwell and Bader transcriptions. Froben’s section openings were matched by their wording. The comparison groups related differences where the word order changes, as in the instructions for cleansing the Temple at 1.153.{% endif %}</p>
+    <ul>
+      <li>Froben, <cite>Flavii Iosephi Opera</cite> ({% if lj_lang == 'fr' %}Bâle, 1524), p.{% else %}Basel, 1524), pp.{% endif %} 606–607.</li>
+      <li>Edward Cardwell, ed., <cite>Flavii Josephi De bello Judaico libri septem</cite> (Oxford, 1837). <a href="https://books.google.ca/books?id=zoENAAAAQAAJ&amp;printsec=frontcover">{% if lj_lang == 'fr' %}Volume latin numérisé{% else %}Digitised Latin volume{% endif %}</a>.</li>
+      <li>Bernd Bader, ed., <cite>Josephus Latinus: De Bello Iudaico. Buch 1</cite> (Stuttgart, 2019). <a href="https://www.steiner-verlag.de/Josephus-Latinus-De-Bello-Iudaico-.-Buch-1/9783515124300">{% if lj_lang == 'fr' %}Édition critique et commentaire{% else %}Critical edition and commentary{% endif %}</a>.</li>
+    </ul>
+    <p>{% if lj_lang == 'fr' %}Pour l’édition de 1534 et les manuscrits grecs consultés par Gelenius, voir la <a href="https://ub.unibas.ch/cmsdata/spezialkataloge/gg/higg0237.html">notice de la Bibliothèque universitaire de Bâle</a>.{% else %}For the 1534 edition and the Greek manuscripts Gelenius consulted, see the <a href="https://ub.unibas.ch/cmsdata/spezialkataloge/gg/higg0237.html">University Library of Basel’s catalogue entry</a>.{% endif %}</p>
+  </details>
+  <span id="status" class="sr-only" role="status"></span>
+</main>
+<footer class="page-footer"><div class="wrap">
+  Latin Josephus · <i>Bellum Judaicum</i> 1.148–153 · Froben 1524, Cardwell 1837, Bader 2019
+</div></footer>
+
+<dialog id="variant-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head">
+    <div><span class="eyebrow" id="dialog-id"></span><h2 id="dialog-title"></h2></div>
+    <button class="action" id="close-dialog" type="button" autofocus>{{ lj.ui_close }}</button>
+  </div>
+  <p class="dialog-context" id="dialog-context" lang="la"></p>
+  <div id="dialog-readings" class="readings dialog-readings"></div>
+  <p id="dialog-note" class="dialog-note" hidden></p>
+  <div class="dialog-foot">
+    <button class="action" id="locate" type="button"></button>
+    <div>
+      <button class="action" id="previous" type="button" aria-label="{{ lj.comparison_previous_variant }}">← {{ lj.comparison_previous }}</button>
+      <button class="action" id="next" type="button" aria-label="{{ lj.comparison_next_variant }}">{{ lj.comparison_next }} →</button>
+    </div>
+  </div>
+</dialog>
+<script type="application/json" id="collation-data">
+{% include bellum-comparison-data.json %}
+</script>
+<script src="{{ '/assets/js/bellumComparison.js' | relative_url }}" defer></script>
+</div>

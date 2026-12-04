@@ -1,0 +1,214 @@
+@font-face {
+  font-family:"LJ Coelacanth";
+  src:url("../fonts/latin-josephus/coelacanth-regular.otf") format("opentype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+
+@font-face {
+  font-family:"LJ Coelacanth";
+  src:url("../fonts/latin-josephus/coelacanth-italic.otf") format("opentype");
+  font-weight:400;
+  font-style:italic;
+  font-display:swap;
+}
+
+@font-face {
+  font-family:"LJ Coelacanth";
+  src:url("../fonts/latin-josephus/coelacanth-bold.otf") format("opentype");
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
+}
+
+@font-face {
+  font-family:"LJ Source Sans 3";
+  src:url("../fonts/latin-josephus/sourcesans3-regular.woff2") format("woff2");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+
+@font-face {
+  font-family:"LJ Source Sans 3";
+  src:url("../fonts/latin-josephus/sourcesans3-semibold.woff2") format("woff2");
+  font-weight:600;
+  font-style:normal;
+  font-display:swap;
+}
+
+.lj-comparison {
+  color-scheme:light;
+  --paper:#faf8f2; --ink:#2f2b26; --soft:#65594e; --accent:#a34130;
+  --rule:#d6c7b8; --surface:#f0e9de; --panel:#fffdf8; --mark-surface:#f3dfd8;
+  --mark-edge:#ac553f; --mark-ink:#762d22; --spell-surface:#f3e8cf;
+  --spell-edge:#8c6935; --spell-ink:#60441e; --gap-rule:#ac796b; --shadow:#39271d20;
+  --serif:"LJ Coelacanth",Georgia,"Times New Roman",serif;
+  --sans:"LJ Source Sans 3",system-ui,"Segoe UI",Arial,sans-serif;
+  --header-height:76px; --jump-offset:calc(var(--header-height) + 63px);
+}
+@media screen {
+  html[data-theme=dark] .lj-comparison {
+    color-scheme:dark;
+    --paper:#25221f; --ink:#f2ede4; --soft:#c9bbad; --accent:#e29a83;
+    --rule:#69594f; --surface:#312c27; --panel:#2a2622; --mark-surface:#57352f;
+    --mark-edge:#e29a83; --mark-ink:#ffd8c8; --spell-surface:#493c2a;
+    --spell-edge:#c9a56a; --spell-ink:#f4d9a8; --gap-rule:#b98374; --shadow:#10080563;
+  }
+}
+.lj-comparison * { box-sizing:border-box }
+.lj-comparison [hidden] { display:none!important }
+.lj-comparison { margin:0; color:var(--ink); background:var(--paper); font:18px/1.5 var(--serif) }
+.lj-comparison a { color:var(--accent); text-underline-offset:.18em; text-decoration:none }
+.lj-comparison a:hover { text-decoration:underline }
+.lj-comparison button { font:inherit; color:inherit; cursor:pointer }
+.lj-comparison button:disabled { cursor:default; opacity:.45 }
+.lj-comparison :focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+.lj-comparison .wrap { width:min(984px,calc(100% - 48px)); margin-inline:auto }
+.lj-comparison .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; clip-path:inset(50%) }
+
+.lj-comparison main { padding-block:22px 37px; scroll-margin-top:var(--header-height) }
+.lj-comparison .breadcrumb { font-size:18px; margin:0 0 17px }
+.lj-comparison h1 { font:400 clamp(2rem,4vw,2.5rem)/1.2 var(--serif); margin:0 0 10px }
+.lj-comparison .intro p { margin:0 0 12px }
+.lj-comparison .intro .example { border-left:2px solid var(--accent); margin:17px 0 13px 9px; padding:2px 0 1px 11px }
+.lj-comparison .intro a, .lj-comparison .method a { text-decoration:underline; text-decoration-thickness:1px }
+.lj-comparison .intro-links { display:flex; align-items:center; flex-wrap:wrap; gap:6px 17px; font:16px/1.4 var(--sans); margin:14px 0 20px }
+.lj-comparison .text-action { border:0; padding:0; color:var(--accent); background:none; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.18em }
+
+.lj-comparison .section-nav { display:grid; grid-template-columns:111px 1fr; align-items:center; gap:11px; margin-bottom:13px }
+.lj-comparison .nav-title { display:grid; gap:1px }
+.lj-comparison .eyebrow { display:block; color:var(--soft); font:600 12px/1.2 var(--sans); letter-spacing:.055em; text-transform:uppercase }
+.lj-comparison .nav-note { color:var(--soft); font:14px/1.2 var(--sans) }
+.lj-comparison .section-links { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px }
+.lj-comparison .section-link { display:flex; align-items:center; justify-content:space-between; gap:4px; min-width:0; border:1px solid var(--rule); padding:5px 8px; background:var(--panel); border-radius:3px }
+.lj-comparison .section-link:hover, .lj-comparison .section-link[aria-current=location] { background:var(--surface); border-color:var(--accent); text-decoration:none }
+.lj-comparison .section-link b { font:400 18px/1.2 var(--serif) }
+.lj-comparison .section-link span { color:var(--soft); font:13px/1.2 var(--sans); white-space:nowrap }
+
+.lj-comparison .reader-bar { position:sticky; top:var(--header-height); z-index:3; padding-block:7px; background:var(--paper); border-block:1px solid var(--rule) }
+.lj-comparison .toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:9px; font:16px/1.3 var(--sans) }
+.lj-comparison .views { display:flex; gap:3px; padding:2px; border:1px solid var(--rule); border-radius:4px; background:var(--surface) }
+.lj-comparison .views button { border:1px solid transparent; border-radius:2px; padding:4px 11px; background:transparent; font-weight:600; white-space:nowrap }
+.lj-comparison .views button[aria-pressed=true] { background:var(--panel); border-color:var(--rule); color:var(--accent) }
+.lj-comparison .views button[aria-pressed=false]:hover { color:var(--accent) }
+.lj-comparison .spell-control { display:flex; gap:6px; align-items:center; color:var(--soft); cursor:pointer }
+.lj-comparison .spell-control input { width:16px; height:16px; accent-color:var(--accent); margin:0; flex:none }
+.lj-comparison .legend { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px 14px; margin:9px 0 13px; color:var(--soft); font:14px/1.3 var(--sans) }
+.lj-comparison .legend p { margin:0 }
+.lj-comparison .keys { display:flex; align-items:center; flex-wrap:wrap; gap:5px 13px }
+.lj-comparison .key { display:inline-flex; gap:5px; align-items:center }
+.lj-comparison .key i { width:13px; height:12px; border-radius:1px; display:inline-block }
+.lj-comparison .key-word { background:var(--mark-surface); border-bottom:2px solid var(--mark-edge) }
+.lj-comparison .key-spell { background:var(--spell-surface); border-bottom:2px dotted var(--spell-edge) }
+.lj-comparison .key i.key-gap { height:15px; width:17px; border:1px dashed var(--gap-rule); font-style:normal; line-height:12px; text-align:center; color:var(--mark-ink) }
+
+.lj-comparison .section { margin-bottom:18px; background:var(--panel); border:1px solid var(--rule); border-radius:4px; scroll-margin-top:var(--jump-offset) }
+.lj-comparison .section:target { border-color:var(--accent) }
+.lj-comparison .section-head { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6px 13px; border-bottom:1px solid var(--rule); background:var(--surface); border-radius:3px 3px 0 0 }
+.lj-comparison .section-head h2 { display:flex; align-items:baseline; gap:9px; margin:0; font:400 27px/1.2 var(--serif) }
+.lj-comparison .section-count { color:var(--soft); font:14px/1.2 var(--sans); white-space:nowrap }
+.lj-comparison .witnesses, .lj-comparison .readings { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+.lj-comparison .witness, .lj-comparison .reading { min-width:0 }
+.lj-comparison .witness+.witness, .lj-comparison .reading+.reading { border-left:1px solid var(--rule) }
+.lj-comparison .witness-head { display:flex; align-items:center; gap:7px; min-height:44px; padding:6px 12px; border-bottom:1px solid var(--rule) }
+.lj-comparison .siglum { display:grid; place-content:center; flex:none; width:21px; height:21px; border:1px solid var(--rule); border-radius:2px; color:var(--accent); font:600 13px/1 var(--sans) }
+.lj-comparison .witness-head h3 { margin:0; font:400 20px/1.2 var(--serif) }
+.lj-comparison .year { color:var(--soft); font-size:.84em; white-space:nowrap }
+.lj-comparison .transcription { margin:0; padding:11px 12px 14px; font:400 18px/1.52 var(--serif); white-space:pre-wrap; overflow-wrap:break-word }
+.lj-comparison .niese { color:var(--soft); font-size:.84em }
+.lj-comparison .niese.bader { font-weight:700 }
+.lj-comparison .mark, .lj-comparison .reading strong { color:var(--mark-ink); background:var(--mark-surface); border-bottom:2px solid var(--mark-edge); border-radius:2px; box-decoration-break:clone; -webkit-box-decoration-break:clone }
+.lj-comparison .mark { cursor:pointer }
+.lj-comparison .mark.orth, .lj-comparison .reading.orth strong { color:var(--spell-ink); background:var(--spell-surface); border-bottom:2px dotted var(--spell-edge) }
+.lj-comparison .mark:hover, .lj-comparison .mark.selected { box-shadow:0 0 0 1px currentColor }
+.lj-comparison .mark.gap { display:inline-block; margin-right:.23em; width:1.2em; border:1px dashed var(--gap-rule); vertical-align:.06em; text-align:center; background:var(--panel); font:400 .79em/1.15 var(--sans) }
+.lj-comparison .mark.gap::before { content:"∅" }
+.lj-comparison .apparatus .witness-head { border-bottom:0 }
+.lj-comparison .apparatus .witness-head+.witness-head { border-left:1px solid var(--rule) }
+.lj-comparison .variant { border-top:1px solid var(--rule); scroll-margin-top:var(--jump-offset) }
+.lj-comparison .variant.selected { outline:2px solid var(--accent); outline-offset:-2px }
+.lj-comparison .variant-label { display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 9px; padding:5px 11px; background:var(--paper); color:var(--soft); font:14px/1.2 var(--sans) }
+.lj-comparison .variant-button { border:0; padding:0; background:transparent; color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:.17em }
+.lj-comparison .variant-type { font-weight:600 }
+.lj-comparison .context { font:italic 16px/1.25 var(--serif) }
+.lj-comparison .reading { padding:7px 11px 9px; font:400 18px/1.4 var(--serif); overflow-wrap:break-word; white-space:pre-wrap }
+.lj-comparison .reading strong { font-weight:400 }
+.lj-comparison .absent { color:var(--soft); font:italic 14px/1.2 var(--sans) }
+
+.lj-comparison .method { border-top:1px solid var(--rule); padding:12px 0 0; scroll-margin-top:var(--jump-offset) }
+.lj-comparison .method summary { color:var(--accent); cursor:pointer; width:fit-content }
+.lj-comparison .method p, .lj-comparison .method ul { margin:8px 0; font-size:17px }
+.lj-comparison .method ul { padding-left:1.35em }
+.lj-comparison .method li+li { margin-top:4px }
+.lj-comparison .page-footer { border-top:1px solid var(--rule); padding:11px 0 22px; color:var(--soft); font-size:16px }
+.lj-comparison dialog { width:min(720px,calc(100vw - 30px)); max-height:calc(100dvh - 30px); padding:0; border:1px solid var(--rule); border-radius:4px; background:var(--panel); color:var(--ink); box-shadow:0 12px 52px var(--shadow) }
+.lj-comparison dialog::backdrop { background:#1f1918a0 }
+.lj-comparison .dialog-head { display:flex; align-items:start; justify-content:space-between; gap:13px; padding:12px 15px; background:var(--surface); border-bottom:1px solid var(--rule) }
+.lj-comparison .dialog-head h2 { margin:3px 0 0; font:400 28px/1.15 var(--serif) }
+.lj-comparison .dialog-context, .lj-comparison .dialog-note { margin:10px 0; padding:0 15px; color:var(--soft) }
+.lj-comparison .dialog-context { font:italic 18px/1.35 var(--serif) }
+.lj-comparison .dialog-note { font:16px/1.35 var(--sans) }
+.lj-comparison .dialog-readings { border-block:1px solid var(--rule) }
+.lj-comparison .dialog-edition { display:block; margin-bottom:3px; color:var(--soft); font:600 13px/1.2 var(--sans); white-space:normal }
+.lj-comparison .dialog-foot { display:flex; justify-content:space-between; gap:7px; padding:10px 12px }
+.lj-comparison .dialog-foot div { display:flex; gap:6px }
+.lj-comparison .action { border:1px solid var(--rule); padding:5px 9px; border-radius:3px; background:var(--panel); color:var(--accent); font:600 15px/1.25 var(--sans) }
+.lj-comparison .action:hover:not(:disabled) { background:var(--surface); border-color:var(--accent) }
+
+@media (max-width:850px) {
+  .lj-comparison { --header-height:65px }
+
+  .lj-comparison .section-nav { grid-template-columns:1fr; gap:6px }
+  .lj-comparison .nav-title { display:flex; align-items:baseline; gap:8px }
+}
+@media (max-width:710px) {
+  .lj-comparison .section-links { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media (max-width:620px) {
+  .lj-comparison .wrap { width:calc(100% - 32px) }
+  .lj-comparison main { padding-top:15px }
+  .lj-comparison .breadcrumb { margin-bottom:10px }
+  .lj-comparison .intro .example { margin-left:1px }
+  .lj-comparison .intro-links { margin-bottom:16px }
+  .lj-comparison .toolbar { font-size:14px }
+  .lj-comparison .views button { padding:4px 7px }
+  .lj-comparison .spell-control { line-height:1.1 }
+  .lj-comparison .synoptic .witnesses { grid-template-columns:1fr }
+  .lj-comparison .synoptic .witness+.witness { border-left:0; border-top:1px solid var(--rule) }
+  .lj-comparison .apparatus .witness-head { padding-inline:6px; min-height:0 }
+  .lj-comparison .apparatus .siglum { display:none }
+  .lj-comparison .apparatus .witness-head h3 { font-size:17px }
+  .lj-comparison .apparatus .year { display:block }
+  .lj-comparison .reading { padding-inline:7px }
+  .lj-comparison .action { padding-inline:6px; font-size:14px }
+}
+@media (max-width:370px) {
+  .lj-comparison .section-link { flex-direction:column; align-items:flex-start; gap:1px }
+}
+@media print {
+  @page { size:landscape; margin:11mm }
+  html:has(.lj-comparison) body > header { display:none !important; }
+  .lj-comparison { --paper:white; --panel:white }
+  .lj-comparison * { print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  .lj-comparison .wrap { width:100% }
+  .lj-comparison .breadcrumb, .lj-comparison .intro-links, .lj-comparison .section-nav, .lj-comparison .reader-bar, .lj-comparison .legend p, .lj-comparison .method, .lj-comparison dialog { display:none!important }
+  .lj-comparison main { padding:0 }
+  .lj-comparison .intro h1 { font-size:24pt; margin-bottom:4px }
+  .lj-comparison .intro p { font-size:11pt; margin-bottom:4px }
+  .lj-comparison .intro .example { margin:5px 0 }
+  .lj-comparison .legend { margin:5px 0 7px }
+  .lj-comparison .section { margin-bottom:9px }
+  .lj-comparison .section-head, .lj-comparison .variant, .lj-comparison .synoptic .section { break-inside:avoid }
+  .lj-comparison .section-head, .lj-comparison .apparatus .witnesses { break-after:avoid }
+  .lj-comparison .section-head { padding:4px 8px }
+  .lj-comparison .section-head h2 { font-size:18pt }
+  .lj-comparison .synoptic .witnesses { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .lj-comparison .synoptic .witness+.witness { border-top:0; border-left:1px solid var(--rule) }
+  .lj-comparison .witness-head { min-height:0; padding:4px 8px }
+  .lj-comparison .transcription { font-size:10.7pt; line-height:1.41; padding:5px 8px 7px }
+  .lj-comparison .mark.selected { box-shadow:none }
+  .lj-comparison .page-footer { font-size:10pt; padding:4px 0 0; break-inside:avoid }
+}
+
