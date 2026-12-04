@@ -48,7 +48,9 @@ async function main() {
     await page.locator("#french .pollard-translation-text").first().waitFor();
     await page.locator("#italian .pollard-translation-text").first().waitFor();
     await page.locator("#deh-facsimiles .facsimile-show-passage").first().waitFor();
-    const source = await page.locator("#latin .pollard-text").first().textContent();
+    const latin = page.locator("#latin .pollard-latin-part");
+    const source = await latin.allTextContents();
+    assert(source.length > 0);
     await page.evaluate(() => {
       const control = document.getElementById("english-pane-select");
       control.checked = false;
@@ -64,7 +66,8 @@ async function main() {
     assert.equal(after.search, before.search);
     assert.equal(after.hash, before.hash);
     assert.equal(await page.locator("html").getAttribute("lang"),"fr");
-    assert.equal(await page.locator("#latin .pollard-text").first().textContent(), source);
+    assert.deepEqual(await latin.allTextContents(), source);
+    assert.match(await page.locator("#latin .pollard-text").first().textContent(), /annotations pour ce chapitre/);
     assert.equal(await page.locator("#commentary-heading").textContent(), "Commentaire (en anglais)");
     assert.equal(await page.locator("#english-pane-select").isChecked(), false);
     await page.locator("#cite-view:enabled").click();
