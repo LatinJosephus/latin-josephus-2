@@ -46,6 +46,7 @@ jobs:
           JEKYLL_ENV: production
         run: bundle exec jekyll build --destination _site --disable-disk-cache
       - name: Assemble the public review archive
+        id: public_review
         run: |
           # Re-create the existing Pages review tree from byte-identical source subtrees.
           public_review_tree=$(git ls-tree "$LJ_BASELINE:review" -- \
@@ -79,6 +80,19 @@ jobs:
       - name: Exercise the bilingual site in Chromium
         run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/lj-browser/node_modules/playwright" node bin/check-bilingual-browser.cjs _site
       - name: Validate the generated public search and site size
+        if: always() && steps.public_review.outcome == 'success'
         run: |
           node bin/search/check-assets.mjs --site _site > "$RUNNER_TEMP/lj-search-site-check.json"
           node -e 'const report = require(process.argv[1]); console.log(JSON.stringify({status: report.status, assets: report.assets, siteBytes: report.siteBytes, siteLimitBytes: report.siteLimitBytes, siteHeadroomBytes: report.siteHeadroomBytes}, null, 2))' "$RUNNER_TEMP/lj-search-site-check.json"
+      - name: Archive the tested static preview
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[preview]')
+        run: tar --exclude='./.git' -czf "$RUNNER_TEMP/latinjosephus-bilingual.tar.gz" -C _site .
+      - name: Store the static preview
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[preview]')
+        uses: actions/upload-artifact@v4
+        with:
+          name: latinjosephus-bilingual-preview
+          path: ${{ runner.temp }}/latinjosephus-bilingual.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
