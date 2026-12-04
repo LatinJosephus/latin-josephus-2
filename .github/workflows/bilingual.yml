@@ -37,3 +37,9 @@ jobs:
         run: bundle exec jekyll build --destination _site --disable-disk-cache
       - name: Verify bilingual output
         run: node bin/check-localization.mjs --site _site
+      - name: Install browser QA dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lj-browser" --no-audit --no-fund playwright@1.55.0
+          "$RUNNER_TEMP/lj-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Exercise the bilingual pilot in Chromium
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/lj-browser/node_modules/playwright" node bin/bilingual-pilot-browser.cjs _site
