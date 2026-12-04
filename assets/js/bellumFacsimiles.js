@@ -2,6 +2,8 @@
   const toggle = document.getElementById("facsimiles-pane-select");
   const panel = document.getElementById("antiquities-facsimiles") || document.getElementById("bellum-facsimiles");
   if (!toggle || !panel) return;
+  const {lang, t, editorial} = window.ljLocale;
+  const caption = value => editorial("facsimiles", value);
   const work = panel.dataset.work ?? "bellum";
   const workCode = work === "antiquities" ? "AJ" : "BJ";
   const reference = document.getElementById(panel.id + "-reference");
@@ -93,7 +95,7 @@
     const header = document.createElement("header");
     const close = document.createElement("button");
     close.type = "button";
-    close.textContent = "Close";
+    close.textContent = t("ui_close");
     close.addEventListener("click", () => dialog.close());
     header.append(heading, close);
     dialog.append(header);
@@ -113,13 +115,13 @@
       locator.textContent = locatorPrefix(witness) + part.folio + part.column;
       if (part.lines) {
         const [start, end] = part.lines;
-        locator.textContent += start === end ? ", line " + start : ", lines " + start + "–" + end;
+        locator.textContent += start === end ? t("facsimile_one_line", {number: start}) : t("facsimile_line_range", {start, end});
       }
       section.append(locator);
 
       if (part.note) {
         const note = document.createElement("p");
-        note.textContent = part.note;
+        note.textContent = caption(part.note);
         section.append(note);
       }
       const folioContext = isFolioContext(map, part);
@@ -128,7 +130,7 @@
         const [x, y, width, height] = box;
         if (!part.box) {
           const note = document.createElement("p");
-          note.textContent = part.inferred ? "Estimated column location" : "Column view";
+          note.textContent = part.inferred ? t("facsimile_column_estimated") : t("facsimile_column_view");
           section.append(note);
         }
         const frame = document.createElement("div");
@@ -138,18 +140,17 @@
         const cropHeight = scanSize ? height * scanSize[1] / map.height : height;
         frame.style.aspectRatio = cropWidth + "/" + cropHeight;
         const image = document.createElement("img");
-        const imageLabel = folioContext ? "Scan of " : part.box ? "Passage on " : "Column image on ";
-        image.alt = imageLabel + locator.textContent;
+        const imageLabel = folioContext ? "facsimile_scan_of" : part.box ? "facsimile_passage_on" : "facsimile_column_on";
+        image.alt = t(imageLabel, {locator: locator.textContent});
         const status = document.createElement("p");
-        status.textContent = "Loading image…";
+        status.textContent = t("facsimile_loading_image");
         const details = document.createElement("details");
         const contextLabel = document.createElement("summary");
-        contextLabel.textContent = "Show the " + (part.box ? "passage" : "column") + " on the " + locatorUnit(witness);
+        contextLabel.textContent = t(`facsimile_${part.box ? "passage" : "column"}_context_${locatorUnit(witness)}`);
         const context = document.createElement("div");
         context.className = "facsimile-folio-context";
         const fullImage = document.createElement("img");
-        fullImage.alt = "Scan of " + locatorPrefix(witness) + part.folio +
-          (part.box ? " with the passage marked" : " with the column marked");
+        fullImage.alt = t(part.box ? "facsimile_scan_marked_passage" : "facsimile_scan_marked_column", {locator: locatorPrefix(witness) + part.folio});
         const marked = document.createElement("span");
         marked.className = "facsimile-crop-outline";
         marked.setAttribute("aria-hidden", "true");
@@ -164,7 +165,7 @@
           frame.hidden = true;
           details.hidden = true;
           status.hidden = false;
-          status.textContent = folioContext ? "Folio image unavailable." : "Passage image unavailable.";
+          status.textContent = folioContext ? t("facsimile_folio_image_unavailable") : t("facsimile_passage_image_unavailable");
         };
         image.addEventListener("load", () => {
           status.hidden = true;
@@ -251,21 +252,21 @@
           });
           fullImage.addEventListener("error", () => {
             fullImage.removeAttribute("src");
-            fullImage.alt = "Full scan unavailable.";
+            fullImage.alt = t("facsimile_full_scan_unavailable");
           });
         } else {
           showScanCrop();
         }
       } else {
         const status = document.createElement("p");
-        status.textContent = "Column location";
+        status.textContent = t("facsimile_column_location");
         section.append(status);
       }
       const fullFolio = document.createElement("a");
       fullFolio.href = folio.url;
       fullFolio.target = "_blank";
       fullFolio.rel = "noopener";
-      fullFolio.textContent = "Open full " + locatorUnit(witness);
+      fullFolio.textContent = t(`facsimile_open_${locatorUnit(witness)}`);
       section.append(fullFolio);
       dialog.append(section);
     }
@@ -277,11 +278,13 @@
       record.href = witness.digitisation.url;
       record.textContent = witness.digitisation.credit || witness.shelfmark;
       if (witness.digitisation.urn) record.title = witness.digitisation.urn;
-      source.append("Images from ", record);
+      source.append(t("facsimile_images_from"), record);
       if (witness.digitisation.rightsUrl && witness.digitisation.rightsLabel) {
         const rights = document.createElement("a");
         rights.href = witness.digitisation.rightsUrl;
-        rights.textContent = witness.digitisation.rightsLabel;
+        const right = witness.digitisation.rightsLabel;
+        rights.textContent = right === "Public domain" ? t("facsimile_public_domain")
+          : right === "ÖNB reuse terms" ? t("facsimile_onb_rights") : right;
         source.append(" · ", rights);
       }
       dialog.append(source);
@@ -303,9 +306,38 @@
     link.target = "_blank";
     link.rel = "noopener";
     link.textContent = text;
-    link.setAttribute("aria-label", description + " (opens in a new tab)");
+    link.setAttribute("aria-label", t("facsimile_external", {description}));
     item.append(link);
     links.append(item);
+  }
+
+  function groupLabel(label) {
+    if (lang !== "fr") return label;
+    return label
+      .replace(/^L-M family /, "Famille L-M ")
+      .replace(/^Lukas family /, "Famille Lukas ")
+      .replace(/^Lukas independent witness /, "Témoin indépendant selon Lukas ")
+      .replace("Not classed by Lukas", "Non classé par Lukas")
+      .replace("AJ 6 sample", "sondage AJ 6")
+      .replace("AJ 13 names", "noms en AJ 13");
+  }
+
+  function groupCitation(citation) {
+    if (lang !== "fr") return citation;
+    return citation
+      .replace("and names at", "et noms en")
+      .replace("Names in AJ", "Noms en AJ")
+      .replace("Antiquities, Books", "Antiquités, livres")
+      .replace("AJ 13 collation", "collation d’AJ 13")
+      .replace("classification based on", "classement d’après")
+      .replace("Latin Josephus manuscript catalogue", "Catalogue des manuscrits de Latin Josephus")
+      .replace(/\band\b/g, "et");
+  }
+
+  function linkedPassageLabel(label) {
+    if (lang !== "fr") return label;
+    const match = /^Monti (crop|capitula) (.+)$/.exec(label);
+    return match ? t("facsimile_monti_" + match[1], {locator: match[2]}) : label;
   }
 
   function renderWitness(witness, folios, position, excerpt, linkedPassages = []) {
@@ -327,8 +359,8 @@
       if (!group) continue;
       const family = document.createElement("span");
       family.className = "facsimile-witness-family";
-      family.textContent = group.label;
-      family.title = group.citation;
+      family.textContent = groupLabel(group.label);
+      family.title = groupCitation(group.citation);
       if (classification || witness.lukasFamily) family.style.whiteSpace = "normal";
       label.append(" ", family);
     }
@@ -336,7 +368,7 @@
     entry.append(label);
     if (!folios.length && !linkedPassages.length) {
       const note = document.createElement("p");
-      note.textContent = "No folio is mapped for this section.";
+      note.textContent = t("facsimile_unmapped");
       entry.append(note);
       return entry;
     }
@@ -347,30 +379,29 @@
     for (const passage of linkedPassages) {
       if (passage.note) {
         const note = document.createElement("p");
-        note.textContent = passage.note;
+        note.textContent = caption(passage.note);
         entry.append(note);
       }
-      for (const {url, label} of passage.links) passageLinks.set(url, label);
+      for (const {url, label} of passage.links) passageLinks.set(url, linkedPassageLabel(label));
     }
     for (const [url, label] of passageLinks) {
       appendFacsimileLink(links, url, label, witness.label + ", " + label);
     }
     for (const folio of folios) {
       const columns = folio.columnLabels.filter(Boolean);
-      const columnLabel = columns.length === 1 ? "column " : "columns ";
-      const description = witness.label + ", " + locatorUnit(witness) + " " + folio.label;
+      const description = witness.label + ", " + t(`facsimile_${locatorUnit(witness)}_name`) + " " + folio.label;
       appendFacsimileLink(links, folio.url, locatorPrefix(witness) + folio.label + columns.join("–"),
-        columns.length ? description + ", " + columnLabel + columns.join(" and ") : description
+        columns.length ? description + ", " + t(columns.length === 1 ? "facsimile_column_name" : "facsimile_columns_name", {locator: columns.join(t("facsimile_column_join"))}) : description
       );
     }
     if (excerpt?.omission) {
       const note = document.createElement("p");
-      note.textContent = (excerpt.omission.label || "Passage omitted.") + " " + excerpt.omission.note;
+      note.textContent = caption(excerpt.omission.label || "Passage omitted.") + " " + caption(excerpt.omission.note);
       entry.append(note);
     }
     if (excerpt?.parts?.some(part => part.inferred)) {
       const note = document.createElement("p");
-      note.textContent = "Column location estimated from neighboring passages.";
+      note.textContent = t("facsimile_column_neighbor");
       entry.append(note);
     }
     const hasPassage = excerpt?.parts?.some(part => part.box && !isFolioContext(excerpt.map, part));
@@ -381,8 +412,8 @@
       button.type = "button";
       button.className = "facsimile-show-passage";
       button.setAttribute("aria-haspopup", "dialog");
-      const name = hasPassage ? "Show passage" :
-        hasColumn ? "Show column" : "Show " + locatorUnit(witness) + " context";
+      const name = hasPassage ? t("facsimile_view_crop") :
+        hasColumn ? t("facsimile_show_column") : t(`facsimile_show_${locatorUnit(witness)}_context`);
       button.setAttribute("aria-label", witness.label + ", " + name.toLowerCase());
       button.textContent = name;
       button.addEventListener("click", () => openPassage(witness, position, excerpt, folios));
@@ -406,11 +437,11 @@
     reference.textContent = hasSection ? workCode + " " + passage.book + "." + section : "";
     witnesses.replaceChildren();
     if (!hasSection) {
-      setStatus(passage ? "Select Niese section under the viewing levels." : "Loading passage…");
+      setStatus(passage ? t("facsimile_choose_niese") : t("facsimile_loading_passage"));
       return;
     }
 
-    setStatus("Loading facsimile links…");
+    setStatus(t("facsimile_loading_links"));
     const position = [passage.book, section];
     const mapBook = passage.mapBook ?? passage.book;
     try {
@@ -438,9 +469,9 @@
       }));
       if (version !== renderVersion) return;
       witnesses.append(...rendered.filter(Boolean));
-      setStatus(witnesses.childElementCount ? "" : "No folios are mapped for this section.");
+      setStatus(witnesses.childElementCount ? "" : t("facsimile_no_folios"));
     } catch {
-      if (version === renderVersion) setStatus("Facsimile links could not be loaded.");
+      if (version === renderVersion) setStatus(t("facsimile_links_failed"));
     }
   }
 

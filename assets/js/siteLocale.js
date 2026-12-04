@@ -17,6 +17,11 @@
     ));
   }
 
+  function editorial(collection, value) {
+    const translations = window.ljReaderNotesFr?.[collection];
+    return lang === "fr" && translations && Object.hasOwn(translations, value) ? translations[value] : value;
+  }
+
   function url(input, target = lang) {
     const result = new URL(input, window.location.href);
     if (result.origin !== window.location.origin) return result;
@@ -61,7 +66,7 @@
     }
   }
 
-  window.ljLocale = Object.freeze({lang, t, url});
+  window.ljLocale = Object.freeze({lang, t, editorial, url});
 
   document.addEventListener("DOMContentLoaded", () => {
     restoreControls();

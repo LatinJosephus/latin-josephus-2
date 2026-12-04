@@ -54,6 +54,61 @@ for (const witness of catalogue.witnesses) {
   }
 }
 
+const readerNotes = JSON.parse(read("_data/reader-notes-fr.json"));
+function requireReaderNote(collection, value, source) {
+  if (value) assert(readerNotes[collection][value]?.trim(), source + ": missing French " + collection + " message " + value);
+}
+for (const work of ["antiquities", "bellum"]) {
+  const source = "assets/data/" + work + "-facsimiles.v2.json";
+  const {witnesses} = JSON.parse(read(source));
+  for (const witness of witnesses) {
+    for (const entry of Object.values(witness.passageLinks || {}).flat()) {
+      requireReaderNote("facsimiles", entry.note, source);
+    }
+    const filenames = Object.values(witness.lineMaps || {});
+    if (witness.lineMap) filenames.push(witness.lineMap);
+    for (const filename of new Set(filenames)) {
+      const file = "assets/data/" + filename.split("?")[0];
+      const map = JSON.parse(read(file));
+      for (const entry of Object.values(map.sections).filter(Boolean)) {
+        const parts = Array.isArray(entry) ? entry : entry.parts || [entry];
+        for (const part of parts) {
+          requireReaderNote("facsimiles", part?.note, file);
+          for (const region of part?.otherRegions || []) requireReaderNote("facsimiles", region.note, file);
+        }
+      }
+      for (const omission of Object.values(map.omissions || {}).filter(Boolean)) {
+        requireReaderNote("facsimiles", omission.label, file);
+        requireReaderNote("facsimiles", omission.note, file);
+      }
+    }
+  }
+}
+const weissIndex = JSON.parse(read("assets/data/weiss22/index.json"));
+for (const {folio, note_count} of weissIndex.folios) {
+  if (!note_count) continue;
+  const source = "assets/data/weiss22/folios/" + folio + ".json";
+  const {notes} = JSON.parse(read(source));
+  for (const note of notes) {
+    requireReaderNote("weissKinds", note.kind, source);
+    requireReaderNote("weissNotes", note.note, source);
+    for (const reading of note.readings || []) requireReaderNote("weissKinds", reading.kind, source);
+  }
+}
+for (const file of files("assets/data/weiss22/niese").filter(file => /[\\/](?:preface|book-\d+)\.json$/.test(file))) {
+  const {sections} = JSON.parse(read(file));
+  for (const section of sections) requireReaderNote("weissNotes", section.note, file);
+}
+for (const file of files("assets/xml/antiquities/niese")) {
+  if (!/[\\/](?:preface|book-\d+)\.json$/.test(file)) continue;
+  for (const section of JSON.parse(read(file)).sections) {
+    for (const language of ["Latin", "Greek", "English"]) {
+      const passage = section[language];
+      if (passage?.available === false) requireReaderNote("niese", passage.note, file);
+    }
+  }
+}
+
 const french = pages.filter(page => page.language === "fr");
 const englishRoutes = new Set(pages.filter(page => !page.language || page.language === "en").map(page => page.route));
 const translations = new Set();
@@ -63,7 +118,9 @@ for (const page of french) {
   assert(!translations.has(page.translationOf), "Duplicate translation: " + page.translationOf);
   translations.add(page.translationOf);
 }
-for (const route of ["/", "/deh/"]) assert(translations.has(route), "Missing pilot route: " + route);
+for (const route of ["/", "/deh/", "/antiquities/", "/bellum-judaicum/", "/contra-apionem/", "/antiquities/weiss-22/"]) {
+  assert(translations.has(route), "Missing bilingual reader route: " + route);
+}
 
 if (process.argv.includes("--complete")) {
   assert.deepEqual([...translations].sort(), [...englishRoutes].sort(), "The French route inventory is incomplete");

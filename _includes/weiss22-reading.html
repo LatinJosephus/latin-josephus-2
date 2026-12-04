@@ -1,44 +1,44 @@
   {% if include.pane %}
   <details class="weiss-pane-options" id="weiss-pane-options" hidden>
-    <summary aria-label="Weiss 22 options">Options</summary>
+    <summary aria-label="{{ lj.weiss_options_aria }}">{{ lj.weiss_options }}</summary>
   {% endif %}
-  <nav class="weiss-controls" aria-label="Manuscript navigation and display" hidden>
+  <nav class="weiss-controls" aria-label="{{ lj.weiss_navigation }}" hidden>
     <div class="weiss-pages">
-      <a class="weiss-step" id="weiss-previous" rel="prev" aria-label="Previous folio">←</a>
-      <label for="weiss-folio">Folio</label>
+      <a class="weiss-step" id="weiss-previous" rel="prev" aria-label="{{ lj.weiss_prev_folio }}">←</a>
+      <label for="weiss-folio">{{ lj.ui_folio }}</label>
       <select id="weiss-folio">
-        {% if include.pane %}<option value="">Follow Niese section</option>{% endif %}
+        {% if include.pane %}<option value="">{{ lj.weiss_follow_niese }}</option>{% endif %}
       </select>
-      <a class="weiss-step" id="weiss-next" rel="next" aria-label="Next folio">→</a>
+      <a class="weiss-step" id="weiss-next" rel="next" aria-label="{{ lj.weiss_next_folio }}">→</a>
     </div>
     <div class="weiss-register">
-      <label for="weiss-book">Chapter registers</label>
-      <select id="weiss-book" aria-label="Go to a book's chapter register">
-        <option value="">Choose a book</option>
+      <label for="weiss-book">{{ lj.weiss_registers }}</label>
+      <select id="weiss-book" aria-label="{{ lj.weiss_go_register }}">
+        <option value="">{{ lj.weiss_choose_book }}</option>
       </select>
     </div>
     <div class="weiss-punctuation">
-      <label for="weiss-punctuation">Punctuation</label>
+      <label for="weiss-punctuation">{{ lj.weiss_punctuation }}</label>
       <select id="weiss-punctuation" autocomplete="off">
-        <option value="reading">Reading</option>
-        <option value="manuscript">Manuscript</option>
+        <option value="reading">{{ lj.weiss_reading }}</option>
+        <option value="manuscript">{{ lj.weiss_manuscript }}</option>
       </select>
     </div>
     <fieldset class="weiss-numbering">
-      <legend class="sr-only">Numbering</legend>
-      <label><input id="weiss-show-line-numbers" type="checkbox" autocomplete="off"> Line numbers</label>
-      <label><input id="weiss-show-folio-numbers" type="checkbox" autocomplete="off"> Folio numbers</label>
+      <legend class="sr-only">{{ lj.weiss_numbering }}</legend>
+      <label><input id="weiss-show-line-numbers" type="checkbox" autocomplete="off"> {{ lj.weiss_lines }}</label>
+      <label><input id="weiss-show-folio-numbers" type="checkbox" autocomplete="off"> {{ lj.weiss_folios }}</label>
     </fieldset>
     {% if include.pane %}
     <div class="weiss-menu-links">
-      <a id="weiss-full-reader" href="{{ '/antiquities/weiss-22/' | relative_url }}">Full Weiss 22 reader</a>
-      <a id="weiss-image" target="_blank" rel="noopener" hidden>View manuscript image <span aria-hidden="true">↗</span></a>
+      <a id="weiss-full-reader" href="{% include local-url.html path='/antiquities/weiss-22/' %}">{{ lj.weiss_full_reader }}</a>
+      <a id="weiss-image" target="_blank" rel="noopener" hidden>{{ lj.weiss_open_image }} <span aria-hidden="true">↗</span></a>
     </div>
     {% endif %}
   </nav>
   {% if include.pane %}</details>{% endif %}
   {% unless include.pane %}
-  <p class="weiss-status" id="weiss-status" role="status">Loading the folio index…</p>
+  <p class="weiss-status" id="weiss-status" role="status">{{ lj.weiss_load_index }}</p>
   {% endunless %}
   <div id="weiss-sheet" class="weiss-sheet" hidden>
     <article class="weiss-transcript{% unless include.pane %} pane{% endunless %}" aria-labelledby="weiss-latin-heading">
@@ -46,33 +46,33 @@
       <h4 class="sr-only" id="weiss-latin-heading"><span id="weiss-folio-heading" tabindex="-1"></span></h4>
       {% else %}
       <header class="weiss-folio-header">
-        <h2 id="weiss-latin-heading">Latin <span class="sr-only" id="weiss-folio-heading" tabindex="-1"></span></h2>
-        <a id="weiss-image" target="_blank" rel="noopener" hidden>View manuscript image <span aria-hidden="true">↗</span></a>
+        <h2 id="weiss-latin-heading">{{ lj.ui_latin }} <span class="sr-only" id="weiss-folio-heading" tabindex="-1"></span></h2>
+        <a id="weiss-image" target="_blank" rel="noopener" hidden>{{ lj.weiss_open_image }} <span aria-hidden="true">↗</span></a>
       </header>
       {% endif %}
       <div id="weiss-lines" class="weiss-lines" lang="la"></div>
     </article>
     <aside id="weiss-apparatus" class="weiss-apparatus" aria-labelledby="weiss-apparatus-heading">
       {% if include.pane %}
-      <h4 id="weiss-apparatus-heading">Manuscript annotations</h4>
+      <h4 id="weiss-apparatus-heading">{{ lj.ui_annotations }}</h4>
       {% else %}
-      <h2 id="weiss-apparatus-heading">Manuscript annotations</h2>
+      <h2 id="weiss-apparatus-heading">{{ lj.ui_annotations }}</h2>
       {% endif %}
       <div id="weiss-notes"></div>
     </aside>
   </div>
   {% if include.pane %}
-  <p class="weiss-status" id="weiss-status" role="status">Loading the folio index…</p>
+  <p class="weiss-status" id="weiss-status" role="status">{{ lj.weiss_load_index }}</p>
   {% endif %}
   <details class="weiss-key">
-    <summary>Transcription signs</summary>
+    <summary>{{ lj.weiss_signs }}</summary>
     <dl>
-      <dt>¬</dt><dd>Word continues on the following manuscript line.</dd>
-      <dt>\[…]/</dt><dd>Raised or interlinear writing.</dd>
-      <dt>[[…]]</dt><dd>Cancelled letters or text.</dd>
-      <dt>[…]</dt><dd>Lost text.</dd>
-      <dt class="weiss-uncertain">Underlined text</dt><dd>An uncertain reading. The transcription may also mark uncertainty with brackets.</dd>
-      <dt>[illegible], [rubbed traces]</dt><dd>Visible writing that cannot be read securely, or surviving traces of erasure.</dd>
+      <dt>¬</dt><dd>{{ lj.weiss_sign_join }}</dd>
+      <dt>\[…]/</dt><dd>{{ lj.weiss_sign_addition }}</dd>
+      <dt>[[…]]</dt><dd>{{ lj.weiss_sign_deletion }}</dd>
+      <dt>[…]</dt><dd>{{ lj.weiss_sign_loss }}</dd>
+      <dt class="weiss-uncertain">{{ lj.weiss_sign_underlined }}</dt><dd>{{ lj.weiss_sign_uncertain }}</dd>
+      <dt>[illegible], [rubbed traces]</dt><dd>{{ lj.weiss_sign_illegible }}</dd>
     </dl>
   </details>
-  <noscript><p>Enable JavaScript to select and read folios.</p></noscript>
+  <noscript><p>{{ lj.weiss_no_script }}</p></noscript>

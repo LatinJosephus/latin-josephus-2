@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const {t, lang} = window.ljLocale;
+  const {t, lang, editorial} = window.ljLocale;
   const siteBase = document.documentElement.dataset.siteBase || "";
   const displayLanguage = language => t("ui_" + language.toLowerCase());
   const languageTags = {Latin: "la", English: "en", Greek: "grc", French: "fr", Italian: "it"};
@@ -474,7 +474,7 @@ document.addEventListener("DOMContentLoaded", () => {
     wrapper.className = "source-contents";
     if (language === "English" && usesLodgeNative() && lodgeMetadata.source_contents) {
       const contents = fullData.English?.querySelector(`[id="${lodgeMetadata.source_contents.production_id}"]`);
-      if (!contents) return structuralUnavailable(language, "The Lodge source contents are unavailable.");
+      if (!contents) return structuralUnavailable(language, t("reader_lodge_contents_missing"));
       wrapper.appendChild(contents.cloneNode(true)); return wrapper;
     }
     const row = bookContents().find(row => row.language === language && row.witness === state.sources[language]);
@@ -558,8 +558,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const notice = document.createElement("div");
     notice.className = "alert alert-secondary structural-unavailable";
     notice.setAttribute("role", "status");
-    notice.textContent = `${language}: ${reason}`;
-    if (showSubstitutionNotice) notice.textContent += " No nearby text has been substituted.";
+    notice.lang = lang;
+    notice.textContent = t("reader_structural_notice", {language: displayLanguage(language), reason});
+    if (showSubstitutionNotice) notice.append(" ", t("reader_no_substitution"));
     return notice;
   };
   const traditionalPoint = (data, locator) => {
@@ -589,7 +590,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Independent witness spans may be assembled in registered canonical order.
   // The resolver knows no book, chapter, source-number correction or transposition case.
   const traditionalRangeView = (language, data, record) => {
-    if (!record) return structuralUnavailable(language, "Select a valid Chapter or Subchapter.");
+    if (!record) return structuralUnavailable(language, t("reader_structural_select"));
     const endRecord = record.end === "BOOK_END" ? null : boundaryRegistry.find(row => row.id === record.end);
     const endLocator = record.endLocator || endRecord?.[language];
     const spans = record[language]?.spans || [{start: record[language], end: endLocator || {kind: "book-end"}}];
@@ -600,10 +601,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (record["canonical-niese"]) wrapper.dataset.canonicalNiese = record["canonical-niese"];
     for (const [index, span] of spans.entries()) {
       const start = traditionalRangePoint(data, span.start);
-      if (!start) return structuralUnavailable(language, "This certified start has no mapped current text.");
+      if (!start) return structuralUnavailable(language, t("reader_structural_no_start"));
       const end = span.end?.kind === "book-end" ? null : traditionalRangePoint(data, span.end);
       if (span.end?.kind !== "book-end" && !end)
-        return structuralUnavailable(language, "The certified range end has no mapped current text.");
+        return structuralUnavailable(language, t("reader_structural_no_end"));
       const range = document.createRange();
       if (start.kind === "paragraph") range.setStart(start.node, 0);
       else if (start.kind === "paragraph-end") range.setStart(start.node, start.node.childNodes.length);
@@ -617,7 +618,7 @@ document.addEventListener("DOMContentLoaded", () => {
         range.setEnd(body, body.childNodes.length);
       }
       if (range.collapsed)
-        return structuralUnavailable(language, "The registered physical span is empty or reversed.");
+        return structuralUnavailable(language, t("reader_structural_empty"));
       const fragment = spans.length === 1 ? wrapper : document.createElement("tei-div");
       if (spans.length > 1) {
         fragment.setAttribute("type", "physical-fragment");
@@ -678,7 +679,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const antiquitiesUnitView = (language, data) => {
     const canonicalId = `latin-${currentIdBase()}-num${state.sectionNum}`;
     const canonical = canonicalFullData?.querySelector(`[id="${canonicalId}"]`);
-    if (!canonical) return structuralUnavailable(language, "This Alignment unit has no current target.");
+    if (!canonical) return structuralUnavailable(language, t("reader_alignment_no_target"));
     if (language === activeWork.alignment.language) return canonical;
     const binding = alignmentRangeRegistry.find(row => row["canonical-target"] === canonicalId && row.language === language);
     if (binding) return traditionalRangeView(language, data, {
@@ -689,7 +690,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const paragraphs = [...data.querySelectorAll("tei-p")].filter(p =>
       normalizedSameAsTargets(p).includes(canonicalId) || p.id === exactId
     );
-    if (!paragraphs.length) return structuralUnavailable(language, "This Alignment unit has no mapped current text.");
+    if (!paragraphs.length) return structuralUnavailable(language, t("reader_alignment_no_text"));
     const wrapper = document.createElement("tei-div");
     paragraphs.forEach(p => wrapper.appendChild(p.cloneNode(true)));
     return wrapper;
@@ -1311,7 +1312,8 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const currentBookLabel = () => (
-    nieseIdentityRegistry()?.label || (isPreface() ? activeWork.preface.label : t("reader_book_number",{number:state.bookNum}))
+    (isPreface() && nieseIdentityRegistry()?.label ? t("reader_aj_proem_extent") : nieseIdentityRegistry()?.label) ||
+    (isPreface() ? activeWork.preface.label : t("reader_book_number",{number:state.bookNum}))
   );
 
   const chapterDisplayLabel = (chapterNum = state.chapterNum) => {
@@ -1445,7 +1447,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const last = lodgeMetadata.availability.identity_range[1];
     const end = exclusiveEnd <= last ? starts.find(entry => entry.number === exclusiveEnd)?.node : null;
     if (!book || !start || (exclusiveEnd <= last && !end))
-      return structuralUnavailable("English", "The certified Lodge interval has no matching source boundary.");
+      return structuralUnavailable("English", t("reader_lodge_boundary_missing"));
     const absence = lodgeMetadata.availability.whole_section_absences.find(row => row.niese === first);
     if (exact && exclusiveEnd === first + 1 && absence) {
       const section = lodgeMetadata.sections.find(row => row.niese === first);
@@ -1457,9 +1459,10 @@ document.addEventListener("DOMContentLoaded", () => {
       wrapper.dataset.englishSegmentation = "exact";
       const notice = document.createElement("p"); notice.className = "niese-correspondence-note";
       notice.style.color = "var(--lj-brand-ink)";
+      notice.lang = lang;
       notice.textContent = documentary
-        ? "No separate corresponding passage in Lodge (1602); documentary collection abbreviated."
-        : "No separate corresponding passage in Lodge (1602)";
+        ? t("reader_lodge_documentary_omission")
+        : t("reader_lodge_no_counterpart");
       wrapper.append(makeGeneratedNieseLabel(first), notice); return wrapper;
     }
     const selected = lodgeMetadata.sections.filter(row => row.niese >= first && row.niese < exclusiveEnd);
@@ -1504,7 +1507,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (exact && first === lodgeMetadata.availability.identity_range[0]
       && lodgeMetadata.pre_first_identity_context.notes.length) {
       const context = document.createElement("aside"); context.className = "lodge-source-context";
-      const title = document.createElement("p"); title.textContent = `Lodge source note preceding section ${first}`;
+      const title = document.createElement("p"); title.lang = lang;
+      title.textContent = t("reader_lodge_source_note", {number: first});
       context.appendChild(title);
       for (const note of lodgeMetadata.pre_first_identity_context.notes) {
         const node = data.querySelector(`[id="${note}"]`);
@@ -1520,10 +1524,11 @@ document.addEventListener("DOMContentLoaded", () => {
         return lodgeNieseRange(data, Number(state.sectionNum), Number(state.sectionNum) + 1, true);
       if (state.viewingLevel === "chapter-level" && state.chapterNum) {
         const cover = lodgeMetadata.project_navigation_covers.find(row => row.chapter === Number(state.chapterNum));
-        if (!cover) return structuralUnavailable("English", "This project chapter has no certified Lodge Niese context.");
+        if (!cover) return structuralUnavailable("English", t("reader_lodge_chapter_missing"));
         const view = lodgeNieseRange(data, cover.start_niese, cover.end_niese_exclusive);
         const note = document.createElement("p"); note.className = "niese-context-note";
-        note.textContent = `Lodge Niese context §§${cover.start_niese}–${cover.end_niese_exclusive - 1} for this project chapter; Lodge has no printed chapter division here.`;
+        note.lang = lang;
+        note.textContent = t("reader_lodge_chapter_context", {first: cover.start_niese, last: cover.end_niese_exclusive - 1});
         view.prepend(note); return view;
       }
       return lodgeBook(data);
@@ -1533,15 +1538,16 @@ document.addEventListener("DOMContentLoaded", () => {
     if (["chapter-level", "subchapter-level", "bamberg-level"].includes(state.viewingLevel)) {
       const record = state.viewingLevel === "bamberg-level" ? bambergSelection() : traditionalSelection();
       const cover = lodgeMetadata.project_navigation_covers.find(row => row.project_boundary_id === record?.id);
-      if (!cover) return structuralUnavailable("English", "This project division has no certified Lodge Niese-context cover.");
+      if (!cover) return structuralUnavailable("English", t("reader_lodge_division_missing"));
       const view = lodgeNieseRange(data, cover.start_niese, cover.end_niese_exclusive);
       const note = document.createElement("p"); note.className = "niese-context-note";
-      note.textContent = `Lodge Niese context §§${cover.start_niese}–${cover.end_niese_exclusive - 1} for this project division; Lodge’s printed chapters are independent.`;
+      note.lang = lang;
+      note.textContent = t("reader_lodge_division_context", {first: cover.start_niese, last: cover.end_niese_exclusive - 1});
       view.prepend(note); return view;
     }
     if (state.viewingLevel === "section-level" && state.sectionNum) {
       const unit = canonicalFullData?.querySelector(`[id="latin-${currentIdBase()}-num${state.sectionNum}"]`);
-      if (!unit) return structuralUnavailable("English", "This Alignment unit has no canonical text target.");
+      if (!unit) return structuralUnavailable("English", t("reader_alignment_no_canonical"));
       const unitRange = document.createRange(); unitRange.selectNodeContents(unit);
       const entries = canonicalNieseStartEntries().filter(entry => entry.node);
       const points = entries.map(entry => {
@@ -1555,7 +1561,7 @@ document.addEventListener("DOMContentLoaded", () => {
         points[index].compareBoundaryPoints(Range.START_TO_START, unitEnd) < 0
         && (!points[index + 1] || points[index + 1].compareBoundaryPoints(Range.START_TO_START, unitStart) > 0)
       ).map(entry => entry.number);
-      if (!numbers.length) return structuralUnavailable("English", "This Alignment unit has no containing Niese identities.");
+      if (!numbers.length) return structuralUnavailable("English", t("reader_alignment_no_niese"));
       const view = lodgeNieseRange(data, Math.min(...numbers), Math.max(...numbers) + 1);
       const note = document.createElement("p"); note.className = "niese-context-note";
       note.textContent = t("reader_lodge_alignment");
@@ -2575,7 +2581,7 @@ document.addEventListener("DOMContentLoaded", () => {
       wrapper.setAttribute("type", "niese-section"); wrapper.setAttribute("n", String(wanted));
       wrapper.dataset.syntheticSection = "niese-derived";
       wrapper.appendChild(structuralUnavailable(language,
-        identity[language].note || "This section is unavailable in this source.",
+        editorial("niese", identity[language].note) || t("reader_source_section_unavailable"),
         {showSubstitutionNotice: identity[language].showSubstitutionNotice}));
       return wrapper;
     }
@@ -2780,7 +2786,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // English follows its own physical milestones, including Book XI's
       // transposition; Latin/Greek fragment and context records do not bind it.
       const view = englishNieseView(data, nieseNum);
-      if (!view) return structuralUnavailable(language, "The certified English interval has no matching milestone.");
+      if (!view) return structuralUnavailable(language, t("reader_english_milestone_missing"));
       if (identity?.English?.note) {
         const notice = document.createElement("p");
         notice.className = "alert alert-secondary niese-correspondence-note";
@@ -3100,7 +3106,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (state.viewingLevel === "bamberg-level") {
         const record = bambergSelection();
         return record ? traditionalRangeView(language, data, record)
-          : structuralUnavailable(language, "This book has no matching audited Bamberg division identity.");
+          : structuralUnavailable(language, t("reader_bamberg_division_missing"));
       }
       if (["chapter-level", "subchapter-level"].includes(state.viewingLevel))
         return traditionalRangeView(language, data, traditionalSelection());
@@ -3828,7 +3834,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const notice = document.createElement("div");
     notice.className = "alert alert-secondary contra-apionem-lacuna-notice";
     notice.setAttribute("role", "note");
-    notice.innerHTML = "<strong>Greek textual lacuna:</strong> the surviving Greek text is incomplete in Book II, §§51–113; passages for which no Greek survives are left blank in this pane.";
+    const heading = document.createElement("strong");
+    heading.textContent = t("reader_ca_greek_lacuna");
+    notice.lang = lang;
+    notice.append(heading, " ", t("reader_ca_greek_lacuna_detail"));
     greekPane.prepend(notice);
   };
 
@@ -3852,7 +3861,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const notice = document.createElement("span");
       notice.className = "tei-omission-notice";
       notice.setAttribute("role", "note");
-      notice.textContent = `[Omitted in this ${language} witness]`;
+      notice.lang = lang;
+      notice.textContent = t("reader_witness_omission", {language: lang === "en" ? language : displayLanguage(language).toLowerCase()});
       gap.appendChild(notice);
     });
   };
@@ -3867,8 +3877,8 @@ document.addEventListener("DOMContentLoaded", () => {
     notice.setAttribute("role", "alert");
     const description = document.createElement("p");
     description.textContent = invalidNieseRequest.book !== null
-      ? `The requested Antiquities book "${invalidNieseRequest.book}" is unsupported. No passage is displayed.`
-      : `Niese section "${invalidNieseRequest.number}" is unsupported in ${currentBookLabel()}. This selection supports sections ${invalidNieseRequest.first}–${invalidNieseRequest.last}. No passage is displayed.`;
+      ? t("reader_aj_invalid_book", {book: invalidNieseRequest.book})
+      : t("reader_aj_invalid_niese", {number: invalidNieseRequest.number, book: currentBookLabel(), first: invalidNieseRequest.first, last: invalidNieseRequest.last});
     notice.appendChild(description);
     const addLink = (book, number, label) => {
       const url = new URL(window.location.href);
@@ -3878,8 +3888,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (notice.childElementCount > 1) notice.append(" · ");
       notice.appendChild(link);
     };
-    addLink("preface", "1", "Read Proem, Niese section 1");
-    addLink("1", "27", "Read Book I, Niese section 27");
+    addLink("preface", "1", t("reader_aj_proem_link"));
+    addLink("1", "27", t("reader_aj_book_one_link"));
     (readerFrame || panes).before(notice);
   };
 
@@ -4054,7 +4064,8 @@ document.addEventListener("DOMContentLoaded", () => {
       ["chapter", "subchapter", "bamberg", "unit", "num", "view", "niese"].forEach(key => url.searchParams.delete(key));
       url.searchParams.set("book", related.book);
       if (related.niese) url.searchParams.set("niese", related.niese);
-      link.href = url.href; link.textContent = related.label;
+      link.href = url.href;
+      link.textContent = related.label === "Begin Book I narrative at I.27" ? t("reader_aj_open_narrative") : related.label;
       note.appendChild(link); latinPane.appendChild(note);
     }
 
@@ -4656,14 +4667,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const pollard = pollardSection();
     if (pollard) return pollardModule.citation(pollardIndex, pollard);
     const book = isPreface() ? "1" : String(Number(state.bookNum));
-    const bookName = isPreface() ? "Proem" : "Book " + book;
+    const bookName = isPreface() ? t("ui_proem") : t("reader_book_number", {number: book});
     const niese = state.viewingLevel === "niese-level" ? state.nieseNum
       : sectionLevelUsesNiese() && state.viewingLevel === "section-level" ? state.sectionNum : null;
     if (niese) return book + "." + niese;
     if (activeWork.slug === "deh" && state.viewingLevel === "section-level") {
       return sectionDisplayLabel().replace(/^\[(.*)\]$/, "$1");
     }
-    if (activeWork.slug === "deh" && state.chapterNum === "0") return "Prologue";
+    if (activeWork.slug === "deh" && state.chapterNum === "0") return t("reader_prologue");
     return [bookName, chapterLabel.textContent, sectionLabel.textContent].filter(Boolean).join(", ");
   };
 
@@ -4692,7 +4703,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const prefix = {froben: "froben", millet1556: "millet", lauro1544: "lauro"}[source];
     if (!prefix) return null;
-    const book = isPreface() ? "Proem" : "Book " + Number(state.bookNum);
+    const book = isPreface() ? t("ui_proem") : t("reader_book_number", {number: Number(state.bookNum)});
     const option = suffix => document.getElementById(prefix + "-" + suffix)?.selectedOptions[0]?.textContent;
     const mode = document.getElementById(prefix + "-view")?.value;
     switch (mode) {
@@ -4707,7 +4718,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const aligned = document.getElementById(prefix + "-ussani");
         if (aligned?.value) return option("ussani");
         const unit = new URLSearchParams(window.location.search).get("froben-unit");
-        if (prefix === "froben" && unit) return book + ", Bamberg alignment unit " + unit.split("-num").at(-1);
+        if (prefix === "froben" && unit) return [book, t("froben_bamberg_unit", {number: unit.split("-num").at(-1)})].join(", ");
         return null;
       }
       default: return null;

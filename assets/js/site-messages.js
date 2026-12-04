@@ -6,3 +6,4 @@ window.ljMessages = {{ site.data.i18n | jsonify }};
 window.ljFrenchRoutes = {{ french_pages | map: "translation_of" | jsonify }};
 
 window.ljDehFacsimileNotesFr = {{ site.data['deh-facsimile-notes-fr'] | jsonify }};
+window.ljReaderNotesFr = {{ site.data['reader-notes-fr'] | jsonify }};

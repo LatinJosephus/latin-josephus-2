@@ -2,11 +2,16 @@ const editions = new URL("../data/antiquities-froben1524/", import.meta.url);
 const bellumEdition = new URL("../data/bellum-froben1524/reader.json", import.meta.url);
 const requests = new Map();
 const modes = {
-  running: "Text · current reading view",
-  book: "Complete Froben text",
-  division: "Printed division",
-  page: "Scan page"
+  running: "froben_mode_running",
+  book: "froben_mode_book",
+  division: "froben_mode_division",
+  page: "froben_mode_page"
 };
+const t = (key, values) => window.ljLocale.t(key, values);
+const modeOptions = () => Object.entries(modes).map(([value, key]) => [value, t(key)]);
+const imageLabel = number => t("froben_scan_image", {number});
+const pageDisplay = page => /^Image \d+$/.test(page.display) ? imageLabel(page.image) : page.display;
+
 const preferences = ["froben", "froben-view", "froben-location", "froben-unit", "froben-pages", "froben-align"];
 
 function locationState() {
@@ -38,14 +43,14 @@ function editionData(url, unavailable, verify = data => data) {
 
 function bookData(book) {
   const filename = book === "preface" ? "preface" : `book-${book.padStart(2, "0")}`;
-  return editionData(new URL(`${filename}.json`, editions), "The Froben text for this book is unavailable.", data => {
-    if (data.book.id !== book) throw new Error("The Froben book file does not match the requested book.");
+  return editionData(new URL(`${filename}.json`, editions), t("froben_aj_unavailable"), data => {
+    if (data.book.id !== book) throw new Error(t("froben_aj_mismatch"));
     return data;
   });
 }
 
 function bellumData(url = bellumEdition) {
-  return editionData(url, "The Froben text is unavailable.");
+  return editionData(url, t("froben_bj_unavailable"));
 }
 
 const element = (tag, text, attributes = {}) => {
@@ -56,7 +61,7 @@ const element = (tag, text, attributes = {}) => {
 };
 const flowHeading = text => text.replace(/¬[ \t]*\r?\n\s*/g, "").replace(/\s+/g, " ").trim();
 const pointKey = ([image, id]) => `${image}:${id}`;
-const unitLabel = id => `Bamberg alignment unit ${id.split("-num").at(-1)}`;
+const unitLabel = id => t("froben_bamberg_unit", {number: id.split("-num").at(-1)});
 function nieseLabel(number, reference) {
   const label = element("tei-num", `[${number}]`, {class: "niese-generated froben-niese-number"});
   if (reference) label.dataset.frobenNiese = reference;
@@ -182,12 +187,12 @@ function frobenDetails(id, title, open, onToggle) {
 }
 
 function frobenControls({about, settingsOpen, onSettingsToggle, highlight, onHighlight}) {
-  const controls = element("div", undefined, {class: "froben-controls", "aria-label": "Froben reading controls"});
+  const controls = element("div", undefined, {class: "froben-controls", "aria-label": t("froben_controls")});
   const toolbar = element("div", undefined, {class: "froben-toolbar"});
-  const settings = frobenDetails("froben-settings", "Settings", settingsOpen, onSettingsToggle);
-  const share = element("a", "Link", {id: "froben-share", href: location.href, "aria-label": "Link to this Froben view"});
-  toolbar.append(element("a", "About", {href: about, "aria-label": "About the Froben 1524 edition"}),
-    settings, checkbox("froben-highlight", "Highlight correspondences", highlight, onHighlight), share);
+  const settings = frobenDetails("froben-settings", t("ui_settings"), settingsOpen, onSettingsToggle);
+  const share = element("a", t("ui_link"), {id: "froben-share", href: location.href, "aria-label": t("froben_share")});
+  toolbar.append(element("a", t("ui_about"), {href: about, "aria-label": t("froben_about_edition")}),
+    settings, checkbox("froben-highlight", t("froben_highlight"), highlight, onHighlight), share);
   controls.append(toolbar);
   return {controls, settings, share};
 }
@@ -195,7 +200,7 @@ function frobenControls({about, settingsOpen, onSettingsToggle, highlight, onHig
 function pageSteps(pages, selection, navigate) {
   const at = pages.findIndex(page => page.id === selection);
   const steps = element("div", undefined, {class: "froben-toolbar"});
-  for (const [delta, name, label] of [[-1, "previous", "Previous page"], [1, "next", "Next page"]]) {
+  for (const [delta, name, label] of [[-1, "previous", t("froben_previous_page")], [1, "next", t("froben_next_page")]]) {
     const button = element("button", label, {type: "button", id: "froben-" + name + "-page"});
     const target = pages[at + delta];
     button.disabled = !target;
@@ -218,7 +223,7 @@ function correspondingUnits(index, active, bookId) {
 }
 
 function correspondenceDetails({targets, label, href, message, open, onToggle}) {
-  const details = frobenDetails("froben-correspondence", "Correspondence", open, onToggle);
+  const details = frobenDetails("froben-correspondence", t("deh_correspondence"), open, onToggle);
   if (targets.length) {
     const list = element("ul");
     for (const id of targets) {
@@ -276,7 +281,7 @@ function appendReading(root, parts, pages, shown, scanLink, intervals, nieseStar
     for (let i = 0; i < edges.length; i++) {
       const lo = edges[i];
       if (markPage && lo === labelAt) {
-        const label = scanLink(row.page, `[${row.page.display}]`);
+        const label = scanLink(row.page, `[${pageDisplay(row.page)}]`);
         label.classList.add("froben-page-label");
         line.append(label);
       }
@@ -373,7 +378,7 @@ function start() {
     const focus = pane.contains(document.activeElement) ? document.activeElement.id : null;
     settingsOpen = pane.querySelector("#froben-settings")?.open ?? settingsOpen;
     correspondenceOpen = pane.querySelector("#froben-correspondence")?.open ?? correspondenceOpen;
-    pane.replaceChildren(element("h3", "Latin: Froben 1524"));
+    pane.replaceChildren(element("h3", t("reader_latin_froben")));
     latin.querySelectorAll(".froben-bamberg-target").forEach(node => node.classList.remove("froben-bamberg-target"));
     const active = index.byId.get(state.unit || navigation.target);
     let selected = active;
@@ -391,19 +396,19 @@ function start() {
       about: pane.dataset.about, settingsOpen, onSettingsToggle: open => { settingsOpen = open; },
       highlight: state.highlight, onHighlight: highlight => update({highlight})
     });
-    settings.append(selectControl("froben-view", "Froben display", Object.entries(modes),
+    settings.append(selectControl("froben-view", t("froben_display"), modeOptions(),
       state.mode, mode => update({mode, location: null})));
     if (state.mode === "division") {
-      settings.append(selectControl("froben-division", "Printed division",
+      settings.append(selectControl("froben-division", t("froben_mode_division"),
         native.map(d => [d.id, flowHeading(d.label || d.id)]), state.location, location => update({location})));
     }
     if (state.mode === "page") {
-      settings.append(selectControl("froben-page", "Scan page", pages.map(p => [p.id, p.display]),
+      settings.append(selectControl("froben-page", t("froben_mode_page"), pages.map(p => [p.id, pageDisplay(p)]),
         state.location, location => update({location})));
       settings.append(pageSteps(pages, state.location, location => update({location})));
     }
-    settings.append(checkbox("froben-pages", "Show printed page labels", state.pages, pages => update({pages})));
-    settings.append(selectControl("froben-unit", "Aligned passage", [["", "Follow the reader"],
+    settings.append(checkbox("froben-pages", t("froben_page_labels"), state.pages, pages => update({pages})));
+    settings.append(selectControl("froben-unit", t("froben_aligned_passage"), [["", t("froben_follow_reader")],
       ...[...index.units.keys()].map(id => [id, unitLabel(id)])], state.unit, unit => {
       if (unit) chooseUnit(unit, true);
       else update({unit: null});
@@ -415,28 +420,28 @@ function start() {
     const correspondence = correspondenceDetails({
       targets, label: unitLabel, href: id => unitUrl(id).href,
       open: correspondenceOpen, onToggle: open => { correspondenceOpen = open; },
-      message: active && active.id !== data.book.id ? "No Bamberg alignment unit is recorded for this selection."
-        : "Select a passage or alignment unit to see its recorded correspondences."
+      message: active && active.id !== data.book.id ? t("froben_no_bamberg")
+        : t("froben_choose_correspondence")
     });
     controls.append(correspondence);
     pane.append(controls);
 
     const reading = element("section", undefined, {id: "froben-source", lang: "la",
-      "aria-label": "Froben Latin transcription"});
+      "aria-label": t("froben_transcription")});
     const spans = selected?.span ? [selected.span] : selected?.spans || [];
     const nieseNumber = selected?.id.startsWith("niese-") ? selected.number : null;
     const page = selected?.file ? selected : pages.find(p =>
       p.image === (spans[0]?.start[0] ?? selected?.location?.[0]));
     if (state.pages && page) {
-      const locator = element("p", undefined, {class: "froben-locator", lang: "en"});
-      locator.append(scanLink(page, `${page.display} · Image ${page.image}`));
+      const locator = element("p", undefined, {class: "froben-locator", lang: window.ljLocale.lang});
+      locator.append(scanLink(page, `${pageDisplay(page)} · ${imageLabel(page.image)}`));
       const signatures = page.signatures.map(s => s.label).filter(Boolean);
-      if (state.mode === "page" && signatures.length) locator.append(` · Signature ${signatures.join(", ")}`);
+      if (state.mode === "page" && signatures.length) locator.append(` · ${t("froben_signature", {signature: signatures.join(", ")})}`);
       reading.append(locator);
     }
     if (selected?.note || !spans.length) {
-      const notice = element("p", selected?.note || "Choose a shared passage, printed division, or scan page.",
-        {class: "froben-notice", lang: "en", role: "note"});
+      const notice = element("p", window.ljLocale.editorial("froben", selected?.note) || t("froben_choose_aj_passage"),
+        {class: "froben-notice", lang: window.ljLocale.lang, role: "note"});
       if (nieseNumber !== null && !spans.length) notice.prepend(nieseLabel(nieseNumber));
       reading.append(notice);
     }
@@ -448,7 +453,7 @@ function start() {
       nieseStarts = new Map([[index.rows[i], [[cp, nieseNumber, selected.id]]]]);
     }
     for (const [i, span] of spans.entries()) {
-      if (spans.length > 1) reading.append(element("p", `Fragment ${i + 1}`, {class: "froben-locator", lang: "en"}));
+      if (spans.length > 1) reading.append(element("p", t("froben_fragment", {number: i + 1}), {class: "froben-locator", lang: window.ljLocale.lang}));
       appendReading(reading, sliceRows(index, span, isNative || selected.id === data.book.id),
         state.pages, shown, scanLink, intervals, nieseStarts);
     }
@@ -461,7 +466,7 @@ function start() {
         return;
       }
       const picker = element("div", undefined, {class: "froben-target-picker"});
-      picker.append(element("p", "Choose a Bamberg alignment unit for these words."));
+      picker.append(element("p", t("froben_choose_bamberg")));
       for (const id of ids) {
         const button = element("button", unitLabel(id), {type: "button"});
         button.addEventListener("click", () => chooseUnit(id, true));
@@ -493,14 +498,14 @@ function start() {
     if (!navigation) return;
     const {book, available} = navigation;
     if (!available) {
-      pane.replaceChildren(element("h3", "Latin: Froben 1524"),
-        element("p", "Choose a supported Antiquities passage.", {role: "status"}));
+      pane.replaceChildren(element("h3", t("reader_latin_froben")),
+        element("p", t("froben_choose_aj_supported"), {role: "status"}));
       return;
     }
     try {
       if (data?.book.id !== book) {
-        pane.replaceChildren(element("h3", "Latin: Froben 1524"),
-          element("p", "Loading Froben text…", {role: "status"}));
+        pane.replaceChildren(element("h3", t("reader_latin_froben")),
+          element("p", t("froben_loading"), {role: "status"}));
         const loaded = await bookData(book);
         if (version !== generation) return;
         index = indexText(loaded);
@@ -509,7 +514,7 @@ function start() {
       if (!index.units.has(state.unit)) state.unit = null;
       render();
     } catch (error) {
-      if (version === generation) pane.replaceChildren(element("h3", "Latin: Froben 1524"),
+      if (version === generation) pane.replaceChildren(element("h3", t("reader_latin_froben")),
         element("p", error.message, {role: "alert"}));
     }
   }
@@ -545,7 +550,7 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 else start();
 
 export {
-  modes, preferences, locationState, element, flowHeading, indexText, sliceRows, appendReading,
+  modes, modeOptions, imageLabel, pageDisplay, preferences, locationState, element, flowHeading, indexText, sliceRows, appendReading,
   bookData, bellumData, announceFrobenReading,
   selectControl, checkbox, frobenControls, pageSteps, latinTargets, correspondingUnits, correspondenceDetails
 };

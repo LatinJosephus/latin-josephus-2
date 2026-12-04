@@ -30,7 +30,8 @@ const reader = document.getElementById("pane-container");
 if (reader?.dataset.work) {
   const {work, dehUrl, alignmentUrl} = reader.dataset;
   const dehBase = new URL(dehUrl, window.location.href);
-  const workName = work === "AJ" ? "Antiquities" : "Bellum";
+  const t = window.ljLocale.t;
+  const workName = t(work === "AJ" ? "parallel_aj" : "parallel_bj");
   let books, pending, view;
 
   function comparisonLinks(book, section, dehSource, source, label = "") {
@@ -41,11 +42,11 @@ if (reader?.dataset.work) {
       const link = document.createElement("a");
       const reference = `${book}.${section}`;
       const destination = `DEH${matches.size > 1 ? ` ${record.deh.citation}` : ""}`;
-      const qualifier = possibleAllusion ? " (possible allusion)" : supplementary ? " (supplementary)" : "";
+      const qualifier = possibleAllusion ? t("josephus_possible_allusion") : supplementary ? t("josephus_supplementary") : "";
       link.className = "deh-parallel-link josephus-parallel-link";
       link.href = dehComparisonUrl(dehBase, record, {work, source, dehSource, reference});
-      link.textContent = `Compare${label ? ` ${label}` : ""} with ${destination}${qualifier}`;
-      link.setAttribute("aria-label", `Compare ${workName} ${reference} with DEH ${record.deh.citation}${qualifier}`);
+      link.textContent = t("josephus_compare", {reference: label ? ` ${label}` : "", destination, qualifier});
+      link.setAttribute("aria-label", t("josephus_compare_aria", {work: workName, reference, citation: record.deh.citation, qualifier}));
       return link;
     });
   }
@@ -69,13 +70,13 @@ if (reader?.dataset.work) {
 
     const group = document.createElement(exact ? "div" : "details");
     group.dataset.frobenDehLinks = "";
-    group.lang = "en";
+    group.lang = window.ljLocale.lang;
     if (exact) {
       group.append(...links);
       reading.append(group);
     } else {
       const title = document.createElement("summary");
-      title.textContent = "DEH parallels";
+      title.textContent = t("josephus_deh_parallels");
       const list = document.createElement("ul");
       for (const link of links) {
         const item = document.createElement("li");

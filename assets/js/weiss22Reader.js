@@ -1,6 +1,7 @@
 (() => {
   const reader = document.getElementById("weiss-reader");
   if (!reader) return;
+  const {t, editorial} = window.ljLocale;
 
   const byId = (id) => document.getElementById(id);
   const paneToggle = byId("weiss-pane-select");
@@ -168,7 +169,7 @@
   }
 
   function addTranscription(parent, value, lineMarks = [], joinNext = false, editor = { open: "" }) {
-    const styles = { uncertain: "Uncertain reading", correction: "Corrected letter" };
+    const styles = { uncertain: t("weiss_uncertain_reading"), correction: t("weiss_corrected_letter") };
     const displayMarks = lineMarks.filter(({ kind }) => Object.hasOwn(styles, kind));
     const characters = displayMarks.length ? Array.from(value) : [];
     const ranges = displayMarks.map(({ kind, start, end }) => ({
@@ -324,7 +325,7 @@
       node.href = data.image_url;
       node.target = "_blank";
       node.rel = "noopener";
-      node.setAttribute("aria-label", "Manuscript image of " + folioLabel(data.folio));
+      node.setAttribute("aria-label", t("weiss_folio_image", {folio: folioLabel(data.folio)}));
     }
     return node;
   }
@@ -392,7 +393,7 @@
         row.id = anchor;
         if (line.number) {
           const marker = element("span", "weiss-line-number", line.number);
-          marker.title = "Line " + line.number;
+          marker.title = t("weiss_numbered_line", {number: line.number});
           row.append(marker);
         }
         const lineContent = element("span", "weiss-line-content");
@@ -414,7 +415,7 @@
           const links = element("sup", "weiss-note-links");
           for (const [note, number] of linkedNotes.get(anchor)) {
             const link = fragmentLink(noteId(note), "[" + number + "]", "weiss-note-link");
-            link.setAttribute("aria-label", "Manuscript annotation " + number);
+            link.setAttribute("aria-label", t("weiss_numbered_annotation", {number}));
             links.append(link);
           }
           lineContent.append(links);
@@ -430,7 +431,8 @@
   }
 
   function describeKind(kind) {
-    return String(kind || "Note").replace(/[_-]+/g, " ").replace(/^\p{L}/u, (letter) => letter.toUpperCase());
+    const label = editorial("weissKinds", kind);
+    return String(label || t("weiss_kind_default")).replace(/[_-]+/g, " ").replace(/^\p{L}/u, (letter) => letter.toUpperCase());
   }
 
   function renderNotes(reading) {
@@ -449,11 +451,14 @@
         addTranscription(reading, value.text, value.marks);
         entry.append(reading);
       }
-      if (note.note) entry.append(element("p", "", note.note));
+      if (note.note) {
+        const description = element("p", "", editorial("weissNotes", note.note));
+        entry.append(description);
+      }
 
       for (const anchor of note.anchors) {
         const number = reading.labels.get(anchor);
-        entry.append(fragmentLink(anchor, number ? "Back to line " + number : "Back to text", "weiss-note-return"));
+        entry.append(fragmentLink(anchor, number ? t("weiss_return_line", {number}) : t("weiss_return_text"), "weiss-note-return"));
       }
       content.append(entry);
     });
@@ -589,8 +594,8 @@
     if (mode === "reading") {
       if (message) status.append(" ");
       status.append(punctuation
-        ? element("span", "weiss-punctuation-status", "Reading punctuation.")
-        : "Reading punctuation could not load. Showing manuscript punctuation.");
+        ? element("span", "weiss-punctuation-status", t("weiss_reading_punctuation"))
+        : t("weiss_punctuation_failed"));
     }
     revealFragment();
   }
@@ -617,7 +622,7 @@
     if (push && folioUrl(folio, fragment) !== location.href) {
       history.pushState(history.state, "", folioUrl(folio, fragment));
     }
-    status.textContent = "Loading " + folioLabel(folio) + "…";
+    status.textContent = t("weiss_loading_folio", {folio: folioLabel(folio)});
     try {
       const data = await loadFolio(folio);
       if (request !== currentRequest) return;
@@ -635,7 +640,7 @@
       if (request !== currentRequest) return;
       paintReading([group], {
         key, follow, mode, punctuation,
-        message: follow ? "Select a Niese section in Antiquities to follow it here." : "",
+        message: follow ? t("weiss_choose_niese") : "",
       });
       if (!paneToggle) {
         document.title = folioLabel(folio) + " | Weiss. 22 | Latin Josephus";
@@ -644,7 +649,7 @@
     } catch (error) {
       if (request !== currentRequest) return;
       if (activeFolio) folioSelect.value = activeFolio;
-      status.textContent = "Could not load " + folioLabel(folio) + ". Select the folio again to retry.";
+      status.textContent = t("weiss_folio_failed", {folio: folioLabel(folio)});
       bookSelect.selectedIndex = 0;
       console.error(error);
     }
@@ -655,7 +660,7 @@
     const key = "niese:" + book + ":" + number;
     const citation = nieseCitation(book, number);
     const mode = requestedPunctuation();
-    showNotice("Loading Niese " + citation + "…");
+    showNotice(t("weiss_loading_niese", {citation}));
     try {
       const data = await loadNieseBook(book);
       if (request !== currentRequest) return;
@@ -665,9 +670,9 @@
       const section = data.sections.find(entry => entry.number === number);
       if (!section || !exactStatuses.has(section.status) || !section.spans?.length) {
         const reason = section?.status === "unrepresented"
-          ? "No corresponding Weiss 22 text is recorded for Niese " + citation + "."
-          : "The Weiss 22 boundaries for Niese " + citation + " have not been verified.";
-        showNotice([reason, section?.note, "Choose a folio to read the manuscript."].filter(Boolean).join(" "), key);
+          ? t("weiss_niese_unrepresented", {citation})
+          : t("weiss_niese_unverified", {citation});
+        showNotice([reason, editorial("weissNotes", section?.note), t("weiss_choose_folio")].filter(Boolean).join(" "), key);
         return;
       }
       const groups = (await Promise.all(section.spans.map(spanGroups))).flat();
@@ -675,12 +680,12 @@
       if (!groups.length) throw new Error("Empty verified Weiss 22 excerpt");
       const punctuation = await loadReadingPunctuation(groups, mode);
       if (request !== currentRequest) return;
-      const message = section.note || (section.status === "parallel-partial"
-        ? "Only part of this Niese section corresponds to the manuscript passage shown here." : "");
+      const message = editorial("weissNotes", section.note) || (section.status === "parallel-partial"
+        ? t("weiss_partial_passage") : "");
       paintReading(groups, { key, follow: true, citation, message, mode, punctuation });
     } catch (error) {
       if (request !== currentRequest) return;
-      showNotice("Could not load the Weiss 22 reference for Niese " + citation + ". Choose a folio or reload to retry.");
+      showNotice(t("weiss_niese_failed", {citation}));
       console.error(error);
     }
   }
@@ -703,7 +708,7 @@
       if (!folios.length) throw new Error("Empty folio index");
       for (const folio of folios) folioSelect.add(new Option(folioLabel(folio), folio));
       for (const book of index.books || []) {
-        const label = "Book " + book.number + " · " + folioLabel(book.folio);
+        const label = t("reader_book_number", {number: book.number}) + " · " + folioLabel(book.folio);
         openings.set(String(book.number), book.folio);
         bookSelect.add(new Option(label, JSON.stringify(book)));
       }
@@ -739,12 +744,12 @@
         const book = hostBook();
         folioSelect.value = "";
         if (book !== "preface" && !openings.has(book)) {
-          showNotice("Weiss 22 covers the Proem and Books I–XII. Choose a folio to read the manuscript.");
+          showNotice(t("weiss_coverage"));
           return;
         }
         if (hostView?.level === "niese-level") {
           if (!hostView.available || !Number.isInteger(hostView.section)) {
-            showNotice("Choose a valid Niese section in Antiquities or browse Weiss 22 by folio.");
+            showNotice(t("weiss_choose_passage"));
           } else if (activeReading !== "niese:" + book + ":" + hostView.section || activePunctuation !== mode) {
             await showNiese(book, hostView.section);
           } else {
@@ -764,7 +769,7 @@
       }
     } catch (error) {
       if (request !== currentRequest) return;
-      status.textContent = "Could not load the Weiss 22 folio index. Reload the page to retry.";
+      status.textContent = t("weiss_index_failed");
       console.error(error);
     }
   }

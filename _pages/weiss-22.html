@@ -7,14 +7,4 @@ nav: false
 nav_parent: /antiquities/
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/weiss22-reader.css' | relative_url }}?v=20261203-reading-punctuation-label">
-<main class="weiss-reader" id="weiss-reader" data-source="{{ '/assets/data/weiss22/' | relative_url }}">
-  <header class="weiss-header">
-    <p class="weiss-back"><a href="{{ '/antiquities/' | relative_url }}">Antiquities reader</a></p>
-    <h1>Weiss. 22</h1>
-    <p class="weiss-subtitle"><cite>Latin Antiquities</cite> · Proem and Books I–XII</p>
-    <p class="weiss-shelfmark"><a href="{{ '/manuscripts/' | relative_url }}#LJ-BMQE">Wolfenbüttel, Herzog August Bibliothek, Cod. Guelf. 22 Weiss.</a></p>
-  </header>
-  {% include weiss22-reading.html %}
-</main>
-<script src="{{ '/assets/js/weiss22Reader.js' | relative_url }}?v=20261203-reading-punctuation-label" defer></script>
+{% include weiss22-reader.html %}
