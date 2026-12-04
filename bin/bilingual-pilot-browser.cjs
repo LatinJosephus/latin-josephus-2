@@ -161,6 +161,29 @@ async function searchChecks(page, origin) {
   assert.match(await page.locator(".annotation-search-result .result-title a").first().getAttribute("href"), /\/fr\/deh\/.*#/);
 }
 
+
+async function editorialChecks(page, origin) {
+  await assertReaderLanguageSwitch(page, origin, "/about/", "#latin-josephus-3-1",
+    async () => assert.equal(await page.locator("#latin-josephus-3-1").count(), 1),
+    async () => {
+      const heading = page.locator("#latin-josephus-3-1");
+      await heading.waitFor();
+      assert.match(await heading.textContent(), /Latin Josephus 3\.1/);
+    });
+  await page.goto(origin + "/fr/texts/#deh-downloads");
+  await page.locator("#deh-downloads").waitFor();
+  assert.equal(await page.locator("html").getAttribute("lang"), "fr");
+  const release = await page.goto(origin + "/fr/releases/3.0/#cross-corpus-search");
+  assert(release.ok());
+  await page.locator("#cross-corpus-search").waitFor();
+  const search = page.locator("#cross-corpus-search a").first();
+  assert.equal(new URL(await search.getAttribute("href"), origin).pathname, "/fr/search/");
+  assert.equal(await page.locator("#release-demo-video track[default]").getAttribute("srclang"), "fr");
+  const millet = await page.goto(origin + "/fr/deh/millet-1556/");
+  assert(millet.ok());
+  assert.equal(await page.locator("html").getAttribute("lang"), "fr");
+}
+
 async function main() {
   assert(fs.existsSync(path.join(root, "fr", "deh", "index.html")), "Build the bilingual site before running browser QA.");
   const server = serverForDirectory(root);
@@ -228,6 +251,7 @@ async function main() {
 
     await otherReaders(page, origin);
     await searchChecks(page, origin);
+    await editorialChecks(page, origin);
 
     for (const width of [1280, 820, 390]) {
       await page.setViewportSize({width,height:900});
@@ -244,7 +268,7 @@ async function main() {
       }
     }
     assert.deepEqual(resourceErrors,[]);
-    console.log("Bilingual homepage, all readers, Weiss 22, Froben, citations, facsimiles, parallels, search and concordance passed.");
+    console.log("Bilingual homepage, all readers, Weiss 22, Froben, citations, facsimiles, parallels, search, concordance and editorial navigation passed.");
   } finally {
     if (browser) await browser.close();
     server.close();
