@@ -105,7 +105,8 @@ for (const file of files("assets/xml/antiquities/niese")) {
   for (const section of JSON.parse(read(file)).sections) {
     for (const language of ["Latin", "Greek", "English"]) {
       const passage = section[language];
-      if (passage?.available === false) requireReaderNote("niese", passage.note, file);
+      requireReaderNote("niese", passage?.note, file);
+      requireReaderNote("niese", passage?.fragmentNotice, file);
     }
   }
 }

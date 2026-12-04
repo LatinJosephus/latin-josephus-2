@@ -42,8 +42,14 @@ The English and French dictionaries in `_data/i18n/` serve Liquid directly. Jeky
 | Origin | Origine |
 | Provenance | Provenance |
 
-## Status
+## Development release
 
-The feature branch and baseline are established. The homepage and DEH pilot are implemented as a development milestone. The Windows executor denied execution of the installed Ruby binary with status `0xC0000022`. Record the result of the real Jekyll build and browser checks before certifying the pilot. Source and JavaScript checks are independent of that build.
+The homepage, all reader routes, Weiss 22, the search and annotation concordance, the editorial and historical release pages, the two catalogues and the Bellum comparison all have French routes. The branch keeps the citation IDs, section maps, original readings and searchable source geometry. The English URLs and the production repository remain the basis for comparison.
 
-The shared reader work and locale plumbing can be extended from this baseline. The remaining public translations, search, catalogues, and publication-grade browser and editorial QA still need to be completed. Production deployment requires Richard’s separate approval.
+Three GitHub Actions checkpoints record the work from the homepage and De excidio pilot through the full reader, search and catalogue checks.
+
+- [Homepage and De excidio](https://github.com/LatinJosephus/latin-josephus-2/actions/runs/47255675290)
+- [Other readers and Weiss 22](https://github.com/LatinJosephus/latin-josephus-2/actions/runs/47258053704)
+- [Search, catalogues and comparison](https://github.com/LatinJosephus/latin-josephus-2/actions/runs/47261957506)
+
+The historical 3.0 announcement has a French equivalent. The [draft announcement](bilingual-release-draft.md) is for the future bilingual launch. See the [maintenance guide](bilingual-maintenance.md) for the checks, presentation data and approval gate.

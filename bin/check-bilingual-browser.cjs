@@ -239,6 +239,21 @@ async function catalogueChecks(page, origin) {
   assert(await page.locator('#ljm-manuscripts tbody tr:not([hidden])').count() > 0);
 }
 
+
+async function alignmentNotes(page, origin) {
+  const response = await page.goto(origin + "/fr/antiquities/?book=13&niese=214");
+  assert(response.ok());
+  const note = page.locator("#latin .niese-correspondence-note").first();
+  await note.waitFor();
+  assert.match(await note.textContent(), /Correspondance partielle/);
+  assert.match(await note.textContent(), /in mutuis documentis publicisque monumentis/);
+  await page.goto(origin + "/fr/antiquities/?book=9&niese=69");
+  const gap = page.locator("#latin .structural-unavailable");
+  await gap.waitFor();
+  assert.match(await gap.textContent(), /Bamberg omet IX\.51–109/);
+  assert.match(await page.locator("#english .niese-correspondence-note").first().textContent(), /Whiston suit l’édition/);
+}
+
 async function main() {
   assert(fs.existsSync(path.join(root, "fr", "deh", "index.html")), "Build the bilingual site before running browser QA.");
   const server = serverForDirectory(root);
@@ -308,6 +323,7 @@ async function main() {
     await searchChecks(page, origin);
     await editorialChecks(page, origin);
     await catalogueChecks(page, origin);
+    await alignmentNotes(page, origin);
 
     for (const width of [1280, 820, 390]) {
       await page.setViewportSize({width,height:900});
@@ -324,7 +340,7 @@ async function main() {
       }
     }
     assert.deepEqual(resourceErrors,[]);
-    console.log("Bilingual homepage, all readers, Weiss 22, Froben, citations, facsimiles, parallels, search, concordance, editorial navigation, catalogues and the Bellum comparison passed.");
+    console.log("Bilingual homepage, all readers, Weiss 22, Froben, citations, facsimiles, parallels, search, concordance, editorial navigation, catalogues, the Bellum comparison and Antiquities alignment notices passed.");
   } finally {
     if (browser) await browser.close();
     server.close();

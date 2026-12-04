@@ -1,26 +1,29 @@
-# Bilingual site maintenance and resumption
+# Maintain the bilingual site
 
-## Add or revise a translation
+## Routes, labels and editorial prose
 
-Change both dictionaries under `_data/i18n/` for interface labels. Keep the message key and named placeholders identical. Use the shared Liquid lookup and `window.ljLocale.t(key, values)` in browser code. Keep edition labels as display values and use the existing edition and witness IDs for links and data lookups.
+French pages under `_pages/fr/` set `lang: fr`, the French permalink and `translation_of` to the existing English permalink. The English slug, named anchors and citation parameters are stable. Use `local-url.html` for internal links. Use the existing heading IDs on translated editorial pages to support deep links in both languages.
 
-For an editorial page, give the French file a `lang: fr` field and a `translation_of` field set to the English permalink. Its permalink takes the same slug under `/fr/`. Mark translated headings with the corresponding English fragment IDs. Use `local-url.html` for internal links with a localized equivalent. The anchored links, source quotations, original titles, references and contributor credits are part of the editorial review.
+Use matching message keys and placeholders in `_data/i18n/en.json` and `_data/i18n/fr.json`. Look up labels directly in Liquid and use `window.ljLocale.t(key, values)` in JavaScript. Keep the interface language distinct from the language of a text, quotation, correction or bibliographic title.
 
-The manuscript catalogue should use the current LJ record IDs for its French descriptions. A new or revised record needs its editorial description reviewed in both languages. Retain the existing shelfmarks, dates as scholarly assertions, sigla, family identifiers, image references, and source links. French dating displays and place names belong in the localized presentation. The catalogue source contains 551 manuscript records, five related epitome witnesses and 355 blocks of notes and references.
+The switch next to the theme control copies the query string and fragment. It transfers existing pane and catalogue filter values through a one-time session-storage entry. The current URL determines the interface language. The theme keeps its existing storage key. The analytics script retains its existing configuration.
 
-Check both language versions with `node bin/check-localization.mjs`. For a production build use `bundle exec jekyll build --disable-disk-cache`, followed by `node bin/check-localization.mjs --site _site`. Run `node bin/bilingual-pilot-browser.cjs _site` with Playwright and Chromium available. The feature branch workflow runs these checks. Use `--complete` for the route inventory before proposing publication.
+## Texts and catalogues
 
-## Status of this checkpoint
+The reader controls use the existing assets and stable IDs. DEH facsimile captions and the Antiquities and Bellum reader notes have French presentation files in `_data/`. Keep the corresponding source note and French wording in sync. Punctuation, spatial qualifiers, numbers, quoted readings and uncertainties may be evidence. The check compares those note inventories with the source files.
 
-The homepage, shared navigation and DEH reader are on the feature branch, based on `f89d8e6`. A Linux runner built both pilot routes from `eed192c` and checked their canonicals, reciprocal alternates, sitemap, language selector and one analytics tag per page. The original reader, annotation, Millet and search suites passed 77 tests. The same run stopped before browser execution because that version of Playwright did not support the runner’s Ubuntu 26.04 image. The workflow now specifies Ubuntu 24.04.
+The Bellum comparison stores its base transcriptions, offsets and source notes in `_includes/bellum-comparison-data.json`. Both routes use those same readings. The automated check compares that collation directly with the archived standalone page in the development baseline.
 
-The 15 French drafts in [the editorial drafts directory](bilingual-editorial-drafts/) are awaiting integration and review. They cover About, Background, Our Editions and Translations, the detailed Millet reading guide and the 11 edition or translation notices. Verify the guidance about UI labels against the completed readers and compare headings and all link targets with the built English pages. The source bibliography has an unresolved forthcoming page range for the Pecia item. The draft keeps the 2027 publication indication and omits the placeholder page numbers.
+The manuscript catalogue's shared source is `_includes/manuscript-catalogue.html`. Run `python bin/assign-manuscript-ids.py` after adding records to register permanent LJ codes. Preserve existing codes, the rows' internal IDs and all source fields. The French display uses `_data/manuscript-catalogue-fr.json` for equivalent date and place names, note text and reference qualifiers. For a translated paragraph containing links, use the numbered reference placeholders to preserve the existing links in their intended order. The medieval library catalogue shares one template, including Latin quotations and source references.
 
-## Next stages
+## Search releases
 
-1. Finish the Chromium check of the two pilot routes. Diagnose failures against the same built commit and repeat the check before certifying the pilot.
-2. Add French definitions for Antiquities, Bellum, Contra Apionem and Weiss 22 using the shared layout. Localize the Froben, Weiss 22, facsimile and related navigation modules before certifying the readers.
-3. Localize the search form and research guidance. Edit the search application under `bin/search/` and generate its content-addressed browser release from the existing catalog. Compare English and French search results with the same queries and verify links and CSV output.
-4. Integrate the editorial drafts, translate the comparative Bellum page at `/texts/latin-bellum-judaicum/comparison/` and translate the 3.0 announcement. Give the comparative page one shared source for its scholarly data. The generated dropdown and archived QA input in the current sitemap are supporting files rather than reader destinations.
-5. Localize both catalogue interfaces and their editorial descriptions. Verify row identities, classifications, links, evidence and filters across languages. Review scholarly qualifications and uncertainties in the French notes.
-6. Verify deep links, back and forward navigation, three viewport sizes and both themes on the finished site. Record real browser results and storage changes. Obtain Richard’s approval before deploying to the separate production repository.
+Edit `bin/search/app.mjs` for the browser interface, the search help includes for guidance, and `_data/search-ui-fr.json` for French dynamic messages. Generate the content-addressed browser release with `node bin/search/build-search.mjs` when a publication input changes. Verify it with `node bin/search/check-assets.mjs`. The source and built search assets must agree. Query syntax, indexed corpora, result identities and CSV structure stay shared across languages.
+
+## Validation and publication
+
+Run `node bin/check-localization.mjs --complete`, build with `bundle exec jekyll build --disable-disk-cache`, then run `node bin/check-localization.mjs --complete --site _site` and `node bin/check-bilingual-browser.cjs _site` with Chromium installed. The feature-branch workflow runs the checks on Linux. It verifies each built route's language, canonical, alternate links, sitemap and analytics tag. It checks the data baseline and exercises representative deep links, reader state and exports.
+
+The working branch is `feature/bilingual-fr`. Review French editorial wording and source notes before a public release. The historical Pecia reference supplies the expected year 2027 and still has placeholder pagination in the English source. The French page gives the year and omits the placeholder page range.
+
+Deployment to `LatinJosephus/LatinJosephus.github.io` and release tagging require Richard's explicit approval. Record the candidate commit and checks before any release.

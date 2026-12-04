@@ -59,6 +59,13 @@
 <link rel="stylesheet" href="{{ '/assets/css/site-locale.css' | relative_url }}">
 <script src="{{ '/assets/js/site-messages.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/siteLocale.js' | relative_url }}"></script>
+{% if lj_lang == 'fr' %}
+  {% if page.layout == 'book' or lj_path == '/antiquities/weiss-22/' %}
+    <script src="{{ '/assets/js/reader-editorial-fr.js' | relative_url }}"></script>
+  {% elsif lj_path == '/search/' %}
+    <script src="{{ '/assets/js/search-messages-fr.js' | relative_url }}"></script>
+  {% endif %}
+{% endif %}
 {% if page.release_date %}
 <meta name="author" content="{{ page.author | escape }}">
 <meta name="robots" content="index, follow, max-image-preview:large">

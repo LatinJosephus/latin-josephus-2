@@ -1478,7 +1478,9 @@ document.addEventListener("DOMContentLoaded", () => {
       wrapper.dataset.englishSegmentation = "containing-context";
       for (const absence of groups.values()) {
         const notice = document.createElement("p"); notice.className = "niese-correspondence-note";
-        notice.style.color = "var(--lj-brand-ink)"; notice.textContent = absence.notice; wrapper.appendChild(notice);
+        notice.style.color = "var(--lj-brand-ink)"; notice.lang = lang;
+        notice.textContent = t(lodgeMetadata.book_key === "14" ? "reader_lodge_documentary_omission" : "reader_lodge_no_counterpart");
+        wrapper.appendChild(notice);
       }
       return wrapper;
     }
@@ -2515,7 +2517,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const wrapper = wrapAlignedParagraphs(paragraphs, "niese-context", identities.map(identity => identity.number).join(" "));
       const note = document.createElement("p");
       note.className = "niese-context-note";
-      note.textContent = `${language} context: exact Niese-level segmentation is unavailable for this source.`;
+      note.textContent = t("reader_aj_context", {language: displayLanguage(language)});
       wrapper.prepend(note);
       return wrapper;
     }
@@ -2553,7 +2555,8 @@ document.addEventListener("DOMContentLoaded", () => {
     notes.forEach(text => {
       const note = document.createElement("p");
       note.className = "alert alert-secondary niese-correspondence-note";
-      note.setAttribute("role", "note"); note.textContent = text;
+      note.setAttribute("role", "note"); note.lang = lang;
+      note.textContent = editorial("niese", text);
       wrapper.prepend(note);
     });
     if (spans.length > 1 && identities.some(identity => identity[language].fragmentNotice)) {
@@ -2561,11 +2564,13 @@ document.addEventListener("DOMContentLoaded", () => {
       notice.className = "alert alert-secondary niese-correspondence-note";
       notice.setAttribute("role", "note");
       const text = document.createElement("p");
-      text.textContent = [...new Set(identities.map(identity => identity[language].fragmentNotice).filter(Boolean))].join(" ");
+      text.textContent = [...new Set(identities.map(identity => identity[language].fragmentNotice).filter(Boolean))]
+        .map(note => editorial("niese", note)).join(" ");
       const url = new URL(window.location.href);
       ["chapter", "subchapter", "niese", "unit", "num"].forEach(key => url.searchParams.delete(key));
       const link = document.createElement("a"); link.href = url.href;
       link.textContent = t("reader_contents_order");
+      notice.lang = lang;
       notice.append(text, link); wrapper.prepend(notice);
     }
     return wrapper;
@@ -2690,8 +2695,7 @@ document.addEventListener("DOMContentLoaded", () => {
       && wanted >= 68 && wanted <= 99) {
       const gap = wrapper.querySelector('tei-gap[reason="omitted"]');
       if (wanted === 68 || gap) {
-        noteText = "Bamberg’s lacuna begins partway through VII.68 and continues through VII.99. "
-          + "Lukas (2022, pp. lxvi–lxvii) identifies this gap in the early Gamma subgroup γ.1.1.";
+        noteText = t("reader_aj_book_seven_lacuna");
         // Replace the older labels in the display copy, keeping the paragraph IDs for annotations.
         const placeholder = gap?.previousSibling;
         if (placeholder?.nodeType === Node.TEXT_NODE && placeholder.textContent.trim() === "Omitted in Bamberg MS") {
@@ -2703,7 +2707,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (noteText) {
       const note = document.createElement("p");
       note.className = "alert alert-secondary niese-correspondence-note";
-      note.setAttribute("role", "note"); note.textContent = noteText;
+      note.setAttribute("role", "note"); note.lang = lang;
+      note.textContent = editorial("niese", noteText);
       wrapper.insertBefore(note, wrapper.firstChild);
     }
     return wrapper;
@@ -2766,7 +2771,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const note = document.createElement("p");
     note.classList.add("niese-context-note");
     note.textContent =
-      `${language} context: exact Niese-level segmentation is unavailable for this source.`;
+      t("reader_aj_context", {language: displayLanguage(language)});
     wrapper.insertBefore(note, wrapper.firstChild);
     if (combined) identities.forEach((identity, index) => {
       if (identity?.[language]?.available === false) {
@@ -2790,7 +2795,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (identity?.English?.note) {
         const notice = document.createElement("p");
         notice.className = "alert alert-secondary niese-correspondence-note";
-        notice.setAttribute("role", "note"); notice.textContent = identity.English.note;
+        notice.setAttribute("role", "note"); notice.lang = lang;
+        notice.textContent = editorial("niese", identity.English.note);
         view.prepend(notice);
       }
       return view;
@@ -2917,7 +2923,10 @@ document.addEventListener("DOMContentLoaded", () => {
           || (first?.matches?.('tei-milestone[unit="niese"]')
             && first.getAttribute("n") === String(section.number)))) return;
         const generated = makeGeneratedNieseLabel(section.number);
-        if (section.Latin.note) generated.title = section.Latin.note;
+        if (section.Latin.note) {
+          generated.lang = lang;
+          generated.title = editorial("niese", section.Latin.note);
+        }
         paragraph.insertBefore(generated, paragraph.firstChild);
       });
       inlineStarts.forEach(({section, node}) => {
@@ -2932,7 +2941,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (previous?.matches?.('tei-milestone[unit="niese"]') && !previous.hidden
           && previous.getAttribute("n") === String(section.number)) return;
         const generated = makeGeneratedNieseLabel(section.number);
-        if (section.Latin.note) generated.title = section.Latin.note;
+        if (section.Latin.note) {
+          generated.lang = lang;
+          generated.title = editorial("niese", section.Latin.note);
+        }
         node.before(generated);
       });
     } else {
@@ -3003,7 +3015,10 @@ document.addEventListener("DOMContentLoaded", () => {
         marker.textContent = `[${parseInt(rawNumber, 10)}]`;
         const note = language === "English" && usesLodgeNative() ? null
           : nieseIdentityRegistry()?.sections.find(section => section.number === Number(rawNumber))?.[language]?.note;
-        if (note) marker.title = note;
+        if (note) {
+          marker.lang = lang;
+          marker.title = editorial("niese", note);
+        }
       });
       return;
     }
