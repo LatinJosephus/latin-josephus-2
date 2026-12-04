@@ -49,7 +49,12 @@ async function main() {
     await page.locator("#italian .pollard-translation-text").first().waitFor();
     await page.locator("#deh-facsimiles .facsimile-show-passage").first().waitFor();
     const latin = page.locator("#latin .pollard-latin-part");
-    const source = await latin.allTextContents();
+    const passageText = () => latin.evaluateAll(parts => parts.map(part => {
+      const text = part.cloneNode(true);
+      text.querySelectorAll(".text-annotations").forEach(link => link.remove());
+      return text.textContent;
+    }));
+    const source = await passageText();
     assert(source.length > 0);
     await page.evaluate(() => {
       const control = document.getElementById("english-pane-select");
@@ -66,8 +71,8 @@ async function main() {
     assert.equal(after.search, before.search);
     assert.equal(after.hash, before.hash);
     assert.equal(await page.locator("html").getAttribute("lang"),"fr");
-    assert.deepEqual(await latin.allTextContents(), source);
-    assert.match(await page.locator("#latin .pollard-text").first().textContent(), /annotations pour ce chapitre/);
+    assert.deepEqual(await passageText(), source);
+    assert.match(await page.locator("#latin .text-annotations").first().textContent(), /annotations pour ce chapitre/);
     assert.equal(await page.locator("#commentary-heading").textContent(), "Commentaire (en anglais)");
     assert.equal(await page.locator("#english-pane-select").isChecked(), false);
     await page.locator("#cite-view:enabled").click();
