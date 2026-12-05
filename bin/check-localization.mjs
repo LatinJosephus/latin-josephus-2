@@ -203,10 +203,20 @@ assert.equal(window.ljLocale.t("reader_book_number",{number:"III"}), "Livre III"
 assert.equal(state.size, 0);
 
 if (process.env.LJ_BASELINE) {
-  const changed = spawnSync("git", ["diff","--name-only",process.env.LJ_BASELINE,"HEAD","--",
+  const changed = spawnSync("git", ["diff","--name-status","--no-renames",process.env.LJ_BASELINE,"HEAD","--",
     "texts","assets/xml","assets/data","_data/manuscript_ids.json","assets/search/data", ":(exclude)texts/latin-bellum-judaicum/comparison/index.html"], { encoding:"utf8" });
   assert.equal(changed.status,0,changed.stderr);
-  assert.equal(changed.stdout.trim(),"","Changes to authoritative data require separate review");
+  const vitaPath = "assets/data/vita/reading.json";
+  const approvedVitaAddition = "A\t" + vitaPath;
+  const changes = changed.stdout.trim().split(/\r?\n/).filter(Boolean);
+  assert.deepEqual(changes.filter(change => change !== approvedVitaAddition), [],
+    "Changes to authoritative data require separate review");
+  if (changes.includes(approvedVitaAddition)) {
+    const vitaBlob = spawnSync("git", ["rev-parse", "--verify", "HEAD:" + vitaPath], {encoding:"utf8"});
+    assert.equal(vitaBlob.status, 0, vitaBlob.stderr);
+    assert.equal(vitaBlob.stdout.trim(), "04008cfb2f4df69be16fc77a91015903f5425b39",
+      "The Vita dataset differs from the reviewed addition");
+  }
   const baselineComparison = spawnSync("git", ["show", process.env.LJ_BASELINE + ":texts/latin-bellum-judaicum/comparison/index.html"],
     {encoding: "utf8", maxBuffer: 5 * 1024 * 1024});
   const baselineManuscripts = spawnSync("git", ["show", process.env.LJ_BASELINE + ":_pages/manuscripts.html"],
