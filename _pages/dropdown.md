@@ -15,4 +15,7 @@ children:
     - title: divider
     - title: de excidio hierosolymitano
       permalink: /deh/
+    - title: divider
+    - title: Vita
+      permalink: /vita/
 ---

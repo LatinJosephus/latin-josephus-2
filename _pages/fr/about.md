@@ -33,6 +33,8 @@ Le site réunit les transcriptions et éditions des quatre œuvres latines trans
 
 Des traductions sont proposées pour chacun de ces textes. Le site reproduit également la quasi-totalité des annotations manuscrites du haut Moyen Âge qui les accompagnent.
 
+La [*Vie* de Josèphe]({% include local-url.html path='/vita/' %}) est aussi disponible dans deux traductions latines réalisées à la Renaissance, après le Moyen Âge. Toutes deux ont paru pour la première fois en 1548.
+
 ## Historique du projet
 {: #project-history}
 

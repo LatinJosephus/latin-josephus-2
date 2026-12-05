@@ -29,7 +29,7 @@ Before the completion of our text in 2019, the most recent publicly available ed
 
 ## This Project
 
-This site now offers a transcription/edition of all the Latin versions of Flavius Josephus’ works:
+The site presents the Latin texts of four works transmitted in the Middle Ages:
 
 -   The _Jewish Antiquities_, in 20 books, translated s. VI under Cassiodorus. **Complete**.
 -   The _Jewish War_, namely the literal Latin translation in 7 books, translated c. 400. **Complete**.
@@ -37,6 +37,8 @@ This site now offers a transcription/edition of all the Latin versions of Flaviu
 -   The _De excidio Hierosolymitano_ or *DEH* (_On the Ruin of Jerusalem_), a **heavily** reworked version of the _Jewish War_ in five books. Attributed to Josephus until at least 825, thereafter to “Hegesippus” (aka Ps. Hegesippus). **Complete**.
 
 Translations are provided for each of these texts.
+
+The [*Vita* reader]({{ '/vita/' | relative_url }}) also presents two Latin translations made during the Renaissance, after the Middle Ages. Both first appeared in print in 1548.
 
 This project also now reproduces nearly every early medieval manuscript annotation to these texts.
 
