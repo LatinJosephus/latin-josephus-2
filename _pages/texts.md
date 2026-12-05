@@ -26,6 +26,8 @@ Notes on the editions, translations, manuscript annotations and textual correspo
     <a href="#deh-english-downloads">English downloads</a>
   </span>
 
+- [*Vita* · Godefroy Tilmann and Sigismund Gelenius]({{ '/vita/' | relative_url }}). Two Renaissance translations first printed in 1548.
+
 ## Manuscript annotations
 
 - Available at the bottom of the reader is an edition of marginal and other annotations added to a variety of late antique and early medieval copies of the Josephan corpus: the *Antiquities*, the *Jewish War* and *DEH*.

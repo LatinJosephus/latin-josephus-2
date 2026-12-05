@@ -27,6 +27,8 @@ description: Les éditions, traductions, annotations manuscrites et correspondan
     <a href="#deh-english-downloads">Télécharger la traduction anglaise</a>
   </span>
 
+- [*Vita* · Godefroy Tilmann et Sigismund Gelenius]({% include local-url.html path='/vita/' %}). Deux traductions de la Renaissance, publiées pour la première fois en 1548.
+
 ## Annotations manuscrites
 {: #manuscript-annotations}
 

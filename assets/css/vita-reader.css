@@ -1,0 +1,65 @@
+.vita-reader [hidden] { display: none !important; }
+
+.vita-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  margin: 0 0 .65rem;
+}
+
+.vita-toolbar label, .vita-break-option { margin: 0; }
+.vita-break-option { margin-bottom: .65rem; }
+.vita-toolbar .vita-greek-option { margin-inline-start: .45rem; }
+
+.vita-toolbar button, .vita-toolbar select {
+  min-height: 2.5rem;
+  padding: .35rem .65rem;
+  color: var(--global-text-color);
+  background: var(--global-bg-color);
+  border: 1px solid var(--global-divider-color, currentColor);
+  border-radius: .25rem;
+}
+
+.vita-toolbar button[aria-pressed="true"] {
+  color: var(--global-theme-color);
+  border-color: var(--global-theme-color);
+  font-weight: 600;
+}
+
+.vita-toolbar button:focus-visible, .vita-toolbar select:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 2px;
+}
+
+.vita-toolbar button:disabled { opacity: .55; }
+.vita-status, .vita-provenance, .vita-reading-notes { color: var(--global-text-color-light, inherit); }
+.vita-provenance { font-size: .9rem; }
+
+.vita-editions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+.vita-editions.vita-single-edition { grid-template-columns: minmax(0, 1fr); }
+
+.vita-panel {
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--global-divider-color, currentColor);
+  border-radius: .25rem;
+}
+
+.vita-panel h2 { font-size: 1.25rem; }
+.vita-panel .vita-toolbar { margin-top: .8rem; }
+.vita-passage { margin: .65rem 0 0; font: 1.1rem/1.65 Georgia, 'Times New Roman', serif; overflow-wrap: break-word; }
+.vita-passage[lang="grc"] { font-family: 'Palatino Linotype', 'New Athena Unicode', 'Times New Roman', serif; }
+.vita-reading-notes { margin-top: .8rem; font-size: .9rem; }
+.vita-sources { margin-top: 1.5rem; }
+.vita-sources summary { cursor: pointer; font-weight: 600; }
+.vita-sources > p:first-of-type { margin-top: .75rem; }
+
+@media (max-width: 767px) {
+  .vita-editions { grid-template-columns: 1fr; }
+}

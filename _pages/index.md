@@ -27,11 +27,14 @@ ___
 *[De Excidio Hierosolymitano]({{site.baseurl}}/deh/)* — a heavily Christianised Latin reworking of the *Jewish War*, first attributed to Josephus, and later to Hegesippus (hence the moniker, Ps. Hegesippus).
 {: .lj-home-work .lj-home-work--deh}
 
+*[Vita]({{site.baseurl}}/vita/)* — Josephus’s life in Greek and English, with two Renaissance Latin translations first printed in 1548, after the Middle Ages.
+{: .lj-home-work}
+
 ___
 
-[Search]({{site.baseurl}}/search/) across all Latin originals, translations, and manuscript annotations.
+[Search]({{site.baseurl}}/search/) across the indexed texts, translations, and manuscript annotations.
 
-[View a list]({{site.baseurl}}/manuscripts/) of all known Latin manuscripts of the four works above.
+[View a list]({{site.baseurl}}/manuscripts/) of the known Latin manuscripts of the *Antiquities*, *Jewish War*, *Against Apion*, and *De excidio*.
 
 ___
 
