@@ -13,7 +13,7 @@ layout: default
 {% assign facsimile_version = '20261127-bamberg79-crops' %}
 {% elsif lj_path == '/deh/' %}
 {% assign facsimile_work = 'deh' %}
-{% assign facsimile_version = '20261203-kassel65' %}
+{% assign facsimile_version = 'ussani-crops-1' %}
 {% endif %}
 
     {% include display-settings.html %}
@@ -118,5 +118,5 @@ layout: default
     </div>
     <p id="reader-step-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
     {% if facsimile_work == 'deh' %}
-    <script src="{{ '/assets/js/dehFacsimiles.js' | relative_url }}?v=20261203-kassel65-bilingual"></script>
+    <script src="{{ '/assets/js/dehFacsimiles.js' | relative_url }}?v=ussani-crops-1"></script>
     {% endif %}

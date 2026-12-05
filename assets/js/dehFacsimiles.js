@@ -25,14 +25,17 @@
   }
 
   function localized(value) {
-    const translations = window.ljDehFacsimileNotesFr;
+    if (value && typeof value === "object") return value[window.ljLocale.lang] || value.en;
+    const translations = window.ljDehFacsimileNotesFr || {};
     return window.ljLocale.lang === "fr" && Object.hasOwn(translations, value) ? translations[value] : value;
   }
 
   function noteNode(text, className) {
     const translation = localized(text);
     const element = node("p", translation, className);
-    if (translation === text && window.ljLocale.lang === "fr") element.lang = "en";
+    if (window.ljLocale.lang === "fr" && (translation === text || text?.en && !text.fr)) {
+      element.lang = "en";
+    }
     return element;
   }
 
@@ -92,15 +95,31 @@
     status.hidden = !message;
   }
 
+  function partLocator(witness, part) {
+    return (witness.locatorUnit === "fragment" ? "Frg. " : "f. ") + part.folio;
+  }
+
   function opening(witness, part) {
-    return witness.digitisation.openingURL?.replace("{view}", part.view) || null;
+    if (part.digitisation) return part.digitisation.url;
+    return part.view ? witness.digitisation.openingURL?.replace("{view}", part.view) : null;
   }
 
   function passageParts(record) {
-    if (record.status === "omitted") return [record.context];
-    if (record.status === "lacuna") return record.context;
-    return record.parts;
+    if (record.status === "omitted") return record.context ? [record.context] : [];
+    if (record.status === "lacuna") return record.context || [];
+    return record.parts || [];
   }
+
+  const cropNotes = {
+    bracketed: {
+      en: "Passage boundaries are estimated from adjacent text.",
+      fr: "Les limites du passage sont estimées d’après le texte voisin.",
+    },
+    context: {
+      en: "The image shows the area around the estimated passage location.",
+      fr: "L’image montre le contexte de l’emplacement estimé du passage.",
+    },
+  };
 
   function openPassage(witness, selection, record, opener) {
     if (passageDialog) passageDialog.close();
@@ -120,11 +139,14 @@
 
     const omitted = record.status === "omitted";
     const lacuna = record.status === "lacuna";
+    const sources = new Map();
     for (const part of passageParts(record)) {
-      const folio = "f. " + part.folio;
+      const folio = partLocator(witness, part);
       const item = node("section");
       item.append(node("h3", part.label ? folio + " · " + localized(part.label) : folio));
       if (part.note) item.append(noteNode(part.note, "deh-facsimile-note"));
+      const cropNote = cropNotes[part.method];
+      if (cropNote) item.append(noteNode(cropNote, "deh-facsimile-note"));
       const url = new URL(part.file, witness.imageDirectory);
       const image = node("img");
       image.alt = omitted ? t("deh_facsimile_alt_omission",{folio}) :
@@ -145,13 +167,17 @@
       }, {once: true});
       image.src = url.href;
       item.append(full, unavailable);
+      const digitisation = part.digitisation || witness.digitisation;
+      sources.set(digitisation.url, digitisation.credit);
       const source = opening(witness, part);
-      if (source) item.append(link(source, localized(witness.digitisation.openingLabel)));
+      if (source) item.append(link(source, localized(digitisation.openingLabel)));
       dialog.append(item);
     }
-    const credit = node("p", t("facsimile_credit"), "facsimile-image-credit");
-    credit.append(link(window.ljLocale.url(witness.digitisation.url), witness.digitisation.credit));
-    dialog.append(credit);
+    for (const [url, name] of sources) {
+      const credit = node("p", t("facsimile_credit"), "facsimile-image-credit");
+      credit.append(link(window.ljLocale.url(url), name));
+      dialog.append(credit);
+    }
     dialog.addEventListener("close", () => {
       if (passageDialog === dialog) passageDialog = null;
       dialog.remove();
@@ -187,7 +213,17 @@
         lacuna: t("facsimile_lacuna"),
       }[record.status];
       if (caption) entry.append(node("p", caption, "facsimile-shelfmark"));
-      const action = {omitted: t("facsimile_view_omission"), lacuna: t("facsimile_view_lacuna")}[record.status] || t("facsimile_view_crop");
+      const parts = passageParts(record);
+      if (!parts.length) {
+        if (record.note) entry.append(noteNode(record.note, "facsimiles-status"));
+        return entry;
+      }
+      const actionKey = {
+        omitted: "facsimile_view_omission",
+        lacuna: "facsimile_view_lacuna",
+      }[record.status];
+      const action = actionKey ? t(actionKey) : parts.every(part => part.method === "context")
+        ? t("facsimile_show_folio_context") : t("facsimile_view_crop");
       const button = node("button", action, "facsimile-show-passage");
       button.type = "button";
       button.setAttribute("aria-haspopup", "dialog");
@@ -195,11 +231,11 @@
       entry.append(button);
       const folios = node("ul", "", "facsimile-folios");
       const seen = new Set();
-      for (const part of passageParts(record)) {
-        if (seen.has(part.folio)) continue;
-        seen.add(part.folio);
+      for (const part of parts) {
+        const label = partLocator(witness, part) + (part.label ? " · " + localized(part.label) : "");
+        if (seen.has(label)) continue;
+        seen.add(label);
         const item = node("li");
-        const label = "f. " + part.folio;
         const source = opening(witness, part);
         item.append(source ? link(source, label) : node("span", label));
         folios.append(item);
@@ -231,13 +267,15 @@
       const results = await Promise.all(records.map(async witness => {
         try {
           const map = await loadBook(witness, selection.b);
-          return renderWitness(witness, selection, map?.sections[selection.n]);
+          const record = map?.sections[selection.n];
+          if (witness.onlyWhenMapped && !record) return null;
+          return renderWitness(witness, selection, record);
         } catch {
           return renderWitness(witness, selection, null, true);
         }
       }));
       if (time !== version) return;
-      witnesses.append(...results);
+      witnesses.append(...results.filter(Boolean));
       setStatus();
     } catch {
       if (time === version) setStatus(t("facsimile_load_error"));
