@@ -8,6 +8,9 @@
   const labels = JSON.parse(query("[data-vita-labels]").textContent);
   const status = query("[data-vita-status]");
   const controls = query("[data-vita-controls]");
+  const settings = query("[data-vita-settings]");
+  const frame = query("[data-vita-frame]");
+  const location = query("[data-vita-location]");
   const nieseSelect = query("#vita-niese");
   const breaks = query("#vita-word-breaks");
   const showGreek = query("#vita-show-greek");
@@ -41,9 +44,8 @@
   }
 
   function panel(title, language, lang, parent) {
-    const container = el("article", "", "vita-panel");
-    const heading = el("h2", title);
-    heading.append(el("span", ` · ${language}`, "vita-provenance"));
+    const container = el("article", "", "pane vita-panel");
+    const heading = el("h3", `${language} · ${title}`);
     const provenance = el("div", "", "vita-provenance");
     const passage = el("p", "", "vita-passage");
     passage.lang = lang;
@@ -169,6 +171,8 @@
     function render() {
       const inSection = state.mode === "sections";
       const selected = sections.get(state.section);
+      if (location) location.textContent = inSection ? `${labels.section} ${state.section}` : labels.pages;
+      frame?.classList.toggle("reader-no-steps", !inSection);
       for (const control of modeButtons) control.setAttribute("aria-pressed", control.dataset.vitaMode === state.mode);
       query("[data-vita-section-controls]").hidden = !inSection;
       query("[data-vita-page-controls]").hidden = inSection;
@@ -220,7 +224,18 @@
     window.addEventListener("popstate", () => { readAddress(); render(); });
     readAddress();
     render();
-    controls.hidden = false;
+    if (settings) {
+      settings.disabled = false;
+      settings.addEventListener("click", () => {
+        const open = controls.hidden;
+        controls.hidden = !open;
+        settings.classList.toggle("collapsed", !open);
+        settings.setAttribute("aria-expanded", String(open));
+      });
+      frame.hidden = false;
+    } else {
+      controls.hidden = false;
+    }
   }
 
   fetch(root.dataset.source)

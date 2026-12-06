@@ -258,13 +258,23 @@ async function vitaChecks(page, origin) {
   for (const locale of ["", "/fr"]) {
     const response = await page.goto(origin + locale + "/vita/?niese=143");
     assert(response.ok(), "/vita/");
-    const tilmann = page.locator('[data-vita-edition="tilmann"]');
+    assert.equal(await page.locator(`#navbar a.dropdown-item[href="${locale}/vita/"]`).textContent(), "vita");
+    const notice = page.locator(".vita-edition-notice");
+    assert(await notice.isVisible());
+    assert.equal(await notice.locator("strong").textContent(), "1548");
+    const tilmann = page.locator('[data-vita-edition="tilmann"].pane');
     const gelenius = page.locator('[data-vita-edition="gelenius"]');
     await tilmann.locator(".vita-passage").waitFor();
     await gelenius.locator(".vita-passage").waitFor();
     assert.match(await tilmann.locator(".vita-passage").textContent(), /^quas planè/);
     assert.match(await gelenius.locator(".vita-passage").textContent(), /^ad hæc uerba/);
     assert.match(await gelenius.locator(".vita-reading-notes").textContent(), locale ? /au §142/ : /in §142/);
+    const next = page.locator('.reader-step[data-vita-section-step="1"]');
+    await next.click();
+    assert.match(await page.locator("[data-vita-location]").textContent(), /144$/);
+    const settings = page.locator("[data-vita-settings]");
+    assert.equal(await settings.getAttribute("aria-expanded"), "false");
+    await settings.click();
     const section = page.locator("#vita-niese");
     assert.equal(await section.locator("option").count(), 430);
     await section.selectOption("385");
@@ -274,6 +284,8 @@ async function vitaChecks(page, origin) {
     await page.locator('[data-vita-mode="pages"]').click();
     assert.equal(await page.locator("#vita-page-tilmann").inputValue(), "143");
     assert.equal(await page.locator("#vita-page-gelenius").inputValue(), "574");
+    assert(!(await next.isVisible()));
+    assert(await notice.isVisible());
   }
 }
 
@@ -373,6 +385,7 @@ async function main() {
       {path: "/deh/?book=1&pollard=112&facsimiles=1&french=millet1556", ready: "#latin .pollard-text"},
       {path: "/search/?q=%22sacerdos+ex+Hierosolymis%22&work=bellum-latin-cardwell&book=bellum-latin-cardwell%3A1", ready: "#results article"},
       {path: "/manuscripts/", ready: "#ljm-manuscripts tbody"},
+      {path: "/vita/?niese=143", ready: "[data-vita-edition=tilmann] .vita-passage"},
       {path: "/texts/latin-bellum-judaicum/comparison/", ready: "#comparison .section"},
     ];
     for (const width of [1280, 820, 390]) {

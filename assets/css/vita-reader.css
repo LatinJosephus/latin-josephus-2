@@ -1,65 +1,125 @@
 .vita-reader [hidden] { display: none !important; }
 
+.vita-reader .accordion-header { margin: 0; }
+
+.vita-reader #display-settings .accordion-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  width: 100%;
+  border: 0;
+  border-radius: .25rem;
+  background: var(--lj-brand-surface);
+  color: var(--lj-brand-ink);
+  text-align: start;
+  cursor: pointer;
+}
+
+.vita-reader #display-settings .inline {
+  flex-wrap: wrap;
+  column-gap: .9rem;
+}
+
+.vita-title {
+  font: 400 clamp(1.75rem, 3.5vw, 2.5rem)/1.18 var(--lj-font-text);
+}
+
+.vita-location {
+  margin: 0;
+  font: 400 clamp(1rem, 2vw, 1.5rem)/1.2 var(--lj-font-text);
+}
+
+.vita-location:empty { display: none; }
+
+.vita-settings-chevron {
+  flex: 0 0 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.vita-reader [aria-expanded="true"] > .vita-settings-chevron { transform: rotate(180deg); }
+
+.vita-reader #collapse-settings .accordion-body {
+  border-top: 1px solid var(--lj-brand-rule);
+}
+
+.vita-reader #collapse-settings .vita-toolbar[role="group"] { grid-column: 1 / -1; }
+.vita-reader #collapse-settings #vita-niese { min-width: 4.25rem; }
+
 .vita-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .45rem;
-  margin: 0 0 .65rem;
+  gap: .5rem;
+  font-family: var(--lj-font-ui);
 }
 
 .vita-toolbar label, .vita-break-option { margin: 0; }
-.vita-break-option { margin-bottom: .65rem; }
-.vita-toolbar .vita-greek-option { margin-inline-start: .45rem; }
 
 .vita-toolbar button, .vita-toolbar select {
-  min-height: 2.5rem;
-  padding: .35rem .65rem;
+  min-height: 2rem;
+  padding: .2rem .5rem;
   color: var(--global-text-color);
   background: var(--global-bg-color);
-  border: 1px solid var(--global-divider-color, currentColor);
-  border-radius: .25rem;
+  border: 1px solid var(--lj-brand-rule);
+  border-radius: .2rem;
 }
 
 .vita-toolbar button[aria-pressed="true"] {
-  color: var(--global-theme-color);
-  border-color: var(--global-theme-color);
+  color: var(--lj-brand-accent);
+  border-color: currentColor;
   font-weight: 600;
 }
 
+.vita-reader .accordion-button:focus-visible,
 .vita-toolbar button:focus-visible, .vita-toolbar select:focus-visible {
-  outline: 2px solid var(--global-theme-color);
+  outline: 2px solid var(--lj-brand-accent);
   outline-offset: 2px;
 }
 
 .vita-toolbar button:disabled { opacity: .55; }
-.vita-status, .vita-provenance, .vita-reading-notes { color: var(--global-text-color-light, inherit); }
-.vita-provenance { font-size: .9rem; }
+
+.vita-edition-notice {
+  margin: 0 0 .5rem;
+  padding: .45rem .75rem;
+  border-inline-start: 3px solid var(--lj-brand-accent);
+  background: var(--lj-brand-surface);
+  color: var(--lj-brand-ink);
+}
+
+.vita-edition-notice strong { font-weight: 700; }
+
+.vita-status, .vita-provenance, .vita-reading-notes {
+  color: var(--global-text-color-light, inherit);
+  font-size: .9rem;
+}
+
+.vita-status { margin-bottom: .65rem; }
+#pane-container.vita-panes { display: block; }
 
 .vita-editions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 0 0 1rem;
+  gap: 10px;
+  margin-bottom: 10px;
 }
+
 .vita-editions.vita-single-edition { grid-template-columns: minmax(0, 1fr); }
 
-.vita-panel {
-  min-width: 0;
-  padding: 1rem 1.1rem;
-  border: 1px solid var(--global-divider-color, currentColor);
-  border-radius: .25rem;
-}
-
-.vita-panel h2 { font-size: 1.25rem; }
-.vita-panel .vita-toolbar { margin-top: .8rem; }
-.vita-passage { margin: .65rem 0 0; font: 1.1rem/1.65 Georgia, 'Times New Roman', serif; overflow-wrap: break-word; }
-.vita-passage[lang="grc"] { font-family: 'Palatino Linotype', 'New Athena Unicode', 'Times New Roman', serif; }
-.vita-reading-notes { margin-top: .8rem; font-size: .9rem; }
-.vita-sources { margin-top: 1.5rem; }
+.vita-panel h3 { margin: 0 0 .55rem; }
+.vita-panel h3, .vita-provenance { text-align: start; }
+.vita-panel .vita-toolbar { margin: .55rem 0; }
+.vita-passage { margin: .75rem 0 0; overflow-wrap: break-word; }
+.vita-passage[lang="grc"] { font-family: "LJ Coelacanth", "Palatino Linotype", "New Athena Unicode", serif; }
+.vita-reading-notes { margin: .75rem 0 0; }
+.vita-sources { margin-top: .75rem; }
 .vita-sources summary { cursor: pointer; font-weight: 600; }
 .vita-sources > p:first-of-type { margin-top: .75rem; }
 
-@media (max-width: 767px) {
-  .vita-editions { grid-template-columns: 1fr; }
+@media (max-width: 767.98px) {
+  .vita-editions { grid-template-columns: minmax(0, 1fr); }
 }
