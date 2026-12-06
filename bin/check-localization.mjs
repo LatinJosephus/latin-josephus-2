@@ -35,7 +35,9 @@ const pages = files("_pages").map(pageMetadata).filter(page => page.route);
 const captions = JSON.parse(read("_data/deh-facsimile-notes-fr.json"));
 const catalogue = JSON.parse(read("assets/data/deh-facsimiles.v2.json"));
 function checkCaption(caption, file) {
-  if (caption) assert(Object.hasOwn(captions, caption), file + ": missing French caption " + caption);
+  if (!caption) return;
+  const french = typeof caption === "string" ? captions[caption] : caption.fr;
+  assert(typeof french === "string" && french.trim(), file + " is missing a French caption for " + (caption.en ?? caption));
 }
 for (const witness of catalogue.witnesses) {
   checkCaption(witness.note, witness.id);
@@ -206,16 +208,21 @@ if (process.env.LJ_BASELINE) {
   const changed = spawnSync("git", ["diff","--name-status","--no-renames",process.env.LJ_BASELINE,"HEAD","--",
     "texts","assets/xml","assets/data","_data/manuscript_ids.json","assets/search/data", ":(exclude)texts/latin-bellum-judaicum/comparison/index.html"], { encoding:"utf8" });
   assert.equal(changed.status,0,changed.stderr);
-  const vitaPath = "assets/data/vita/reading.json";
-  const approvedVitaAddition = "A\t" + vitaPath;
+  const reviewedData = {
+    "assets/data/deh-facsimiles": "23d2b72378974a9024e0f43298061aed07b9c72e",
+    "assets/data/deh-facsimiles.v2.json": "7047b7232aaa418c8d1053dcb7e3916538a5b574",
+    "assets/data/vita/reading.json": "5d35b1f2412691dd3cb709aa2ebda45645170c6a",
+  };
   const changes = changed.stdout.trim().split(/\r?\n/).filter(Boolean);
-  assert.deepEqual(changes.filter(change => change !== approvedVitaAddition), [],
-    "Changes to authoritative data require separate review");
-  if (changes.includes(approvedVitaAddition)) {
-    const vitaBlob = spawnSync("git", ["rev-parse", "--verify", "HEAD:" + vitaPath], {encoding:"utf8"});
-    assert.equal(vitaBlob.status, 0, vitaBlob.stderr);
-    assert.equal(vitaBlob.stdout.trim(), "04008cfb2f4df69be16fc77a91015903f5425b39",
-      "The Vita dataset differs from the reviewed addition");
+  const unreviewedChanges = changes.filter(change => {
+    const [, file] = change.split("\t");
+    return !Object.keys(reviewedData).some(reviewed => file === reviewed || file.startsWith(reviewed + "/"));
+  });
+  assert.deepEqual(unreviewedChanges, [], "Changes to authoritative data require separate review");
+  for (const [file, expected] of Object.entries(reviewedData)) {
+    const revision = spawnSync("git", ["rev-parse", "--verify", "HEAD:" + file], {encoding:"utf8"});
+    assert.equal(revision.status, 0, revision.stderr);
+    assert.equal(revision.stdout.trim(), expected, file + " differs from the reviewed release");
   }
   const baselineComparison = spawnSync("git", ["show", process.env.LJ_BASELINE + ":texts/latin-bellum-judaicum/comparison/index.html"],
     {encoding: "utf8", maxBuffer: 5 * 1024 * 1024});

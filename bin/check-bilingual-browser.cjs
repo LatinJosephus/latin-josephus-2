@@ -254,6 +254,29 @@ async function alignmentNotes(page, origin) {
   assert.match(await page.locator("#english .niese-correspondence-note").first().textContent(), /Whiston suit l’édition/);
 }
 
+async function vitaChecks(page, origin) {
+  for (const locale of ["", "/fr"]) {
+    const response = await page.goto(origin + locale + "/vita/?niese=143");
+    assert(response.ok(), "/vita/");
+    const tilmann = page.locator('[data-vita-edition="tilmann"]');
+    const gelenius = page.locator('[data-vita-edition="gelenius"]');
+    await tilmann.locator(".vita-passage").waitFor();
+    await gelenius.locator(".vita-passage").waitFor();
+    assert.match(await tilmann.locator(".vita-passage").textContent(), /^quas planè/);
+    assert.match(await gelenius.locator(".vita-passage").textContent(), /^ad hæc uerba/);
+    assert.match(await gelenius.locator(".vita-reading-notes").textContent(), locale ? /au §142/ : /in §142/);
+    const section = page.locator("#vita-niese");
+    assert.equal(await section.locator("option").count(), 430);
+    await section.selectOption("385");
+    assert.match(await tilmann.locator(".vita-passage").textContent(), /^Quid agerem/);
+    assert.match(await gelenius.locator(".vita-passage").textContent(), /^Mihi interim/);
+    assert.deepEqual(await tilmann.locator("a").allTextContents(), ["p. 143", "p. 144"]);
+    await page.locator('[data-vita-mode="pages"]').click();
+    assert.equal(await page.locator("#vita-page-tilmann").inputValue(), "143");
+    assert.equal(await page.locator("#vita-page-gelenius").inputValue(), "574");
+  }
+}
+
 async function main() {
   assert(fs.existsSync(path.join(root, "fr", "deh", "index.html")), "Build the bilingual site before running browser QA.");
   const server = serverForDirectory(root);
@@ -343,6 +366,7 @@ async function main() {
     await editorialChecks(page, origin);
     await catalogueChecks(page, origin);
     await alignmentNotes(page, origin);
+    await vitaChecks(page, origin);
 
     const layouts = [
       {path: "/"},
