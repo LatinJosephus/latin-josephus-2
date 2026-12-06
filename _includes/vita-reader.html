@@ -1,25 +1,54 @@
 {%- assign vita_lang = page.lang | default: 'en' -%}
 {%- assign vita = site.data.vita[vita_lang] -%}
-<link rel="stylesheet" href="{{ '/assets/css/vita-reader.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/vita-reader.css' | relative_url }}?v=6">
 <div class="vita-reader" data-vita-reader data-source="{{ '/assets/data/vita/reading.json' | relative_url }}?v=5">
   <script type="application/json" data-vita-labels>{{ vita | jsonify }}</script>
-  <div data-vita-controls hidden>
-    <div class="vita-toolbar" role="group" aria-label="{{ vita.navigation }}">
-      <button type="button" data-vita-mode="sections" aria-pressed="true">{{ vita.sections }}</button>
-      <button type="button" data-vita-mode="pages" aria-pressed="false">{{ vita.pages }}</button>
+  <div class="accordion card" id="display-settings">
+    <h1 class="accordion-header" id="display-settings-header">
+      <button class="accordion-button collapsed" type="button" data-vita-settings
+              aria-expanded="false" aria-controls="collapse-settings" disabled>
+        <span class="inline">
+          <span class="vita-title">{{ page.title }}</span>
+          <span class="label vita-location" data-vita-location></span>
+        </span>
+        <svg class="vita-settings-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </h1>
+    <div id="collapse-settings" aria-labelledby="display-settings-header" data-vita-controls hidden>
+      <div class="accordion-body">
+        <div class="accordion-row vita-toolbar" role="group" aria-label="{{ vita.navigation }}">
+          <button type="button" data-vita-mode="sections" aria-pressed="true">{{ vita.sections }}</button>
+          <button type="button" data-vita-mode="pages" aria-pressed="false">{{ vita.pages }}</button>
+        </div>
+        <div class="accordion-row vita-toolbar" data-vita-section-controls>
+          <label for="vita-niese">{{ vita.section }}</label>
+          <select id="vita-niese"></select>
+          <label for="vita-show-greek"><input type="checkbox" id="vita-show-greek" checked> {{ vita.show_greek }}</label>
+        </div>
+        <label class="vita-break-option" data-vita-page-controls hidden><input type="checkbox" id="vita-word-breaks"> {{ vita.print_breaks }}</label>
+      </div>
     </div>
-    <div class="vita-toolbar" data-vita-section-controls>
-      <button type="button" data-vita-section-step="-1" aria-label="{{ vita.previous }} · {{ vita.section }}">{{ vita.previous }}</button>
-      <label for="vita-niese">{{ vita.section }}</label>
-      <select id="vita-niese"></select>
-      <button type="button" data-vita-section-step="1" aria-label="{{ vita.next }} · {{ vita.section }}">{{ vita.next }}</button>
-      <label class="vita-greek-option" for="vita-show-greek"><input type="checkbox" id="vita-show-greek" checked> {{ vita.show_greek }}</label>
-    </div>
-    <label class="vita-break-option" data-vita-page-controls hidden><input type="checkbox" id="vita-word-breaks"> {{ vita.print_breaks }}</label>
   </div>
+  <p class="vita-edition-notice">{{ page.description | replace: '1548', '<strong>1548</strong>' }}</p>
   <p class="vita-status" data-vita-status role="status">{{ vita.loading }}</p>
-  <div class="vita-editions" data-vita-reference-editions hidden></div>
-  <div class="vita-editions" data-vita-latin-editions hidden></div>
+  <div id="reader-frame" class="reader-frame" data-vita-frame hidden>
+    <div class="reader-edge reader-edge-previous">
+      <button class="reader-step" type="button" data-vita-section-step="-1"
+              aria-label="{{ vita.previous }} · {{ vita.section }}" aria-controls="pane-container" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+    </div>
+    <div id="pane-container" class="vita-panes">
+      <div class="vita-editions" data-vita-latin-editions hidden></div>
+      <div class="vita-editions" data-vita-reference-editions hidden></div>
+    </div>
+    <div class="reader-edge reader-edge-next">
+      <button class="reader-step" type="button" data-vita-section-step="1"
+              aria-label="{{ vita.next }} · {{ vita.section }}" aria-controls="pane-container" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
   <noscript><style>[data-vita-status] { display: none; }</style><p>{{ vita.javascript }}</p></noscript>
   <details class="vita-sources">
     <summary>{{ vita.sources }}</summary>
@@ -33,4 +62,4 @@
     <p>{{ vita.preparation }}</p>
   </details>
 </div>
-<script src="{{ '/assets/js/vitaReader.js' | relative_url }}?v=5" defer></script>
+<script src="{{ '/assets/js/vitaReader.js' | relative_url }}?v=6" defer></script>
