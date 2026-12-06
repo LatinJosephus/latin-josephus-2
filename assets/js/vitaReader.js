@@ -120,11 +120,13 @@
               pages: new Map(edition.pages.map(page => [page.page, page]))};
     }
 
-    function showNotes(card, pages, inSection) {
+    function showNotes(card, pages, passage) {
       const items = [];
+      const alignmentNote = labels.alignment_notes?.[passage?.alignmentNote];
+      if (alignmentNote) items.push(el("li", alignmentNote));
       for (const page of pages) {
         for (const note of page.readingNotes ?? []) {
-          if (inSection && !card.passage.textContent.includes(note.reading)) continue;
+          if (passage && !passage.text.includes(note.reading)) continue;
           const item = el("li");
           const lemma = el("i", note.reading);
           lemma.lang = "la";
@@ -161,7 +163,7 @@
         const title = `${card.source.name} · ${labels.printed_page} ${scanPage.page} · ${labels.pdf_page} ${scanPage.pdfPage}`;
         card.provenance.append(link(`p. ${scanPage.page}`, scanPage.scan, title));
       }
-      showNotes(card, scanPages, inSection);
+      showNotes(card, scanPages, inSection ? passage : null);
     }
 
     function render() {

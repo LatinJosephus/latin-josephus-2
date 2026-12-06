@@ -214,8 +214,8 @@ if (process.env.LJ_BASELINE) {
   if (changes.includes(approvedVitaAddition)) {
     const vitaBlob = spawnSync("git", ["rev-parse", "--verify", "HEAD:" + vitaPath], {encoding:"utf8"});
     assert.equal(vitaBlob.status, 0, vitaBlob.stderr);
-    assert.equal(vitaBlob.stdout.trim(), "04008cfb2f4df69be16fc77a91015903f5425b39",
-      "The Vita dataset differs from the reviewed addition");
+    assert.equal(vitaBlob.stdout.trim(), "5d35b1f2412691dd3cb709aa2ebda45645170c6a",
+      "The Vita dataset differs from the reviewed alignment release");
   }
   const baselineComparison = spawnSync("git", ["show", process.env.LJ_BASELINE + ":texts/latin-bellum-judaicum/comparison/index.html"],
     {encoding: "utf8", maxBuffer: 5 * 1024 * 1024});
