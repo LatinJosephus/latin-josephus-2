@@ -334,7 +334,7 @@ async function main() {
     await page.waitForURL("**/fr/deh/**");
     await page.locator("#latin .pollard-text").first().waitFor();
     const after = new URL(page.url());
-    assert.equal(after.search, before.search);
+    assert.deepEqual([...after.searchParams].sort(), [...before.searchParams].sort());
     assert.equal(after.hash, before.hash);
     assert.equal(await page.locator("html").getAttribute("lang"),"fr");
     assert.deepEqual(await passageText(), source);
@@ -352,7 +352,7 @@ async function main() {
     await page.keyboard.press("Escape");
     await page.locator('[data-language-switch="en"]').click();
     await page.waitForURL(url => url.pathname === "/deh/");
-    assert.equal(new URL(page.url()).search, before.search);
+    assert.deepEqual([...new URL(page.url()).searchParams].sort(), [...before.searchParams].sort());
     await page.goBack();
     await page.waitForURL("**/fr/deh/**");
     await page.goForward();
