@@ -38,7 +38,7 @@ The site presents the Latin texts of four works transmitted in the Middle Ages:
 
 Translations are provided for each of these texts.
 
-The [*Vita* reader]({{ '/vita/' | relative_url }}) also presents two Latin translations made during the Renaissance, after the Middle Ages. Both first appeared in print in 1548.
+The [*Vita* reader]({{ '/vita/' | relative_url }}) also includes the Latin translations of Tilmann and Gelenius, both first printed in 1548, after the Middle Ages.
 
 This project also now reproduces nearly every early medieval manuscript annotation to these texts.
 
@@ -82,6 +82,7 @@ December 2026
  2. **[Pollard sections]({{site.baseurl}}/deh/?book=1&pollard=33).** All five books of the *De excidio* can now be read and cited by shorter numbered sections. The same numbers help readers find the corresponding passages in the English, French and Italian translations.
  3. **[Froben’s 1524 *Jewish War*]({{site.baseurl}}/texts/froben-1524/bellum/).** The complete Latin transcription, including the prologue, is now searchable. It can be read alongside Cardwell by Niese section or browsed by Froben’s printed divisions and pages.
  4. **Ussani’s printed pages and lines.** The *De excidio* reader can open directly to a page of Ussani’s 1932 edition and display its page and line numbers throughout all five books.
+ 5. **[Josephus’s *Vita*]({{ '/vita/' | relative_url }}).** The reader presents Niese’s Greek, Whiston’s English and both Latin translations in all 430 sections. Each Latin passage links to the corresponding printed pages.
 
 For details on the texts and how they were prepared, see [Our editions and translations]({{site.baseurl}}/texts/).
 

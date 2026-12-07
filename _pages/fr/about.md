@@ -33,7 +33,7 @@ Le site réunit les transcriptions et éditions des quatre œuvres latines trans
 
 Des traductions sont proposées pour chacun de ces textes. Le site reproduit également la quasi-totalité des annotations manuscrites du haut Moyen Âge qui les accompagnent.
 
-La [*Vie* de Josèphe]({% include local-url.html path='/vita/' %}) est aussi disponible dans deux traductions latines réalisées à la Renaissance, après le Moyen Âge. Toutes deux ont paru pour la première fois en 1548.
+La [*Vie* de Josèphe]({% include local-url.html path='/vita/' %}) est aussi disponible dans les traductions latines de Tilmann et de Gelenius, toutes deux parues pour la première fois en 1548, après le Moyen Âge.
 
 ## Historique du projet
 {: #project-history}
@@ -75,6 +75,7 @@ Décembre 2026
 2. **[Sections de Pollard]({% include local-url.html path='/deh/' %}?book=1&pollard=33).** Les cinq livres du *De excidio* peuvent se lire et se citer à l’aide de sections numérotées plus courtes. Les mêmes numéros permettent de retrouver les passages correspondants dans les traductions anglaise, française et italienne.
 3. **[La *Guerre des Juifs* de Froben (1524)]({% include local-url.html path='/texts/froben-1524/bellum/' %}).** La recherche couvre l’intégralité de la transcription latine, prologue compris. Le texte peut se lire en regard de Cardwell par section de Niese ou se parcourir selon les divisions et les pages de l’imprimé de Froben.
 4. **Pages et lignes d’Ussani.** Le lecteur du *De excidio* peut s’ouvrir directement à une page de l’édition de 1932 et afficher ses numéros de page et de ligne dans les cinq livres.
+5. **[La *Vie* de Josèphe]({% include local-url.html path='/vita/' %}).** Pour chacune des 430 sections de Niese, le lecteur présente le grec, la traduction anglaise de Whiston et les deux traductions latines. Chaque passage latin renvoie aux pages correspondantes de l’imprimé.
 
 Pour en savoir plus sur les textes et leur préparation, voir [Nos éditions et traductions]({% include local-url.html path='/texts/' %}).
 

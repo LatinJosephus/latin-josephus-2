@@ -29,7 +29,7 @@ ___
 *[De excidio Hierosolymitano]({% include local-url.html path='/deh/' %})* — un remaniement latin de la *Guerre des Juifs*, profondément marqué par le christianisme. Attribué d’abord à Josèphe, puis à Hégésippe, il est aujourd’hui associé au nom de Pseudo-Hégésippe.
 {: .lj-home-work .lj-home-work--deh}
 
-*[Vita]({% include local-url.html path='/vita/' %})* — la vie de Josèphe en grec et en anglais, accompagnée de deux traductions latines de la Renaissance, publiées en 1548, après le Moyen Âge.
+*[Vita]({% include local-url.html path='/vita/' %})* — la vie de Josèphe en grec et en anglais, accompagnée de deux traductions latines publiées pour la première fois en 1548, après le Moyen Âge.
 {: .lj-home-work}
 
 ___
