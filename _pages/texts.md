@@ -26,7 +26,7 @@ Notes on the editions, translations, manuscript annotations and textual correspo
     <a href="#deh-english-downloads">English downloads</a>
   </span>
 
-- [*Vita* · Godefroy Tilmann and Sigismund Gelenius]({{ '/vita/' | relative_url }}). Two Renaissance translations first printed in 1548.
+- [*Vita* · Godefroy Tilmann and Sigismund Gelenius]({{ '/vita/' | relative_url }}). Two Latin translations first printed in 1548, with views by Niese section and by printed page.
 
 ## Manuscript annotations
 
