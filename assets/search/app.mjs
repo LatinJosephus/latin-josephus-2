@@ -79,19 +79,9 @@ function updateScopeHint(){
   if(els.fold.disabled)els.fold.checked=false;
   const withinOption=els.scope.querySelector('option[value="section"]');
   if(withinOption)withinOption.textContent=translate('Within each {unit}', {unit: translate(labels.singular)});
-  const deh=collections.some(collection=>citationScheme(collection)==='chapter-paragraph');
-  const apion=collections.some(collection=>collection.id==='contra-apionem-latin-boysen');
-  els.scopeHint.textContent=els.scope.value==='book'
-    ?translate("Each selected book, work and edition is evaluated separately. Boolean conditions may match anywhere in that book. Exact phrases remain consecutive and can cross citation and chapter boundaries within it.")+(deh?translate(" The De excidio Prologue is separated from the Book I narrative; phrases do not cross that boundary."):'')
-    :translate("All parts of the expression must match within the same {unit}. Choose whole-book scope to include phrases that cross citation-unit boundaries.", {unit: translate(labels.singular)})+(deh?translate(" De excidio uses the reader’s chapter and paragraph citations."):'');
-  if(apion)els.scopeHint.textContent+=translate(' In Boysen Latin Contra Apionem, phrases do not cross the source’s asterisk-marked interruptions; Boolean conditions can relate words on either side.');
-  if(collections.some(collection=>collection.id==='antiquities-latin-bamberg78'))els.scopeHint.textContent+=translate(' The Bamberg Latin Antiquities includes the Proem with Book I. Phrases stop at marked gaps, empty source intervals, the documented Book IX lacuna, the delimited interruptions in XVI and XX, and the Proem’s end. Split portions of the same Niese section share Boolean scope; exact phrases follow physical source order. The two labelled Bellum insertions in Book XI are separate citation units.');
-  if(collections.some(collection=>collection.id==='antiquities-latin-froben1524'))els.scopeHint.textContent+=translate(' Froben results use printed pages. Whole-book phrases may cross pages, but stop at the end of the Proem.');
-  if(collections.some(collection=>collection.edition==='Lodge (1602)'))els.scopeHint.textContent+=translate(' Lodge uses Niese sections. Exact phrases stop at marked gaps, empty sections and the end of the Antiquities Proem.');
-  if(collections.some(collection=>collection.id==='antiquities-english-whiston'))els.scopeHint.textContent+=translate(' Whiston English Antiquities phrases follow physical source order, including Book XI’s displaced sequence. They may cross physically adjacent Niese sections in whole-book scope, but stay within one book and stop at the Proem’s end. Headings, printed citation labels and footnotes are excluded.');
-  if(collections.some(collection=>collection.id==='bellum-english-whiston'))els.scopeHint.textContent+=translate(' Whiston English Bellum includes all seven books. Its Book I preface is part of the continuous book. Supplied text in VII.208–209 remains searchable and is shown in brackets; it does not interrupt exact phrases.');
-  if(collections.some(collection=>collection.id==='contra-apionem-english-whiston'))els.scopeHint.textContent+=translate(' Whiston English Contra Apionem includes both books. Whiston’s internal division markers do not interrupt phrases. Whole-book phrases may cross adjacent Niese sections, but remain within one book and edition.');
-  if(collections.some(collection=>collection.id==='deh-english-pollard'))els.scopeHint.textContent+=translate(' Pollard v1.2 English De excidio includes the Prologue and all five books. Original English spelling and punctuation are preserved; Latin spelling equivalence does not affect English matches.');
+  els.scopeHint.textContent = els.scope.value === 'book'
+    ? translate('Boolean terms may match anywhere within the same book. Exact phrases can span adjacent passages.')
+    : translate('The full query must match within one {unit}. Use whole-book scope to search across adjacent passages.', {unit: translate(labels.singular)});
 }
 function populateBooks(selected='all'){
   const work=els.work.value;
@@ -152,20 +142,6 @@ function populateControls(){
     translate(' in the main texts'),
     node('span', breakdown, 'coverage-languages'),
   );
-  const included=catalog.collections.map(c=>`${translate(c.label)}, ${translate(c.language)}, ${c.edition} (${c.books.length} ${translate(c.books.length===1?'book':'books')})`).join('; ');
-  const bamberg=catalog.collections.some(c=>c.id==='antiquities-latin-bamberg78')?' The Bamberg Latin Antiquities covers the Proem and all twenty books. Books XI and XVI preserve the source’s split and transposed passages; the two Bellum insertions in XI have separate citations.':'';
-  const whistonCollection=catalog.collections.find(c=>c.id==='antiquities-english-whiston');
-  const whiston=whistonCollection?` Whiston English Antiquities contains ${whistonCollection.totals.sections.toLocaleString()} Niese sections across ${whistonCollection.books.length} books, including the separate Proem with Book I.`:'';
-  const whistonBellum=catalog.collections.find(c=>c.id==='bellum-english-whiston');
-  const bellumEnglish=whistonBellum?` Whiston English Bellum contains ${whistonBellum.totals.sections.toLocaleString()} Niese sections across all seven books, including the embedded preface in Book I. Supplied text in VII.208–209 retains its source markings.`:'';
-  const whistonApion=catalog.collections.find(c=>c.id==='contra-apionem-english-whiston');
-  const apionEnglish=whistonApion?` Whiston English Contra Apionem contains ${whistonApion.totals.sections.toLocaleString()} Niese sections across both books. Original brackets and punctuation are retained; Whiston’s division markers remain citation metadata.`:'';
-  const pollardDeh=catalog.collections.find(c=>c.id==='deh-english-pollard');
-  const dehEnglish=pollardDeh?` Pollard v1.2 English De excidio contains ${pollardDeh.totals.sections.toLocaleString()} chapter-and-paragraph citation units across all five books, including the Prologue. The accepted English wording and punctuation are preserved.`:'';
-  const dehEditorial=catalog.collections.some(c=>c.id==='deh-latin-ussani')?' In Ussani Latin De excidio, supplied and deleted letters remain searchable and are visibly marked; unresolved text is indicated by †.':'';
-  $('included-text').textContent=language === 'fr'
-    ? translate("Currently indexed: {included}. Explicitly marked titles, citation labels and annotation notes are excluded from main-text matching. Choose Manuscript annotations in the Search in menu to search the notes separately. Source additions and untagged letters within the accepted Latin passages remain searchable, including inline Roman chapter letters.", {included})
-    : `Currently indexed: ${included}. Explicitly marked titles, citation labels and annotation notes are excluded from main-text matching. Choose Manuscript annotations in the Search in menu to search the notes separately. Source additions and untagged letters within the accepted Latin passages remain searchable, including inline Roman chapter letters.${catalog.collections.some(collection=>citationScheme(collection)==='chapter-paragraph')?' De excidio includes the Prologue and follows the canonical reader’s chapter and paragraph units.':''}${dehEditorial}${bamberg}${whiston}${bellumEnglish}${apionEnglish}${dehEnglish}`;
 }
 function applyState(state){
   els.query.value=state.query;els.work.value=state.work;populateBooks(state.book);
@@ -315,37 +291,21 @@ function summarize(result,model){
   parts.push(translate(spelling),translate('case-insensitive'),translate(view==='concordance'?'concordance view':'passage view'));
   return parts.join(' · ');
 }
-function resultContext(result,model){
-  const parts=[];
-  const collections=catalog.collections.filter(collection=>result.selectedCollections.includes(collection.id)),labels=citationUnitLabels(collections);
-  if(collections.some(collection=>collection.id==='bellum-latin-froben1524'))parts.push(translate('Froben 1524 Bellum: the Prologue and all seven books use the accepted reader transcription and Niese correspondence. Search book numbers follow Cardwell/Niese; Froben’s printed books and divisions are identified separately. Explicit word continuations are rejoined, and Latin spelling options apply. Links open the Froben witness.'));
-  if(collections.some(collection=>collection.id==='deh-italian-lauro1544'))parts.push(translate('Lauro 1544 Italian: accepted corrected-199 diplomatic display and provisional correspondence. Each physical Italian passage is indexed once in source order. Long ſ matches s; ß, accents and historical spelling remain literal. Explicit ¬ word divisions join for matching. Accepted bracketed supplied letters join their word for matching; brackets remain visible and identify editorial supply, not certified print. Italian folios and DEH correspondences are recorded separately. Reader links open the Italian witness.'));
-  if(collections.some(collection=>collection.id==='deh-french-millet1556'))parts.push(translate('Millet 1556 French: semi-final r1 transcription and provisional accepted correspondence. Each physical French passage is indexed once in source order. References distinguish French folios from DEH correspondences. Long ſ matches s; explicit ¬ continuations join for matching. Apostrophes and hyphens separate words; accents remain significant. French spelling is unaffected by the Latin equivalence setting. Reader links open the French source leaf.'));
-  if(view==='concordance'){
-    if(model.countKind==='evidence'){
-      parts.push(result.scope==='book'
-        ?translate("Concordance rows show positive words and phrases in books that satisfy the full query. Separate Boolean terms may occur in different {units}; a row need not satisfy the full query by itself.", {units: translate(labels.plural)})
-        :translate("Concordance rows show positive words and phrases in {units} that satisfy the full query. Different rows may show different parts of that query.", {units: translate(labels.plural)}));
-      parts.push(translate('The number of positive matches is not a word frequency.'));
-    }else{
-      parts.push(translate("Each row shows one {kind} occurrence, with up to ten words of context on each side.", {kind: translate(model.countKind==='phrase'?'phrase':'word')}));
-      if(result.scope==='book')parts.push(translate("A phrase spanning adjacent {units} appears once.", {units: translate(labels.plural)}));
-    }
-  }else if(result.scope==='book'){
-    parts.push(translate('Whole-book search: each selected book, work and edition is evaluated separately. These excerpts locate positive matches; separate Boolean terms need not occur together in each excerpt. Exact phrases always stay within one book.'));
+function resultNotes(result,model){
+  const notes = [];
+  if(view === 'concordance' && model.countKind === 'evidence'){
+    notes.push(translate('Each concordance row shows a positive match from a unit or book that satisfies the full Boolean query. Different rows may show different parts of the query.'));
+  }else if(view === 'passages' && result.scope === 'book'){
+    notes.push(translate('Each excerpt shows a match from a qualifying book. Boolean terms may occur in different passages.'));
   }
   if(model.unhighlightedUnits.length){
-    const count=model.unhighlightedUnits.length,unit=result.scope==='book'?(count===1?'book':'books'):(count===1?labels.singular:labels.plural);
-    parts.push(translate(count===1?'{count} matching {unit} has no positive word or phrase to highlight. Its citation is included in the results and CSV.':'{count} matching {unit} have no positive word or phrase to highlight. Their citations are included in the results and CSV.', {count: number(count), unit: translate(unit)}));
+    const collections = catalog.collections.filter(collection => result.selectedCollections.includes(collection.id));
+    const labels = citationUnitLabels(collections);
+    const count = model.unhighlightedUnits.length;
+    const unit = result.scope === 'book' ? (count === 1 ? 'book' : 'books') : (count === 1 ? labels.singular : labels.plural);
+    notes.push(translate(count===1?'{count} matching {unit} has no positive word or phrase to highlight. Its citation is included in the results and CSV.':'{count} matching {unit} have no positive word or phrase to highlight. Their citations are included in the results and CSV.', {count: number(count), unit: translate(unit)}));
   }
-  if(collections.some(collection=>collection.id==='deh-latin-ussani'))parts.push(translate('Ussani Latin De excidio citations give book, chapter and paragraph (or Prol.). [Brackets] mark supplied text; struck text marks editorial deletion; † marks unresolved text. These markings are retained in the CSV’s editorial columns.'));
-  if(collections.some(collection=>collection.id==='contra-apionem-latin-boysen'))parts.push(translate('Boysen Latin Contra Apionem uses Niese sections. Asterisks retain the source’s marked interruptions, which exact phrases cannot cross. Bold green text marks an addition in the source; the CSV’s editorial columns show it as ⟨added text⟩.'));
-  if(collections.some(collection=>collection.id==='antiquities-latin-bamberg78'))parts.push(translate('Antiquities includes the Proem and Books I–XX of Bamberg Msc. Class. 78. Added, deleted and uncertain letters remain searchable: bold green text marks additions, struck text marks deletions and dotted underlining marks uncertain readings. Exact phrases stop at source gaps, empty intervals, the documented Book IX lacuna and the end of the Proem. III.240 and VII.69–99 retain their citations and encoded omissions. X.108 has a citation label but no Latin before the next Niese marker. IX.51–109 are absent from the accepted source; no records have been generated for them. The accepted maps also mark Latin unavailable at XII.248, XIII.213 and 216, XIV.238–239, XV.338 and 347, XVI.77, 123, 189–199, 359 and 395–404, XVIII.216–217, and XX.27–36 and 238; those identities have no generated records. Actual source interruptions also block phrases between XVI.188 and 200 and between XX.26 and 37. Skipped section numbers alone do not create a physical gap. Books XI and XVI retain physical source order: their split sections share Boolean scope, while exact phrases cannot jump between displaced portions. The two Bellum insertions in XI have separate, explicitly labelled citations.'));
-  if(collections.some(collection=>collection.id==='antiquities-english-whiston'))parts.push(translate('Whiston English Antiquities: exact phrases follow physical source order, including Book XI’s displaced sequence. They may cross physically adjacent sections in whole-book scope, but stay within one book and never cross the Proem’s end. Headings, printed citation labels and footnotes are excluded. Original English spelling is retained; Latin u/v and i/j equivalence does not affect English matches.'));
-  if(collections.some(collection=>collection.id==='bellum-english-whiston'))parts.push(translate('Whiston English Bellum: all seven books and 4,001 Niese sections are included. Exact phrases may cross physically adjacent sections in whole-book scope, including the embedded Book I preface, but stay within one book and edition. The accepted supplied passage in VII.208–209 remains searchable and is shown in brackets. Original English spelling and source annotations are retained; Latin u/v and i/j equivalence does not affect English matches.'));
-  if(collections.some(collection=>collection.id==='contra-apionem-english-whiston'))parts.push(translate('Whiston English Contra Apionem: both books and 616 Niese sections are included. Original English spelling, punctuation and literal brackets are preserved. Whiston’s division markers, including those inside II.109 and II.112, do not interrupt exact phrases. Whole-book phrases may cross adjacent Niese sections, but stay within one book and edition. Latin u/v and i/j equivalence does not affect English matches.'));
-  if(collections.some(collection=>collection.id==='deh-english-pollard'))parts.push(translate('Pollard English De excidio (v1.2): all five books and the Prologue are included, with 558 chapter-and-paragraph citation units. Original English spelling and punctuation are preserved. Whole-book phrases may cross adjacent paragraphs and chapters, but stop at the Prologue’s end and remain within one book and edition. Citations open the corresponding English passage with Pollard v1.2 selected. Latin u/v and i/j equivalence does not affect English matches.'));
-  return parts.join(' ');
+  return notes;
 }
 function renderSuccessful(){
   const {result,model}=successful;
@@ -353,7 +313,13 @@ function renderSuccessful(){
     ?orderItems([...model.rows,...model.unhighlightedUnits],result.records)
     :orderItems([...cards,...(result.scope==='book'?model.unhighlightedUnits:[])],result.records);
   shown=0;els.results.replaceChildren();
-  els.context.textContent=resultContext(result,model);els.context.hidden=!els.context.textContent;
+  const notes = resultNotes(result,model);
+  if (els.context.tagName === 'UL') {
+    els.context.replaceChildren(...notes.map(note => node('li', note)));
+  } else {
+    els.context.textContent = notes.join(' ');
+  }
+  els.context.hidden = notes.length === 0;
   els.resultQuery.replaceChildren(node('span',translate('Query: ')),node('code',successful.state.query));els.resultQuery.hidden=false;
   if(items.length)renderNext();else{els.more.hidden=true;renderEmpty(result);}
   els.status.textContent=summarize(result,model);els.copy.disabled=false;
@@ -440,11 +406,14 @@ async function annotationSearch() {
   $('collection-description').textContent = translate('Manuscript annotations to Antiquities, Bellum Judaicum and De excidio');
   $('collection-description').hidden = false;
   $('coverage').textContent = translate('Loading the manuscript annotations…');
-  $('included-text').textContent = translate('Choose Main texts or Manuscript annotations in the search controls. Annotation searches cover the recorded words and English editorial descriptions shown in the reader. Each note is evaluated separately: Boolean conditions and phrases never combine different annotations. Phrases stop at untranscribed or uncertain text and between the transcription and an editorial description. Manuscript, folio and hand information accompany each result; use the manuscript filter to choose a witness. The original notation remains available under Scholarly details in the reader. Textual locations retain the reader’s verified alignment-unit ranges for Antiquities and Bellum, and whole chapters or the Prologue for De excidio.');
-  const coverageGuide = $('included-text').parentElement;
-  coverageGuide.querySelector('h2').textContent = translate('Annotation coverage');
-  coverageGuide.querySelectorAll('p:not(#included-text)').forEach(paragraph => {paragraph.hidden = true;});
-  coverageGuide.append(node('p', translate('Results retain the recorded manuscript spelling, folio and witness-local hand numbers. CSV downloads include every matching note, its original notation and reader link, including results beyond the visible page. Untranscribed text and explanatory gap labels add no searchable words. Category labels can be selected with the Annotation type filter.')));
+  const textGuide = $('text-search-notes');
+  if (textGuide) {
+    textGuide.hidden = true;
+    $('annotation-search-notes').hidden = false;
+    $('result-guide').hidden = true;
+  } else {
+    $('included-text').parentElement.hidden = true;
+  }
   root.querySelector('.eyebrow').textContent = translate('Texts and manuscript annotations');
   root.querySelector('.examples').hidden = true;
   root.querySelector('.view-switch').hidden = true;

@@ -59,46 +59,174 @@
     </div>
     <div class="search-help">
       <a class="editions-link" href="{% include local-url.html path='/texts/' %}">{{ lj.search_editions }}</a>
-      <details class="syntax-guide">
+      <details class="search-guide">
+        <summary>{{ lj.search_syntax }}</summary>
+        <dl class="guide-content">
+          <dt><code>bellum</code></dt><dd>{{ lj.search_syntax_word }}</dd>
+          <dt><code>bell*</code>, <code>*que</code>, <code>*bell*</code></dt><dd>{{ lj.search_syntax_wildcard }}</dd>
+          <dt><code>"sacerdos ex Hierosolymis"</code></dt><dd>{{ lj.search_syntax_phrase }}</dd>
+          <dt><code>"sacerd* ex Hierosolym*"</code></dt><dd>{{ lj.search_syntax_phrase_wildcard }}</dd>
+          <dt><code>A AND B</code> · <code>A OR B</code> · <code>A AND NOT B</code></dt><dd>{{ lj.search_syntax_boolean }}</dd>
+          <dt><code>(A OR B) AND C</code></dt><dd>{{ lj.search_syntax_group }}</dd>
+        </dl>
+      </details>
+      <details class="search-guide" id="text-search-notes">
         <summary>{{ lj.search_guide_title }}</summary>
-        <div class="guide-grid">
-          <div>
-            <h2>{{ lj.search_syntax }}</h2>
-            <dl>
-              <dt><code>bellum</code></dt><dd>{{ lj.search_syntax_word }}</dd>
-              <dt><code>bell*</code>, <code>*que</code>, <code>*bell*</code></dt><dd>{{ lj.search_syntax_wildcard }}</dd>
-              <dt><code>"sacerdos ex Hierosolymis"</code></dt><dd>{{ lj.search_syntax_phrase }}</dd>
-              <dt><code>"sacerd* ex Hierosolym*"</code></dt><dd>{{ lj.search_syntax_phrase_wildcard }}</dd>
-              <dt><code>A AND B</code> · <code>A OR B</code> · <code>A AND NOT B</code></dt><dd>{{ lj.search_syntax_boolean }}</dd>
-              <dt><code>(A OR B) AND C</code></dt><dd>{{ lj.search_syntax_group }}</dd>
-            </dl>
-          </div>
-          <div>
+        <div class="guide-content">
           {% if lj_lang == 'fr' %}
             {% include search-coverage-fr.html %}
           {% else %}
-            <h2>Text and scope</h2>
-          <p><b>Froben (1524), Latin <i>Bellum Judaicum</i>:</b> the Prologue and all seven reader books are searchable by the accepted Niese sections. Book filters follow Cardwell/Niese; Froben’s printed books and divisions are recorded separately. Explicit broken words join across lines and pages. Source spelling is retained, and the Latin spelling-equivalence option applies. Links open the Froben witness. Headings and printed marginalia are outside main-text search.</p>
-            <p><b>Lauro 1544 Italian <i>De excidio</i>:</b> all five books and the translated Prologue use the accepted corrected-199 diplomatic display and provisional DEH correspondence. Each physical Italian span counts once in source order. Italian folios and canonical correspondences have distinct CSV metadata. Long <b>ſ</b> matches <b>s</b>; only explicit <b>¬</b> continuations join. Accents, <b>ß</b>, u/v and i/j remain literal. Apostrophes and genuine hyphens separate words. The accepted <b>appreſtoſ[ſi]</b> can match <code>apprestossi</code>; brackets and the editorial-supply qualification remain in results and exports. Supplies are not certified as printed letters. Headings, running headers, marginalia, notes, signatures and other non-running matter remain separate. Exact phrases stop at Prologue and book boundaries; they never concatenate separate canonical targets or witnesses.</p>
-            <p><b>Millet 1556 French <i>De excidio</i>:</b> all five books and the translated Prologue are searchable from the accepted semi-final r1 transcription and provisional alignment. French passages follow physical source order and appear once even with several DEH correspondences. Source folios and canonical correspondences are recorded separately in CSV exports. Long <b>ſ</b> matches <b>s</b>; only explicit <b>¬</b> continuations are rejoined. Apostrophes (straight or curly) and genuine hyphens separate words: <code>l'histoire</code> is the phrase <code>"l histoire"</code>. Accents remain significant; no modernization, u/v or i/j folding applies to French. Headings, running headers, catchwords, signatures, marginalia, dedications and other printed paratext are excluded from this main-text layer. Exact phrases follow physical French order and stop at the end of the translated Prologue; canonical omissions alone do not create French gaps. Within-passage Boolean scope uses each contiguous accepted French span; separated correspondences are not concatenated into artificial prose.</p>
-            <p id="included-text">Currently indexed: Cardwell’s Latin <i>Bellum Judaicum</i>, all seven books including the proem of Book I; Ussani’s Latin <i>De excidio</i>, all five books and the Prologue; Boysen’s Latin <i>Contra Apionem</i>, both books; and the Bamberg Msc. Class. 78 Latin <i>Antiquities</i>, Books I–XX with the separate Proem included in Book I. Whiston’s English <i>Antiquities</i> covers the Proem and Books I–XX, a total of 7,376 Niese sections. Whiston’s English <i>Bellum Judaicum</i> covers all seven books, including Book I’s embedded preface, a total of 4,001 Niese sections. Whiston’s English <i>Contra Apionem</i> covers both books, a total of 616 Niese sections. Pollard’s English <i>De excidio</i>, version 1.1, covers the Prologue and all five books, a total of 558 chapter-and-paragraph citation units. Explicitly marked titles, citation labels and annotation notes are excluded. Source additions and untagged letters within the accepted Latin passages remain searchable, including inline Roman chapter letters.</p>
-            <p>Every word in the indexed main text remains searchable, including common words such as <i>the</i> and <i>and</i>. Excerpts show the source spelling. The optional u/v and i/j equivalence setting applies to Latin. No grammatical stemming or automatic spelling correction is applied.</p>
-            <p><b>Within each citation unit:</b> every Boolean condition and exact phrase is evaluated in that unit. <i>Bellum</i>, <i>Contra Apionem</i> and <i>Antiquities</i> use Niese sections; <i>De excidio</i> uses the reader’s book, chapter and paragraph citations, with <b>Prol.</b> for the Prologue.</p>
-            <p><b>Whole book:</b> Boolean conditions may be satisfied anywhere in the same book; exact phrases must still be consecutive and may cross citation or chapter boundaries. Each book, work and edition is evaluated separately. A phrase never continues into another book, from the <i>De excidio</i> Prologue into its Book I narrative, or from the separate <i>Antiquities</i> Proem into its Book I narrative.</p>
-            <p><b>Passages:</b> results follow the order of the text. A citation unit with several matches appears once in citation-unit scope. In whole-book scope, a phrase spanning units can have its own excerpt. Click a citation to open the corresponding passage in the reader.</p>
-            <p><b>Concordance:</b> each positive word or phrase match has its own row, with up to ten words of context on each side. Original spelling is retained. A phrase spanning citation units appears in one row.</p>
-            <p><b>Ussani Latin <i>De excidio</i> editorial text:</b> [brackets] mark supplied letters, <del>struck text</del> marks deletion, and † indicates textual uncertainty. Supplied and deleted letters remain searchable, including letters inside a word. A dagger is treated as punctuation, so phrase searches may match across it. The CSV retains exact text and offsets and adds editorial columns using [supplied] and ⟦deleted⟧.</p>
-            <p><b>Boysen Latin <i>Contra Apionem</i> markings:</b> the source’s asterisks, brackets, angle brackets and Greek quotations are retained. Exact phrases stop at asterisk-marked interruptions, including those at section boundaries; Boolean conditions can relate words on either side. <span class="editorial-add">Bold green text</span> marks an addition encoded in the source, shown as ⟨added text⟩ in the CSV’s editorial columns. The search makes no new textual repairs.</p>
-            <p><b>Bamberg Latin <i>Antiquities</i> markings and coverage:</b> added, deleted and uncertain letters remain searchable, displayed as <span class="editorial-add">bold green text</span>, <del>struck text</del> and <span class="editorial-unclear">dotted underlining</span>. Original brackets, ellipses and erased-dot interruptions are preserved. Exact phrases stop at marked gaps, empty source intervals, the documented Book IX lacuna and the delimited interruptions between XVI.188 and 200 and between XX.26 and 37; Boolean conditions can relate words on either side. III.240 and VII.69–99 retain their citations and encoded omissions. X.108 has a citation label but no Latin before the next Niese marker. IX.51–109 are absent from the accepted source and have no generated records. Other identities marked unavailable in the accepted maps also have no generated records; a skipped number alone does not imply a physical gap. Split portions in Books XI and XVI share Boolean scope, while exact phrases follow physical source order. The two Bellum insertions in XI retain separate citations. The CSV preserves these distinctions, source markings and coverage metadata. Proem results link directly to the separate Proem reader.</p>
-            <p><b>Whiston English <i>Antiquities</i>:</b> the Proem and Books I–XX retain their original English spelling, punctuation and Niese section divisions. Book IX includes sections 51–109 from the accepted English source. Headings, printed citation labels and footnotes are excluded. Exact phrases follow physical source order, including the displaced sequence in Book XI. In whole-book scope they may cross physically adjacent Niese sections, but stay within one book and never cross from the Proem into the narrative. English and Latin editions are searched separately, even when both are selected; Boolean conditions and phrases cannot combine evidence from different editions. Proem results link to the separate Proem reader with Whiston selected.</p>
-            <p><b>Whiston English <i>Bellum Judaicum</i>:</b> all seven books retain their original English spelling, punctuation and Niese sections. Book I’s preface, sections 1–30, remains part of the continuous book; whole-book phrases may cross into section 31. The accepted supplied passage spanning VII.208–209 remains searchable and is shown in [brackets]. The CSV preserves the literal text, supplied-text annotations and source information. Exact phrases may cross adjacent sections in whole-book scope, but remain within one book and edition. Citations open the reader with Whiston selected.</p>
-            <p><b>Whiston English <i>Contra Apionem</i>:</b> both books retain their original English spelling, punctuation, literal brackets and Niese section divisions. Whiston’s own division markers, including those inside II.109 and II.112, do not add searchable words or interrupt exact phrases. Whole-book phrases may cross adjacent Niese sections, but remain within one book and edition. Citations open the corresponding English passage with Whiston selected.</p>
-            <p><b>Pollard English <i>De excidio</i>, version 1.1:</b> the Prologue and all five books retain their accepted English wording, spelling and punctuation. Citations follow the reader’s book, chapter and paragraph divisions, with <b>Prol.</b> for the Prologue. Headings, printed citation labels, release notes and translation-comparison annotations are excluded. Whole-book phrases may cross adjacent paragraphs and chapters, but never pass from the Prologue into the Book I narrative or between books. Citations open the corresponding English passage with Pollard v1.1 selected. English and Latin are searched as separate editions.</p>
-            <p><b>Counts:</b> a single word, wildcard or quoted phrase has an occurrence count as well as a count of matching citation units or books. Boolean queries count matching units or books; concordance rows show their positive matches and are not word frequencies. A citation unit or book can satisfy a negative condition without a word to highlight.</p>
-            <p><b>Download all results:</b> the CSV includes every concordance row and the citations of any matching sections or books without positive matches, regardless of which view or page is displayed. It records the completed query, its settings, the edition and links to the reader. Changes typed into the search box take effect after you press Search.</p>
+            <p id="included-text">Search covers the main text, including common words, encoded additions and untagged letters such as inline Roman chapter letters. Separately marked headings, citation labels and notes are excluded.</p>
+            <ul>
+              <li>In <strong>citation-unit scope</strong>, the full query must match within one unit. The units for each edition are listed below.</li>
+              <li>In <strong>whole-book scope</strong>, Boolean terms may match anywhere in the same book and edition. Exact phrases can span contiguous passages up to a source interruption or book boundary.</li>
+              <li>Excerpts show <strong>source spelling</strong>. The optional u/v and i/j equivalence applies to Latin. Searching matches word forms as entered, without stemming or spelling correction.</li>
+            </ul>
+
+            <h2>Antiquities</h2>
+            <details class="edition-note">
+              <summary>Bamberg Msc. Class. 78 · Latin</summary>
+              <ul>
+                <li>The <strong>Proem and Books I–XX</strong> use Niese sections. The Book I filter includes the Proem, and its citations open the separate Proem reader.</li>
+                <li><span class="editorial-add">Bold green text</span> marks additions, <del>struck text</del> marks deletions, and <span class="editorial-unclear">dotted underlining</span> marks uncertainty. The letters remain searchable, and the CSV records the markings. The source’s brackets, ellipses and erased-dot marks are preserved.</li>
+                <li>Books XI and XVI retain their <strong>physical source order</strong>. Separated parts of the same Niese section share Boolean scope. Exact phrases follow contiguous text. The two <i>Bellum</i> insertions in Book XI have separate citations.</li>
+                <li><strong>Exact phrases</strong> stop at marked gaps, empty intervals, the Book IX lacuna, the end of the Proem, and the interruptions between XVI.188 and 200 and between XX.26 and 37. A skip in numbering alone leaves phrase continuity intact. Boolean terms can match on both sides of an interruption within the selected scope.</li>
+                <li>III.240 and VII.69–99 retain their citations and omission marks. X.108 has a citation label followed by an empty span before the next Niese marker.</li>
+                <li><strong>IX.51–109</strong> are absent from the accepted source. The maps also mark XII.248, XIII.213 and 216, XIV.238–239, XV.338 and 347, XVI.77, 123, 189–199, 359 and 395–404, XVIII.216–217, and XX.27–36 and 238 as unavailable.</li>
+              </ul>
+            </details>
+            <details class="edition-note">
+              <summary>Froben (1524) · Latin</summary>
+              <ul>
+                <li>Results from the <strong>Proem and Books I–XX</strong> cite printed pages.</li>
+                <li>In whole-book scope, exact phrases may cross page boundaries up to the end of the Proem or book.</li>
+              </ul>
+            </details>
+            <details class="edition-note">
+              <summary>Whiston (1737) · English</summary>
+              <ul>
+                <li>The <strong>Proem and Books I–XX</strong> comprise 7,376 Niese sections, including IX.51–109. Headings, printed citation labels and footnotes are excluded.</li>
+                <li>Exact phrases follow <strong>physical source order</strong>, including Book XI’s displaced sequence. In whole-book scope they may span contiguous sections up to the end of the Proem or book.</li>
+                <li>Proem citations open the separate Proem reader with Whiston selected.</li>
+              </ul>
+            </details>
+            <details class="edition-note">
+              <summary>Lodge (1602) · English</summary>
+              <ul>
+                <li>The <strong>Proem and Books I–XX</strong> are indexed by Niese section.</li>
+                <li>Exact phrases stop at marked gaps, empty sections and the end of the Proem.</li>
+              </ul>
+            </details>
+
+            <h2><i lang="la">Bellum Judaicum</i></h2>
+            <details class="edition-note">
+              <summary>Cardwell (1837) · Latin</summary>
+              <ul>
+                <li><strong>Books I–VII</strong>, including the opening preface of Book I, comprise 4,001 Niese sections.</li>
+              </ul>
+            </details>
+            <details class="edition-note">
+              <summary>Froben (1524) · Latin</summary>
+              <ul>
+                <li>The <strong>Prologue and Books I–VII</strong> use the reader transcription and its Niese correspondence. Book filters follow Cardwell and Niese. Froben’s printed books and divisions are identified separately.</li>
+                <li>Explicit word continuations across lines or pages are rejoined. Headings and printed marginalia are excluded.</li>
+                <li>Citations open the Froben witness.</li>
+              </ul>
+            </details>
+            <details class="edition-note">
+              <summary>Whiston (1737) · English</summary>
+              <ul>
+                <li><strong>Books I–VII</strong> comprise 4,001 Niese sections. The Book I preface occupies §§1–30. Whole-book phrases can continue into §31.</li>
+                <li>Supplied text in VII.208–209 appears in brackets and remains part of the continuous searchable text. The CSV retains the supplied-text annotations.</li>
+                <li>Citations open the reader with Whiston selected.</li>
+              </ul>
+            </details>
+            <details class="edition-note">
+              <summary>Lodge (1602) · English</summary>
+              <ul>
+                <li><strong>Books I–VII</strong> are indexed by Niese section.</li>
+                <li>Exact phrases stop at marked gaps and empty sections.</li>
+              </ul>
+            </details>
+
+            <h2><i lang="la">Contra Apionem</i></h2>
+            <details class="edition-note">
+              <summary>Boysen (1898) · Latin</summary>
+              <ul>
+                <li><strong>Books I–II</strong> use Niese sections. The source’s asterisks, brackets, angle brackets and Greek quotations are retained.</li>
+                <li>Exact phrases stop at <strong>asterisk-marked interruptions</strong>, including those at section boundaries. Boolean terms can match on both sides within the selected scope.</li>
+                <li><span class="editorial-add">Bold green text</span> marks source additions. The editorial columns of the CSV show them as ⟨added text⟩.</li>
+              </ul>
+            </details>
+            <details class="edition-note">
+              <summary>Whiston (1737) · English</summary>
+              <ul>
+                <li><strong>Books I–II</strong> comprise 616 Niese sections. The original punctuation and literal brackets are retained.</li>
+                <li>Whiston’s own division markers, including those inside II.109 and II.112, are citation metadata. Exact phrases can continue across them.</li>
+                <li>Citations open the reader with Whiston selected.</li>
+              </ul>
+            </details>
+            <details class="edition-note">
+              <summary>Lodge (1602) · English</summary>
+              <ul>
+                <li><strong>Books I–II</strong> are indexed by Niese section.</li>
+                <li>Exact phrases stop at marked gaps and empty sections.</li>
+              </ul>
+            </details>
+
+            <h2><i lang="la">De excidio Hierosolymitano</i></h2>
+            <details class="edition-note">
+              <summary>Ussani (1932) · Latin</summary>
+              <ul>
+                <li>The <strong>Prologue and Books I–V</strong> use the reader’s book, chapter and paragraph citations, with <b>Prol.</b> for the Prologue. Exact phrases stop at the end of the Prologue.</li>
+                <li>[Brackets] mark supplied letters, <del>struck text</del> marks deletions, and † marks unresolved text. Supplied and deleted letters remain searchable. Exact phrases can cross a dagger.</li>
+                <li>The CSV retains exact text and offsets. Its editorial columns use [supplied] and ⟦deleted⟧.</li>
+              </ul>
+            </details>
+            <details class="edition-note">
+              <summary>Pollard v1.2 · English</summary>
+              <ul>
+                <li>The <strong>Prologue and Books I–V</strong> comprise 558 chapter-and-paragraph citation units. The translation’s wording, spelling and punctuation are preserved.</li>
+                <li>Whole-book phrases may cross adjacent paragraphs and chapters up to the end of the Prologue or book.</li>
+                <li>Release notes and translation-comparison annotations are excluded. Citations open the reader with Pollard v1.2 selected.</li>
+              </ul>
+            </details>
+            <details class="edition-note">
+              <summary>Millet (1556) · French</summary>
+              <ul>
+                <li>The <strong>translated Prologue and Books I–V</strong> use the semi-final r1 transcription and provisional alignment. Each physical passage is indexed once in source order. The CSV distinguishes French folios from <i lang="la">De excidio</i> correspondences.</li>
+                <li>Long <b>ſ</b> matches <b>s</b>. Only explicit <b>¬</b> continuations join. Accents remain significant. Apostrophes and hyphens separate words, so <code>l’histoire</code> matches <code>"l histoire"</code>.</li>
+                <li>Within-passage Boolean scope uses each contiguous French span. Exact phrases follow the French source up to the end of the Prologue or book. Omissions in the canonical alignment create a gap only where the French source is interrupted.</li>
+                <li>Running headers, catchwords, signatures, marginalia and dedications are excluded. Citations open the French source leaf.</li>
+              </ul>
+            </details>
+            <details class="edition-note">
+              <summary>Lauro (1544) · Italian</summary>
+              <ul>
+                <li>The <strong>translated Prologue and Books I–V</strong> use the corrected-199 diplomatic transcription and provisional correspondence. Each physical passage is indexed once in source order. The CSV distinguishes Italian folios from <i lang="la">De excidio</i> correspondences.</li>
+                <li>Long <b>ſ</b> matches <b>s</b>. Only explicit <b>¬</b> continuations join. Accents, <b>ß</b>, u/v and i/j remain literal. Apostrophes and hyphens separate words.</li>
+                <li>Supplied letters join their word for matching <code>apprestossi</code> against <b>appreſtoſ[ſi]</b>, for example. Brackets identify the editorial supply in results and CSV exports.</li>
+                <li>Exact phrases follow contiguous Italian text up to the end of the Prologue or book. Running headers, marginalia, notes and signatures are excluded. Citations open the Italian witness.</li>
+              </ul>
+            </details>
           {% endif %}
-          </div>
         </div>
+      </details>
+      <details class="search-guide" id="annotation-search-notes" hidden>
+        <summary>{{ lj.search_annotation_guide }}</summary>
+        <ul class="guide-content">
+          {% if lj_lang == 'fr' %}
+          <li>La recherche couvre les transcriptions et les descriptions éditoriales en anglais. Chaque annotation est interrogée séparément. Les expressions exactes s’arrêtent aux passages incertains ou non transcrits, ainsi qu’à la limite entre transcription et description.</li>
+          <li>Le filtre par manuscrit permet de choisir un témoin. Chaque résultat indique le manuscrit, le folio et la main. La notation originale figure sous « Détails scientifiques » dans le lecteur.</li>
+          <li>Les références suivent les unités d’alignement vérifiées pour les <i>Antiquités</i> et la <i>Guerre des Juifs</i>. Pour le <i lang="la">De excidio</i>, elles indiquent le chapitre ou le prologue.</li>
+          <li>Le CSV contient toutes les annotations trouvées, avec leur notation originale et les liens vers le lecteur.</li>
+          {% else %}
+          <li>Search covers transcriptions and English editorial descriptions. Each annotation is searched separately. Exact phrases stop at uncertain or untranscribed text and at the boundary between transcription and description.</li>
+          <li>Use the manuscript filter to select a witness. Each result identifies the manuscript, folio and hand. The original notation appears under Scholarly details in the reader.</li>
+          <li>Citations use verified alignment units for <i>Antiquities</i> and <i lang="la">Bellum Judaicum</i>, and whole chapters or the Prologue for <i lang="la">De excidio</i>.</li>
+          <li>The CSV includes all matching annotations with their original notation and reader links.</li>
+          {% endif %}
+        </ul>
       </details>
     </div>
   </section>
@@ -117,7 +245,25 @@
     </div>
     <p class="result-query" id="result-query" hidden></p>
     <p class="download-status" id="download-status" role="status" aria-live="polite"></p>
-    <p class="result-context" id="result-context" hidden></p>
+    <details class="search-guide result-guide" id="result-guide">
+      <summary>{{ lj.search_results_guide }}</summary>
+      <div class="guide-content">
+        <ul class="result-context" id="result-context" hidden></ul>
+        <ul>
+          {% if lj_lang == 'fr' %}
+          <li>Les <strong>passages</strong> suivent l’ordre du texte. Chaque unité de citation apparaît une fois dans la recherche par unité, même si elle contient plusieurs occurrences. Une expression à cheval sur plusieurs unités peut avoir son propre extrait en mode livre entier.</li>
+          <li>Dans la <strong>concordance</strong>, chaque occurrence positive occupe une ligne, avec jusqu’à dix mots de contexte de part et d’autre. Une expression à cheval sur plusieurs unités tient sur une seule ligne.</li>
+          <li>Le <strong>décompte des occurrences</strong> s’applique à la recherche d’un mot, d’une forme avec caractère générique ou d’une expression. Les requêtes booléennes comptent les unités ou les livres qui satisfont à la requête.</li>
+          <li>Le <strong>CSV</strong> reprend la dernière recherche lancée, avec ses réglages, ses références et ses liens. Il comprend toutes les lignes de la concordance ainsi que les unités ou livres trouvés sans occurrence positive.</li>
+          {% else %}
+          <li><strong>Passages</strong> follow source order. Each citation unit appears once in citation-unit scope even if it contains several matches. A phrase spanning units may have its own excerpt in whole-book scope.</li>
+          <li><strong>Concordance</strong> shows one positive match per row with up to ten words of context on either side. A phrase spanning units appears in one row.</li>
+          <li><strong>Occurrence counts</strong> apply to a word, wildcard or quoted phrase. Boolean queries count citation units or books that satisfy the full query.</li>
+          <li>The <strong>CSV</strong> records the last completed query, its settings, citations and links. It includes every concordance row and any matching unit or book without a positive match.</li>
+          {% endif %}
+        </ul>
+      </div>
+    </details>
     <div id="results"></div>
     <button type="button" id="load-more" class="secondary load-more" hidden>{{ lj.search_more }}</button>
     <noscript><p class="error">{{ lj.search_no_js }} {{ lj.search_no_js_link }} <a href="{% include local-url.html path='/bellum-judaicum/?book=1' %}">{{ lj.search_read_bellum }}</a>.</p></noscript>

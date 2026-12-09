@@ -8,8 +8,8 @@
   "inputs": [
     {
       "path": "_data/search-ui-fr.json",
-      "sha256": "4f236df93224cfb784ea194690ad927e2ca020cb60f46c47f137df1dc324aefe",
-      "bytes": 40146
+      "sha256": "14ef02b0b8973e0e5ef0e71d6c49bff5bd3d5ef6e3072056b43e7daf0797133c",
+      "bytes": 20992
     },
     {
       "path": "_docs/annotation-source-inventory.json",
@@ -23,13 +23,13 @@
     },
     {
       "path": "_includes/search-coverage-fr.html",
-      "sha256": "2973059a7a7199f792039c3a4cc67b6ffd83940a2338bb9ad1c5ea9647bde014",
-      "bytes": 11437
+      "sha256": "d3dab6eef23ba088a8f9e9f4ab09cda6405204381eaf5f552da6e5e397af7ae3",
+      "bytes": 11310
     },
     {
       "path": "_includes/search-interface.html",
-      "sha256": "0b05fd6b0f3271d819635b71f553b8ee68596308df4c178a1c16c9ceea975ab1",
-      "bytes": 18513
+      "sha256": "1d2fe89d6da489b7ac651c9125c8b878b9753b34fe1b9d025ffa08214c84c9e2",
+      "bytes": 22986
     },
     {
       "path": "_pages/fr/search.html",
@@ -975,8 +975,8 @@
     },
     {
       "path": "bin/search/app.mjs",
-      "sha256": "54c8dad8a02e19fe0f5e2265779bd66a3ab8c48431d4daa083c9ca40656ba072",
-      "bytes": 56106
+      "sha256": "028e41a719899a6a00012a72a9b8199987c319faf3423fdf88a568b46d14d6f1",
+      "bytes": 42315
     },
     {
       "path": "bin/search/browser-release.mjs",
@@ -1185,8 +1185,8 @@
     },
     {
       "path": "bin/search/index.html",
-      "sha256": "2bba7543644079f52440b0e729e5e7663c664e4219c621f14484e25d428c8fc3",
-      "bytes": 19508
+      "sha256": "34b39b09b698bd6ab186d33b4231436137cceecfc500f53da148e378b819d9ca",
+      "bytes": 22364
     },
     {
       "path": "bin/search/launch-v1.mjs",
@@ -1210,8 +1210,8 @@
     },
     {
       "path": "bin/search/styles.css",
-      "sha256": "a3328591479a3bbaad6fde3ddde5f6b18c157e40bb9b54b201c182a0e9402fb9",
-      "bytes": 12729
+      "sha256": "d476d7664f5711d57b0a1870db1da9bcc0a23c35c29ec0cacebd5c9b3ccad1a0",
+      "bytes": 13034
     },
     {
       "path": "bin/search/tests/annotations.test.mjs",
@@ -2108,7 +2108,7 @@
     "schemaVersion": 1,
     "generatedBy": "bin/search/browser-release.mjs",
     "launcher": "launch-v1.mjs",
-    "entry": "app.2ee7a9ac9bcaf8c3b9d665e022057f106360a7988f503d1b6b0310b3320197fa.mjs",
+    "entry": "app.880c99314d32668b593e4b097697f5852763fb22e13779b0270bfd1037c3b9f1.mjs",
     "modules": {
       "engine.mjs": {
         "path": "engine.902b3125565860767e1481f808c6db95dc71122a615f7d6ac5050bdc4d187603.mjs",
@@ -2131,9 +2131,9 @@
         "bytes": 36371
       },
       "app.mjs": {
-        "path": "app.2ee7a9ac9bcaf8c3b9d665e022057f106360a7988f503d1b6b0310b3320197fa.mjs",
-        "sha256": "2ee7a9ac9bcaf8c3b9d665e022057f106360a7988f503d1b6b0310b3320197fa",
-        "bytes": 56496
+        "path": "app.880c99314d32668b593e4b097697f5852763fb22e13779b0270bfd1037c3b9f1.mjs",
+        "sha256": "880c99314d32668b593e4b097697f5852763fb22e13779b0270bfd1037c3b9f1",
+        "bytes": 42705
       }
     },
     "catalog": {
@@ -2142,9 +2142,9 @@
       "bytes": 105729
     },
     "stylesheet": {
-      "path": "styles.a3328591479a3bbaad6fde3ddde5f6b18c157e40bb9b54b201c182a0e9402fb9.css",
-      "sha256": "a3328591479a3bbaad6fde3ddde5f6b18c157e40bb9b54b201c182a0e9402fb9",
-      "bytes": 12729
+      "path": "styles.d476d7664f5711d57b0a1870db1da9bcc0a23c35c29ec0cacebd5c9b3ccad1a0.css",
+      "sha256": "d476d7664f5711d57b0a1870db1da9bcc0a23c35c29ec0cacebd5c9b3ccad1a0",
+      "bytes": 13034
     },
     "lunr": {
       "path": "lunr.0c50d9002b85780a842afffb567bb54ede402dae7c6dc5997a018614d8044fc8.min.js",
@@ -2163,26 +2163,26 @@
       "generated": true
     },
     {
-      "path": "app.2ee7a9ac9bcaf8c3b9d665e022057f106360a7988f503d1b6b0310b3320197fa.mjs",
+      "path": "app.880c99314d32668b593e4b097697f5852763fb22e13779b0270bfd1037c3b9f1.mjs",
       "source": "bin/search/app.mjs",
-      "sourceSHA256": "54c8dad8a02e19fe0f5e2265779bd66a3ab8c48431d4daa083c9ca40656ba072",
-      "sha256": "2ee7a9ac9bcaf8c3b9d665e022057f106360a7988f503d1b6b0310b3320197fa",
-      "bytes": 56496,
+      "sourceSHA256": "028e41a719899a6a00012a72a9b8199987c319faf3423fdf88a568b46d14d6f1",
+      "sha256": "880c99314d32668b593e4b097697f5852763fb22e13779b0270bfd1037c3b9f1",
+      "bytes": 42705,
       "role": "browser-module",
       "generated": true
     },
     {
       "path": "app.mjs",
       "source": "bin/search/app.mjs",
-      "sha256": "54c8dad8a02e19fe0f5e2265779bd66a3ab8c48431d4daa083c9ca40656ba072",
-      "bytes": 56106,
+      "sha256": "028e41a719899a6a00012a72a9b8199987c319faf3423fdf88a568b46d14d6f1",
+      "bytes": 42315,
       "role": "runtime"
     },
     {
       "path": "browser-release.json",
       "source": "bin/search/browser-release.mjs",
       "sourceSHA256": "86491012a1f69126a6081167b55443521f7b430ac8a3f5a81af95de2c36b73b9",
-      "sha256": "e8bc0d1469ee5540a90b23b196b4d4aa270efbf1e47b8c4df5803160f392af27",
+      "sha256": "1e8feb30931369dd73ad898323e2e15f0dacf253be205446ba3da87f749d5479",
       "bytes": 1994,
       "role": "browser-release",
       "generated": true
@@ -7295,20 +7295,20 @@
       "role": "evidence"
     },
     {
-      "path": "styles.a3328591479a3bbaad6fde3ddde5f6b18c157e40bb9b54b201c182a0e9402fb9.css",
-      "source": "bin/search/styles.css",
-      "sourceSHA256": "a3328591479a3bbaad6fde3ddde5f6b18c157e40bb9b54b201c182a0e9402fb9",
-      "sha256": "a3328591479a3bbaad6fde3ddde5f6b18c157e40bb9b54b201c182a0e9402fb9",
-      "bytes": 12729,
-      "role": "browser-stylesheet",
-      "generated": true
-    },
-    {
       "path": "styles.css",
       "source": "bin/search/styles.css",
-      "sha256": "a3328591479a3bbaad6fde3ddde5f6b18c157e40bb9b54b201c182a0e9402fb9",
-      "bytes": 12729,
+      "sha256": "d476d7664f5711d57b0a1870db1da9bcc0a23c35c29ec0cacebd5c9b3ccad1a0",
+      "bytes": 13034,
       "role": "runtime"
+    },
+    {
+      "path": "styles.d476d7664f5711d57b0a1870db1da9bcc0a23c35c29ec0cacebd5c9b3ccad1a0.css",
+      "source": "bin/search/styles.css",
+      "sourceSHA256": "d476d7664f5711d57b0a1870db1da9bcc0a23c35c29ec0cacebd5c9b3ccad1a0",
+      "sha256": "d476d7664f5711d57b0a1870db1da9bcc0a23c35c29ec0cacebd5c9b3ccad1a0",
+      "bytes": 13034,
+      "role": "browser-stylesheet",
+      "generated": true
     },
     {
       "path": "ui-utils.d580d046c41f1c5e13d8956209592ea62eccf0ba975790bf43d4d775edd4f221.mjs",

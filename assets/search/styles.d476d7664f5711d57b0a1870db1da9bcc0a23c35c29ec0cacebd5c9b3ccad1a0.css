@@ -57,14 +57,17 @@ html[data-theme="dark"] #lj-search .annotation-search-wording {color:#E29A83}
 #lj-search .example:hover {border-color:var(--accent)}
 #lj-search .search-help {display:flow-root;border-top:1px solid var(--line);margin:0 -28px;padding:14px 28px;font-size:13px}
 #lj-search .editions-link {float:right;margin-inline-start:16px;text-decoration:underline}
-#lj-search .syntax-guide summary {color:var(--muted);cursor:pointer;font-size:13px;width:fit-content}
-#lj-search .syntax-guide[open] {padding-bottom:9px}
-#lj-search .guide-grid {clear:both;display:grid;grid-template-columns:1fr 1fr;gap:32px;line-height:1.7}
-#lj-search .guide-grid h2 {font:600 14px/1.4 system-ui,sans-serif;margin:20px 0 12px}
-#lj-search .guide-grid p {margin:0 0 12px}
-#lj-search .guide-grid dl {margin:0}
-#lj-search .guide-grid dt {margin-top:14px;overflow-wrap:anywhere}
-#lj-search .guide-grid dd {margin:4px 0 0;color:var(--muted)}
+#lj-search .search-guide > summary {color:var(--ink);cursor:pointer;font-weight:600;width:fit-content;padding:5px 0}
+#lj-search .guide-content {clear:both;max-width:76ch;line-height:1.65;margin-top:8px}
+#lj-search .guide-content h2 {font:600 14px/1.4 system-ui,sans-serif;margin:18px 0 5px}
+#lj-search .guide-content p {margin:0 0 8px}
+#lj-search .guide-content ul,#lj-search ul.guide-content {padding-inline-start:22px}
+#lj-search .guide-content li + li {margin-top:5px}
+#lj-search .guide-content dt {margin-top:10px;overflow-wrap:anywhere}
+#lj-search .guide-content dd {margin:2px 0 8px;color:var(--muted)}
+#lj-search .edition-note {margin-inline-start:10px}
+#lj-search .edition-note > summary {color:var(--accent);cursor:pointer;width:fit-content;padding:4px 0}
+#lj-search .edition-note > ul {margin:4px 0 10px}
 #lj-search .error {background:var(--error);border:1px solid #b27c76;border-radius:5px;padding:14px 18px;font-size:14px;line-height:1.6;margin:24px 0}
 #lj-search .results-heading-row {display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin:33px 0 20px}
 #lj-search #results-heading {font:normal 26px/1.3 Georgia,"Times New Roman",serif;margin:0 0 6px}
@@ -83,7 +86,9 @@ html[data-theme="dark"] #lj-search .annotation-search-wording {color:#E29A83}
 #lj-search .result-query code {color:var(--ink)}
 #lj-search .download-status {font-size:12px;line-height:1.7;color:var(--muted);margin:0 0 12px}
 #lj-search .download-status:empty {display:none}
-#lj-search .result-context {padding:11px 14px;font-size:13px;color:var(--muted);border-left:3px solid #998d7b;background:var(--context);line-height:1.7;margin:0 0 20px}
+#lj-search .result-guide {font-size:13px;margin-bottom:14px}
+#lj-search .result-guide .guide-content > ul {margin-bottom:10px}
+#lj-search .result-guide .result-context {padding:9px 12px 9px 28px;color:var(--muted);border-left:3px solid #998d7b;background:var(--context)}
 #lj-search .result-card {padding:22px 25px;border:1px solid var(--line);border-radius:6px;background:var(--surface);margin:0 0 14px}
 #lj-search .result-header {display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin-bottom:12px}
 #lj-search .result-title {font:600 15px/1.5 system-ui,sans-serif;margin:0}
@@ -133,7 +138,6 @@ html[data-theme="dark"] #lj-search .editorial-add {color:#8ed5a6}
   #lj-search .options-row {gap:13px}
   #lj-search .scope-option,#lj-search .book-option,#lj-search .work-option {flex:1 1 210px}
   #lj-search .search-help {margin:0 -18px;padding:14px 18px}
-  #lj-search .guide-grid {grid-template-columns:1fr;gap:0}
   #lj-search .results-heading-row {margin-top:27px;gap:12px}
   #lj-search .result-card {padding:19px 18px}
   #lj-search .result-header {flex-wrap:wrap;gap:4px}
