@@ -113,13 +113,19 @@ function noteIds(mark) {
   return mark.dataset.bellumNotes?.split(" ") || [mark.dataset.bellumNote];
 }
 
-function noteButton(ids, kind, phrase, keyboard = true) {
-  const mark = document.createElement(keyboard ? "button" : "span");
+function createNoteMarker(ids, kind, phrase, keyboard = true) {
+  const inline = kind === "bellum-note-mark";
+  const mark = document.createElement(inline ? "span" : "button");
   mark.className = kind;
   mark.dataset.bellumNote = ids[0];
   if (ids.length > 1) mark.dataset.bellumNotes = ids.join(" ");
   if (keyboard) {
-    mark.type = "button";
+    if (inline) {
+      mark.setAttribute("role", "button");
+      mark.tabIndex = 0;
+    } else {
+      mark.type = "button";
+    }
     mark.setAttribute("aria-controls", "commentary");
     mark.setAttribute("aria-label", phrase ? labels.open.replace("{phrase}", phrase) : labels.passage);
   }
@@ -147,7 +153,7 @@ function markSection(textNodes, entries, edition) {
   const first = positions.find(part => part.node.data.trim())?.node;
   if (first && passageNotes.length) {
     const buttons = passageNotes.map(entry => {
-      const button = noteButton([entry.id], "bellum-passage-mark");
+      const button = createNoteMarker([entry.id], "bellum-passage-mark");
       button.textContent = entry.letter;
       button.title = labels.passage + " · Loeb p. " + entry.page + ", n. " + entry.letter;
       button.setAttribute("aria-label", button.title);
@@ -171,7 +177,7 @@ function markSection(textNodes, entries, edition) {
       const end = Math.min(part.end, range.end) - part.start;
       const fragment = part.node.splitText(start);
       fragment.splitText(end - start);
-      const mark = noteButton(ids, "bellum-note-mark", quote, index === 0);
+      const mark = createNoteMarker(ids, "bellum-note-mark", quote, index === 0);
       if (relevant.some(hit => hit.entry.precision !== "checked")) mark.title = labels.alignment;
       fragment.replaceWith(mark);
       mark.append(fragment);
@@ -317,6 +323,17 @@ function readToggle() {
   toggle.checked = params.get("commentary") === "1";
   selectedNote = params.get("note");
 }
+
+function activateInlineNote(event) {
+  const { key, target } = event;
+  if ((key !== "Enter" && key !== " ") || !target.matches('.bellum-note-mark[role="button"]')) return;
+  event.preventDefault();
+  const activation = key === " " ? "keyup" : "keydown";
+  if (event.type === activation && !event.repeat) target.click();
+}
+
+reader.addEventListener("keydown", activateInlineNote);
+reader.addEventListener("keyup", activateInlineNote);
 
 reader.addEventListener("click", async event => {
   const mark = event.target.closest(noteMarkers);
