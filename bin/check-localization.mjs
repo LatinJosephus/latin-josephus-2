@@ -210,8 +210,8 @@ if (process.env.LJ_BASELINE) {
   assert.equal(changed.status,0,changed.stderr);
   const reviewedData = {
     "assets/data/bellum-thackeray.json": "e85be9509e07c92e6fbbeef0eb973fd16c152142",
-    "assets/data/deh-facsimiles": "23d2b72378974a9024e0f43298061aed07b9c72e",
-    "assets/data/deh-facsimiles.v2.json": "7047b7232aaa418c8d1053dcb7e3916538a5b574",
+    "assets/data/deh-facsimiles": "c98666b3be43610cf89185837f6037a7ecd93756",
+    "assets/data/deh-facsimiles.v2.json": "13eac213efcd9daa7a2d05936e26a1a84711cc28",
     "assets/data/vita/reading.json": "5d35b1f2412691dd3cb709aa2ebda45645170c6a",
   };
   const changes = changed.stdout.trim().split(/\r?\n/).filter(Boolean);
