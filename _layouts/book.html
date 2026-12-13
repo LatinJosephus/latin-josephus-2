@@ -94,6 +94,18 @@ layout: default
         <div id="deh-commentary-notes"></div>
       </section>
       {% endif %}
+      {% if lj_path == '/bellum-judaicum/' %}
+      <section id="commentary" class="pane hidden" aria-labelledby="commentary-heading"
+               data-notes-url="{{ '/assets/data/bellum-thackeray.json' | relative_url }}" hidden>
+        <h3 id="commentary-heading">{{ lj.reader_commentary }}</h3>
+        <nav class="bellum-commentary-links" aria-label="{{ lj.reader_commentary }}">
+          <a href="?book=1&amp;niese=3&amp;commentary=1">{% if lj_lang == 'fr' %}Proème{% else %}Proem{% endif %}</a>
+          <a href="?book=5&amp;niese=184&amp;commentary=1">{% if lj_lang == 'fr' %}Description du Temple{% else %}Temple description{% endif %}</a>
+        </nav>
+        <p id="bellum-commentary-status" role="status"></p>
+        <div id="bellum-commentary-notes"></div>
+      </section>
+      {% endif %}
       {% include annotations-bar.html %}
     </div>
     {% if facsimile_work %}
@@ -117,6 +129,9 @@ layout: default
       </div>
     </div>
     <p id="reader-step-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+    {% if lj_path == '/bellum-judaicum/' %}
+    <script type="module" src="{{ '/assets/js/bellumCommentary.js' | relative_url }}"></script>
+    {% endif %}
     {% if facsimile_work == 'deh' %}
     <script src="{{ '/assets/js/dehFacsimiles.js' | relative_url }}?v=ussani-crops-1"></script>
     {% endif %}
