@@ -65,6 +65,20 @@ async function otherReaders(page, origin) {
       assert.match(await parallel.textContent(), /^Comparer/);
     });
 
+  await page.goto(origin + "/bellum-judaicum/?book=5&niese=204&commentary=1");
+  const noteId = "thackeray-210-263-b";
+  const phrase = page.locator('#latin .bellum-note-mark[data-bellum-note="' + noteId + '"]');
+  await phrase.waitFor();
+  assert.equal(await phrase.evaluate(node => getComputedStyle(node).display), "inline",
+    "Thackeray note phrases must wrap as inline text");
+  assert.equal(await phrase.getAttribute("role"), "button");
+  const summary = page.locator('#commentary details[data-bellum-note="' + noteId + '"] > summary');
+  for (const key of ["Space", "Enter"]) {
+    await phrase.press(key);
+    assert(await summary.evaluate(element => document.activeElement === element), "The note did not receive focus");
+    assert.equal(new URL(page.url()).searchParams.get("note"), noteId);
+  }
+
   await assertReaderLanguageSwitch(page, origin, "/antiquities/",
     "?book=13&niese=69&facsimiles=1#reader-frame",
     async () => {
