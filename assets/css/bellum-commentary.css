@@ -1,0 +1,78 @@
+#commentary {
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.bellum-commentary-links,
+.bellum-commentary-citation,
+#bellum-commentary-status {
+  font: .85rem/1.5 system-ui, sans-serif;
+}
+
+.bellum-commentary-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .8rem;
+  margin: 0 0 .75rem;
+}
+
+.bellum-commentary-links a,
+.bellum-commentary-citation a {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+#bellum-commentary-status:empty {
+  display: none;
+}
+
+.bellum-commentary-note {
+  padding-block: .55rem;
+  border-block-end: 1px solid var(--global-divider-color, currentColor);
+}
+
+.bellum-commentary-note summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bellum-commentary-note p {
+  margin: .5rem 0 0;
+}
+
+.bellum-note-mark,
+.bellum-original-referent {
+  display: inline;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: .19em;
+  cursor: pointer;
+}
+
+.bellum-note-mark.bellum-note-selected,
+.bellum-original-referent.bellum-note-selected,
+.bellum-passage-mark.bellum-note-selected {
+  outline: 1px solid currentColor;
+  outline-offset: 1px;
+  text-decoration-style: solid;
+}
+
+.bellum-commentary-inactive .bellum-original-referent {
+  text-decoration: none;
+}
+
+.bellum-passage-mark {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: 600 .72em/1 system-ui, sans-serif;
+  padding: 0 .16em;
+  text-underline-offset: .13em;
+  vertical-align: super;
+}

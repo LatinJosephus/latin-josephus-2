@@ -12,6 +12,9 @@
     {% if lj_path == '/deh/' or lj_path == '/antiquities/' or lj_path == '/bellum-judaicum/' %}
     <link rel="stylesheet" href="{{ '/assets/css/deh-parallels.css' | relative_url }}?v=20261127-inline-deh-parallels">
     {% endif %}
+    {% if lj_path == '/bellum-judaicum/' %}
+    <link rel="stylesheet" href="{{ '/assets/css/bellum-commentary.css' | relative_url }}">
+    {% endif %}
     {% if lj_path == '/deh/' %}
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/millet.css?v=20261201-deh-settings-wrap">
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/lauro.css">
